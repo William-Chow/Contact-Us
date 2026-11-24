@@ -30,7 +30,7 @@
     <string name="privacy_policy_url" translatable="false">https://github.com/William-Chow/Contact-Us/blob/main/PRIVACY.md</string>
     <string name="empty_contacts_import">Import from phone contacts</string>
     <string name="import_disclosure_title">Import phone contacts?</string>
-    <string name="import_disclosure_body">Contact Us will read the contacts saved on this phone and copy their names, phone numbers and email addresses into this app. They stay on this device and are never uploaded.</string>
+    <string name="import_disclosure_body">Contact Us will read the contacts saved on this phone and copy their names, phone numbers and email addresses into this app. We never receive them and they aren\'t used for ads. If Android backup is on, Android may include them in your own Google account backup.</string>
     <string name="import_disclosure_continue">Continue</string>
     <string name="not_now">Not now</string>
     <string name="import_permission_denied">Contacts access wasn\'t allowed, so nothing was imported. You can allow it in Settings.</string>

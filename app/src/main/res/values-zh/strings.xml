@@ -20,7 +20,7 @@
     <string name="menu_privacy_policy">隐私政策</string>
     <string name="empty_contacts_import">从手机通讯录导入</string>
     <string name="import_disclosure_title">导入手机通讯录？</string>
-    <string name="import_disclosure_body">Contact Us 会读取这部手机里保存的联系人，把姓名、电话和邮箱复制到本 App。这些资料只保存在这部手机上，不会上传。</string>
+    <string name="import_disclosure_body">Contact Us 会读取这部手机里保存的联系人，把姓名、电话和邮箱复制到本 App。我们不会收到这些资料，也不会用于广告。如果开启了 Android 备份，系统可能会把它们备份到你自己的 Google 账号。</string>
     <string name="import_disclosure_continue">继续</string>
     <string name="not_now">暂不</string>
     <string name="import_permission_denied">没有获得通讯录权限，所以没有导入任何联系人。你可以在系统设置里允许。</string>

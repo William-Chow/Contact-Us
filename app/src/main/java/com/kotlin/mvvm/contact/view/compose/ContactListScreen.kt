@@ -168,7 +168,7 @@ fun ContactListScreen(
 }
 
 /**
- * Shown before the READ_CONTACTS permission prompt: what is read, and that it stays on the phone.
+ * Shown before the READ_CONTACTS permission prompt: what is read, and where it can end up.
  * Play's user-data policy expects this disclosure ahead of the system dialog.
  */
 @Composable
