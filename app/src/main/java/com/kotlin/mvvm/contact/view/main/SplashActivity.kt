@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,6 +54,12 @@ class SplashActivity : AppCompatActivity() {
     private val navigated = AtomicBoolean(false)
     private val phaseTimeout = Runnable { startMainActivity() }
 
+    /**
+     * Off from the moment an ad is asked for. The ad opens by itself over the whole screen, so a tap
+     * meant for Skip could otherwise land on it.
+     */
+    private var skipVisible by mutableStateOf(true)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // The splash background is light in both themes, so the bar icons stay dark.
         enableEdgeToEdge(
@@ -61,7 +70,7 @@ class SplashActivity : AppCompatActivity() {
 
         setContent {
             ContactUsTheme {
-                SplashScreen(onSkipClick = { startMainActivity() })
+                SplashScreen(skipVisible = skipVisible, onSkipClick = { startMainActivity() })
             }
         }
 
@@ -76,6 +85,7 @@ class SplashActivity : AppCompatActivity() {
                 handler.removeCallbacks(phaseTimeout)
                 if (navigated.get() || isFinishing || isDestroyed) return@onReady
                 if (canRequestAds && AppOpenAdGate(this).shouldShowNow()) {
+                    skipVisible = false
                     handler.postDelayed(phaseTimeout, AD_TIMEOUT_MS)
                     loadAppOpenAd()
                 } else {
@@ -141,7 +151,7 @@ class SplashActivity : AppCompatActivity() {
 }
 
 @Composable
-private fun SplashScreen(onSkipClick: () -> Unit) {
+private fun SplashScreen(skipVisible: Boolean, onSkipClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -164,19 +174,21 @@ private fun SplashScreen(onSkipClick: () -> Unit) {
                 fontSize = 13.sp
             )
         }
-        TextButton(
-            onClick = onSkipClick,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .fillMaxWidth()
-                .padding(end = 10.dp, bottom = 10.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.skip),
-                color = Color.Black,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold
-            )
+        if (skipVisible) {
+            TextButton(
+                onClick = onSkipClick,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .fillMaxWidth()
+                    .padding(end = 10.dp, bottom = 10.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.skip),
+                    color = Color.Black,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
