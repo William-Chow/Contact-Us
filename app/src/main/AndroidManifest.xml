@@ -8,6 +8,8 @@
     <!-- Only for "Import phone contacts", asked at that moment after an in-app explanation.
          Picking a single contact uses the system picker and needs no permission. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Birthday and keep-in-touch reminders. Asked for in the app, after saying what it is for. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".view.base.MyApplication"
@@ -28,28 +30,57 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_unit_id" />
 
-        <activity
-            android:name=".view.main.SplashActivity"
-            android:exported="true"
-            android:noHistory="true"
-            android:theme="@style/SplashTheme"
-            tools:ignore="LockedOrientationActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
         <!-- stateAlwaysHidden: coming back from the edit screen must not leave its keyboard up over
              the list (it hid the New contact button and the banner). Tapping search still opens it. -->
         <activity
             android:name=".view.main.ContactActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <!-- The launcher entry keeps the old splash screen's component name, so icons and shortcuts
+             users already placed on their home screen keep working. The splash itself, and the
+             full-screen ad it showed, went in 6.0. -->
+        <activity-alias
+            android:name=".view.main.SplashActivity"
             android:exported="true"
-            android:windowSoftInputMode="stateAlwaysHidden"
-            tools:ignore="LockedOrientationActivity" />
+            android:targetActivity=".view.main.ContactActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity
+            android:name=".view.main.PersonActivity"
+            android:exported="false" />
         <activity
             android:name=".view.main.MyContactActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.main.SettingsActivity"
+            android:exported="false" />
+        <!-- Call / WhatsApp buttons on notifications and the widget; shows nothing itself. -->
+        <activity
+            android:name=".reach.ReachOutActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name=".reminders.MarkContactedReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".widget.UpcomingWidgetReceiver"
             android:exported="true"
-            tools:ignore="LockedOrientationActivity" />
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/upcoming_widget_info" />
+        </receiver>
 
         <property
             android:name="android.adservices.AD_SERVICES_CONFIG"

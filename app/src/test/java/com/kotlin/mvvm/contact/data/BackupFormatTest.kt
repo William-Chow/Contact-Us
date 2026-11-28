@@ -1,5 +1,7 @@
 package com.kotlin.mvvm.contact.data
 
+import com.kotlin.mvvm.contact.model.Birthday
+import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -18,6 +20,24 @@ class BackupFormatTest {
         )
 
         assertEquals(contacts, BackupFormat.decode(BackupFormat.encode(contacts, exportedAt = 0L)))
+    }
+
+    @Test
+    fun roundTripsRemindersAndLeavesOutTemporaryContacts() {
+        val kept = Contact(
+            id = "1",
+            firstName = "Grace",
+            lastName = "Hopper",
+            birthday = Birthday(12, 9),
+            notes = "Navy; loves COBOL",
+            circle = Circle.WORK,
+            keepInTouchDays = 30,
+            keepInTouchFrom = 1_700_000_000_000L,
+            lastContactedAt = 1_710_000_000_000L
+        )
+        val temporary = Contact("2", "Courier", "", phone = "+60 12-345 6789", expiresAt = 1_720_000_000_000L)
+
+        assertEquals(listOf(kept), BackupFormat.decode(BackupFormat.encode(listOf(kept, temporary), exportedAt = 0L)))
     }
 
     @Test(expected = InvalidBackupException::class)

@@ -20,7 +20,7 @@
     <string name="menu_privacy_policy">隐私政策</string>
     <string name="empty_contacts_import">从手机通讯录导入</string>
     <string name="import_disclosure_title">导入手机通讯录？</string>
-    <string name="import_disclosure_body">Contact Us 会读取这部手机里保存的联系人，把姓名、电话和邮箱复制到本 App。我们不会收到这些资料，也不会用于广告。如果开启了 Android 备份，系统可能会把它们备份到你自己的 Google 账号。</string>
+    <string name="import_disclosure_body">Contact Us 会读取这部手机里保存的联系人，把姓名、电话、邮箱和生日复制到本 App。我们不会收到这些资料，也不会用于广告。如果开启了 Android 备份，系统可能会把它们备份到你自己的 Google 账号。</string>
     <string name="import_disclosure_continue">继续</string>
     <string name="not_now">暂不</string>
     <string name="import_permission_denied">没有获得通讯录权限，所以没有导入任何联系人。你可以在系统设置里允许。</string>
@@ -58,7 +58,6 @@
     <string name="action_message">短信</string>
     <string name="action_email">邮件</string>
     <string name="no_app_for_action">这部手机上没有能完成这个操作的 App。</string>
-    <string name="skip"><![CDATA[跳过 >>>]]></string>
 
     <string name="contact_name_empty">请填写名或姓。</string>
     <string name="contact_email_invalid">邮箱格式不正确。</string>
@@ -69,4 +68,152 @@
     <string name="delete">删除</string>
     <string name="delete_contact">删除联系人</string>
     <string name="delete_contact_confirm">这位联系人会从这部手机上删除，删除后无法恢复。</string>
+
+    <!-- 6.0：即将到来、联系人、免存号码聊天 -->
+    <string name="tab_upcoming">即将到来</string>
+    <string name="tab_people">联系人</string>
+    <string name="tab_chat">聊天</string>
+    <string name="chat_title">免存号码聊天</string>
+    <string name="menu_reminder_settings">提醒设置</string>
+    <string name="today">今天</string>
+    <string name="tomorrow">明天</string>
+    <string name="yesterday">昨天</string>
+    <plurals name="in_days">
+        <item quantity="other">%1$d 天后</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="other">%1$d 天前</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · 满 %2$d 岁</string>
+    <string name="catch_up_label">该联系了 · %1$s</string>
+    <string name="catch_up_due_today">今天到期</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="other">已超过 %1$d 天</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="other">%1$d 天后</item>
+    </plurals>
+
+    <!-- 联系人页面和编辑 -->
+    <string name="section_birthday">生日</string>
+    <string name="section_keep_in_touch">保持联系</string>
+    <string name="section_notes">备注</string>
+    <string name="section_reminders">提醒</string>
+    <string name="section_circle">分组</string>
+    <string name="birthday_add">添加生日</string>
+    <string name="birthday_next">下一个生日</string>
+    <string name="birthday_year_hint">年份（可不填）</string>
+    <string name="birthday_invalid">没有这个日期。</string>
+    <string name="notes_add">添加备注</string>
+    <string name="notes_hint">怎么认识的、家里人、上次聊了什么……</string>
+    <string name="circle_all">全部</string>
+    <string name="circle_family">家人</string>
+    <string name="circle_friends">朋友</string>
+    <string name="circle_work">工作</string>
+    <string name="circle_other">其他</string>
+    <string name="keep_in_touch_weekly">每周</string>
+    <string name="keep_in_touch_fortnightly">每两周</string>
+    <string name="keep_in_touch_monthly">每月</string>
+    <string name="keep_in_touch_quarterly">每三个月</string>
+    <string name="keep_in_touch_twice_a_year">每半年</string>
+    <string name="keep_in_touch_yearly">每年</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="other">每 %1$d 天</item>
+    </plurals>
+    <string name="keep_in_touch_off">关闭</string>
+    <string name="keep_in_touch_reminder">保持联系</string>
+    <string name="keep_in_touch_set">设置提醒</string>
+    <string name="keep_in_touch_next">下次联系</string>
+    <string name="keep_in_touch_explain">从你上次在本 App 里打电话或发消息给对方算起，过了这么久就提醒你。</string>
+    <string name="last_contacted">上次联系</string>
+    <string name="last_contacted_never">还没有</string>
+    <string name="action_mark_contacted">今天联系过</string>
+    <string name="action_mark_contacted_short">已联系</string>
+    <string name="marked_contacted">已记为今天联系过。</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">这个号码要加上国家代码才能打开 WhatsApp。</string>
+    <string name="back">返回</string>
+    <string name="edit">编辑</string>
+    <string name="ok">确定</string>
+    <string name="remove">移除</string>
+
+    <!-- 即将到来 -->
+    <string name="upcoming_today">今天</string>
+    <string name="upcoming_coming_up">即将到来</string>
+    <string name="upcoming_empty_title">近期没有安排</string>
+    <string name="upcoming_empty_hint">接下来 30 天没有生日，也没有该联系的人。导入手机通讯录可以带入他们的生日，也可以在联系人里打开某个人手动添加。</string>
+    <string name="upcoming_empty_open_people">打开联系人</string>
+    <string name="welcome_title">不再错过任何生日</string>
+    <string name="welcome_hint">把手机通讯录里存的生日带进来，当天就提醒你。还可以给不想疏远的人设置保持联系提醒。</string>
+    <string name="welcome_import">导入手机通讯录</string>
+    <string name="notifications_card">开启通知，到了当天才能提醒你。</string>
+    <string name="notifications_turn_on">开启</string>
+    <string name="notifications_rationale_title">接收生日提醒？</string>
+    <string name="notifications_rationale_body">Contact Us 可以在生日当天早上提醒你，也会在该联系某个人的时候提醒你。提醒都在你的手机上计算，不会发送到任何地方。</string>
+
+    <!-- 免存号码聊天 -->
+    <string name="chat_intro">在 WhatsApp 上给一个号码发消息，不用把它存进手机通讯录：快递、卖家、一次性的预约都适用。</string>
+    <string name="chat_number">电话号码</string>
+    <string name="chat_number_hint">电话号码</string>
+    <string name="chat_paste">粘贴</string>
+    <string name="chat_hint_local">没有国家代码的号码会当作%1$s的号码。</string>
+    <string name="chat_hint_country_code">请加上国家代码，例如 +60 12 345 6789。</string>
+    <string name="chat_number_invalid">请检查号码，或加上国家代码（例如 +60）。</string>
+    <string name="chat_will_open">将打开与 %1$s 的聊天</string>
+    <string name="chat_message">消息</string>
+    <string name="chat_message_hint">第一条消息（可不填）</string>
+    <string name="chat_save_temporary">存为临时联系人</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="other">%1$d 天后自动删除，除非你选择保留</item>
+    </plurals>
+    <string name="chat_name_hint">名字（可不填）</string>
+    <string name="chat_open_whatsapp">在 WhatsApp 中打开</string>
+    <string name="chat_temporary_contacts">临时联系人</string>
+    <string name="temporary_contact">临时联系人</string>
+    <string name="temporary_keep">保留</string>
+    <string name="temporary_kept">已保留，可以在联系人里找到。</string>
+    <string name="temporary_deleted_today">今天删除</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="other">%1$d 天后删除</item>
+    </plurals>
+
+    <!-- 提醒设置 -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_notifications_off">本 App 的通知已关闭</string>
+    <string name="settings_reminders">提醒</string>
+    <string name="settings_time">提醒时间</string>
+    <string name="settings_birthdays">生日</string>
+    <string name="settings_day_before">提前一天也提醒</string>
+    <string name="settings_catch_ups">保持联系提醒</string>
+    <string name="settings_temporary_keep_for">保留时长</string>
+    <string name="settings_footer">提醒是在这部手机上根据你保存的生日和提醒算出来的，不会发送给我们。</string>
+
+    <!-- 通知 -->
+    <string name="channel_birthdays">生日</string>
+    <string name="channel_birthdays_description">生日当天提醒；开启后提前一天也会提醒。</string>
+    <string name="channel_catch_ups">保持联系</string>
+    <string name="channel_catch_ups_description">该联系某个人的时候提醒你。</string>
+    <string name="notify_birthday_today">今天是%1$s的生日 🎂</string>
+    <string name="notify_birthday_today_age">%1$s今天满 %2$d 岁 🎂</string>
+    <string name="notify_birthday_today_text">送上你的祝福吧。</string>
+    <string name="notify_birthday_tomorrow">明天是%1$s的生日</string>
+    <string name="notify_birthday_tomorrow_age">%1$s明天满 %2$d 岁</string>
+    <string name="notify_birthday_tomorrow_text">可以提前准备一下。</string>
+    <string name="notify_catch_up">该联系%1$s了</string>
+    <string name="notify_catch_up_text_due">你想和对方保持联系，打个招呼吧？</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="other">已经超过保持联系提醒 %1$d 天了。</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="other">新增 %1$d 个生日</item>
+    </plurals>
+
+    <!-- 桌面小部件 -->
+    <string name="widget_name">即将到来的生日</string>
+    <string name="widget_description">今天和近期的生日，以及该联系的人。</string>
+    <string name="widget_empty">接下来 30 天没有生日，也没有该联系的人。</string>
 </resources>

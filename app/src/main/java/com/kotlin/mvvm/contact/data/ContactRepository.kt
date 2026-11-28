@@ -33,7 +33,22 @@ class ContactRepository(
     fun observeContacts(): Flow<List<Contact>> =
         dao.observeAll().map { entities -> entities.map { it.toContact() } }
 
+    fun observeContact(id: String): Flow<Contact?> = dao.observeById(id).map { it?.toContact() }
+
     suspend fun getContact(id: String): Contact? = dao.getById(id)?.toContact()
+
+    /** Every contact, for the daily reminders and the widget. */
+    suspend fun getAll(): List<Contact> = dao.getAll().map { it.toContact() }
+
+    /** Records that the user called, messaged or met this person, which resets their reminder. */
+    suspend fun markContacted(id: String, at: Long = System.currentTimeMillis()): ResponseState<Unit> =
+        stored { dao.markContacted(id, at) }
+
+    /** Keeps a temporary contact for good. */
+    suspend fun keep(id: String): ResponseState<Unit> = stored { dao.keep(id) }
+
+    /** Deletes temporary contacts whose time is up. Returns how many went. */
+    suspend fun deleteExpired(now: Long = System.currentTimeMillis()): Int = dao.deleteExpired(now)
 
     /** Inserts a contact with a blank id, or updates the existing row. Returns the stored id. */
     suspend fun save(contact: Contact): ResponseState<String> = stored {
@@ -52,9 +67,12 @@ class ContactRepository(
     /**
      * Copies the phone's contacts in. Needs READ_CONTACTS. Skips contacts already imported, ones
      * the user deleted here, and ones they already typed in by hand (same name and number).
-     * Returns how many were added.
+     *
+     * People already here get the birthday saved on the phone when they have none yet, so
+     * importing again after updating to 6.0 brings in the birthdays of earlier imports. A
+     * birthday set in this app is never replaced.
      */
-    suspend fun importFromPhone(): ResponseState<Int> = stored {
+    suspend fun importFromPhone(): ResponseState<ImportResult> = stored {
         val fromPhone = withContext(Dispatchers.IO) {
             try {
                 phoneContacts.readAll()
@@ -62,13 +80,30 @@ class ContactRepository(
                 throw UserFacingException(R.string.import_permission_denied)
             }
         }
-        val alreadyHere = dao.getAll().map { PhoneContactsMapper.duplicateKey(it.toContact()) }.toSet()
-        dao.insertMissing(
+        val existing = dao.getAll()
+        val existingIds = existing.mapTo(HashSet()) { it.id }
+        val byDuplicateKey = existing.associateBy { PhoneContactsMapper.duplicateKey(it.toContact()) }
+        val birthdaysBefore = existing.count { it.birthday != null }
+
+        val added = dao.insertMissing(
             fromPhone
-                .filterNot { PhoneContactsMapper.duplicateKey(it) in alreadyHere }
+                .filterNot { PhoneContactsMapper.duplicateKey(it) in byDuplicateKey }
                 .map { ContactEntity.from(it) }
         )
+        fromPhone.forEach { phone ->
+            val birthday = phone.birthday?.toStorage() ?: return@forEach
+            val targetId = if (phone.id in existingIds) phone.id
+            else byDuplicateKey[PhoneContactsMapper.duplicateKey(phone)]?.id ?: return@forEach
+            dao.fillBirthday(targetId, birthday)
+        }
+        ImportResult(
+            added = added,
+            birthdays = dao.getAll().count { it.birthday != null } - birthdaysBefore
+        )
     }
+
+    /** What an import did: contacts added, and birthdays that are new (on new or existing people). */
+    data class ImportResult(val added: Int, val birthdays: Int)
 
     /** Writes every contact to the file the user chose. Returns how many were written. */
     suspend fun exportBackup(target: Uri): ResponseState<Int> = stored {

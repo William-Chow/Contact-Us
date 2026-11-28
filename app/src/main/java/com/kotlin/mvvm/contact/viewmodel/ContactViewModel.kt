@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.data.ContactRepository
+import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
 import com.kotlin.mvvm.contact.network.ResponseState
 import kotlinx.coroutines.Job
@@ -20,12 +21,20 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/** The home screen: Upcoming, People and Chat without saving. */
 // The single-argument constructor is what ViewModelProvider calls; tests pass a repository
 // backed by an in-memory database.
 class ContactViewModel @JvmOverloads constructor(
     application: Application,
     private val repository: ContactRepository = ContactRepository(application)
 ) : AndroidViewModel(application) {
+
+    sealed interface UiEvent {
+        data class Message(val text: String) : UiEvent
+
+        /** An import brought in birthdays: a good moment to ask for notifications. */
+        data object BirthdaysImported : UiEvent
+    }
 
     // Backed by Room, so a save or delete on the edit screen shows up here without a manual refresh.
     // Null until Room's first emission, so "not loaded yet" isn't mistaken for "no contacts".
@@ -36,6 +45,10 @@ class ContactViewModel @JvmOverloads constructor(
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
+    /** The People tab's group filter; null shows everyone. */
+    private val _circle = MutableStateFlow<Circle?>(null)
+    val circle: StateFlow<Circle?> = _circle.asStateFlow()
+
     private val _isBusy = MutableStateFlow(false)
     val isBusy: StateFlow<Boolean> = _isBusy.asStateFlow()
 
@@ -43,19 +56,39 @@ class ContactViewModel @JvmOverloads constructor(
         _query.value = value
     }
 
+    fun onCircleChange(value: Circle?) {
+        _circle.value = value
+    }
+
     // One-shot messages (errors / info). Channel avoids the sticky-event replay of LiveData.
-    private val _events = Channel<String>(Channel.BUFFERED)
+    private val _events = Channel<UiEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
     // Import, export and restore all hit the database and drive the one spinner, so only one runs
     // at a time; taps while one is running are ignored rather than queued.
     private var work: Job? = null
 
-    /** Copies the phone's contacts in. Call only once READ_CONTACTS is granted. */
-    fun importFromPhone() = runExclusive(
-        task = { repository.importFromPhone() },
-        added = R.plurals.import_added
-    )
+    /** Copies the phone's contacts and their birthdays in. Call only once READ_CONTACTS is granted. */
+    fun importFromPhone() {
+        if (work?.isActive == true) return
+        _isBusy.value = true
+        work = viewModelScope.launch {
+            when (val result = repository.importFromPhone()) {
+                is ResponseState.Success -> {
+                    val (added, birthdays) = result.data
+                    val res = getApplication<Application>().resources
+                    val parts = buildList {
+                        if (added > 0) add(res.getQuantityString(R.plurals.import_added, added, added))
+                        if (birthdays > 0) add(res.getQuantityString(R.plurals.import_birthdays, birthdays, birthdays))
+                    }
+                    emit(if (parts.isEmpty()) getString(R.string.import_up_to_date) else parts.joinToString(" · "))
+                    if (birthdays > 0) _events.trySend(UiEvent.BirthdaysImported)
+                }
+                is ResponseState.Error -> emit(result.message)
+            }
+            _isBusy.value = false
+        }
+    }
 
     fun exportBackup(target: Uri) = runExclusive(
         task = { repository.exportBackup(target) },
@@ -67,6 +100,49 @@ class ContactViewModel @JvmOverloads constructor(
         task = { repository.restoreBackup(source) },
         added = R.plurals.restore_added
     )
+
+    /** The Done button on a keep-in-touch reminder. */
+    fun markContacted(id: String) {
+        viewModelScope.launch {
+            when (val result = repository.markContacted(id)) {
+                is ResponseState.Success -> emit(getString(R.string.marked_contacted))
+                is ResponseState.Error -> emit(result.message)
+            }
+        }
+    }
+
+    /** Records a call or message started from the app, which resets that person's reminder. */
+    fun recordContacted(id: String) {
+        viewModelScope.launch { repository.markContacted(id) }
+    }
+
+    /**
+     * Saves a number from Chat without saving as a temporary contact, deleted after [days] days
+     * unless the user keeps it. Without a name, the number stands in for one.
+     */
+    fun saveTemporary(name: String, displayNumber: String, days: Int) {
+        viewModelScope.launch {
+            val result = repository.save(
+                Contact(
+                    id = "",
+                    firstName = name.trim().ifEmpty { displayNumber },
+                    lastName = "",
+                    phone = displayNumber,
+                    expiresAt = System.currentTimeMillis() + days * DAY_MS
+                )
+            )
+            if (result is ResponseState.Error) emit(result.message)
+        }
+    }
+
+    fun keep(id: String) {
+        viewModelScope.launch {
+            when (val result = repository.keep(id)) {
+                is ResponseState.Success -> emit(getString(R.string.temporary_kept))
+                is ResponseState.Error -> emit(result.message)
+            }
+        }
+    }
 
     fun onImportPermissionDenied() = emit(getString(R.string.import_permission_denied))
 
@@ -94,8 +170,12 @@ class ContactViewModel @JvmOverloads constructor(
     }
 
     private fun emit(message: String) {
-        _events.trySend(message)
+        _events.trySend(UiEvent.Message(message))
     }
 
     private fun getString(resId: Int): String = getApplication<Application>().getString(resId)
+
+    private companion object {
+        const val DAY_MS = 24 * 60 * 60 * 1000L
+    }
 }

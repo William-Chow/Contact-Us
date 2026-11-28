@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,28 +15,44 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.Utils
 import com.kotlin.mvvm.contact.ads.ConsentManager
-import com.kotlin.mvvm.contact.model.ContactNames
-import com.kotlin.mvvm.contact.view.compose.ContactListScreen
+import com.kotlin.mvvm.contact.model.Circle
+import com.kotlin.mvvm.contact.model.Contact
+import com.kotlin.mvvm.contact.reach.Channel
+import com.kotlin.mvvm.contact.reach.PhoneNumbers
+import com.kotlin.mvvm.contact.reach.ReachOut
+import com.kotlin.mvvm.contact.reminders.ReminderNotifier
+import com.kotlin.mvvm.contact.reminders.ReminderSettings
 import com.kotlin.mvvm.contact.view.compose.ContactUsTheme
+import com.kotlin.mvvm.contact.view.compose.HomeActions
+import com.kotlin.mvvm.contact.view.compose.HomeScreen
+import com.kotlin.mvvm.contact.view.compose.HomeTab
 import com.kotlin.mvvm.contact.view.compose.ImportContactsDisclosure
+import com.kotlin.mvvm.contact.view.compose.NotificationsRationale
 import com.kotlin.mvvm.contact.viewmodel.ContactViewModel
+import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.ZoneId
 
+/** The launcher screen (the old SplashActivity name points here; see the manifest). */
 class ContactActivity : AppCompatActivity() {
 
     private lateinit var viewModel: ContactViewModel
+    private val settings by lazy { ReminderSettings.get(this) }
+    private val notifier by lazy { ReminderNotifier(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Transparent system bars on every Android version, not only 15+ where it is enforced;
@@ -48,23 +66,22 @@ class ContactActivity : AppCompatActivity() {
             ContactUsTheme {
                 val contacts by viewModel.contacts.collectAsState()
                 val query by viewModel.query.collectAsState()
+                val circle by viewModel.circle.collectAsState()
                 val isBusy by viewModel.isBusy.collectAsState()
-                val snackbarHostState = remember { SnackbarHostState() }
+                val prefs by settings.state.collectAsState()
                 val consent by ConsentManager.state.collectAsState()
+                val snackbarHostState = remember { SnackbarHostState() }
+                val scope = rememberCoroutineScope()
+                var tab by rememberSaveable { mutableStateOf(HomeTab.UPCOMING) }
                 var showImportDisclosure by rememberSaveable { mutableStateOf(false) }
-
-                val filtered by remember {
-                    derivedStateOf {
-                        val all = contacts.orEmpty()
-                        val q = query.trim()
-                        if (q.isEmpty()) all
-                        else all.filter {
-                            ContactNames.displayName(it.firstName, it.lastName).contains(q, ignoreCase = true) ||
-                                "${it.firstName} ${it.lastName}".contains(q, ignoreCase = true) ||
-                                it.phone?.contains(q) == true ||
-                                it.email?.contains(q, ignoreCase = true) == true
-                        }
-                    }
+                var showNotificationsRationale by rememberSaveable { mutableStateOf(false) }
+                // Re-read on resume: the date moves on overnight, and notifications may have been
+                // allowed in Android settings meanwhile.
+                var today by remember { mutableStateOf(LocalDate.now()) }
+                var notificationsAllowed by remember { mutableStateOf(notifier.canPost()) }
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                    today = LocalDate.now()
+                    notificationsAllowed = notifier.canPost()
                 }
 
                 val contactsPermission = rememberLauncherForActivityResult(
@@ -72,6 +89,9 @@ class ContactActivity : AppCompatActivity() {
                 ) { granted ->
                     if (granted) viewModel.importFromPhone() else viewModel.onImportPermissionDenied()
                 }
+                val notificationsPermission = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) { notificationsAllowed = notifier.canPost() }
                 val exportFile = rememberLauncherForActivityResult(
                     ActivityResultContracts.CreateDocument(BACKUP_MIME_TYPE)
                 ) { uri -> if (uri != null) viewModel.exportBackup(uri) }
@@ -79,44 +99,114 @@ class ContactActivity : AppCompatActivity() {
                     ActivityResultContracts.OpenDocument()
                 ) { uri -> if (uri != null) viewModel.restoreBackup(uri) }
 
-                LaunchedEffect(Unit) {
-                    viewModel.events.collect { snackbarHostState.showSnackbar(it) }
-                }
-
-                ContactListScreen(
-                    contacts = filtered,
-                    totalCount = contacts?.size ?: 0,
-                    hasLoaded = contacts != null,
-                    searchQuery = query,
-                    isBusy = isBusy,
-                    snackbarHostState = snackbarHostState,
-                    onSearchChange = viewModel::onQueryChange,
-                    onAddClick = { openEdit(null) },
-                    onContactClick = { contact -> openEdit(contact.id) },
-                    onImportClick = {
-                        // The disclosure only comes before the first permission request; once
-                        // granted, importing again just runs.
-                        if (hasContactsPermission()) viewModel.importFromPhone()
-                        else showImportDisclosure = true
-                    },
-                    onExportClick = {
-                        startOrExplain { exportFile.launch("contact-us-backup-${LocalDate.now()}.json") }
-                    },
-                    onRestoreClick = {
-                        startOrExplain { restoreFile.launch(RESTORE_MIME_TYPES) }
-                    },
-                    onPrivacyPolicyClick = {
+                fun requestNotifications() {
+                    val canAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                        PackageManager.PERMISSION_GRANTED &&
+                        (!settings.askedForNotifications ||
+                            shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
+                    if (canAsk) {
+                        settings.askedForNotifications = true
+                        notificationsPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        // Already refused for good, or switched off for the whole app: only
+                        // Android's settings can turn them back on.
                         startOrExplain {
                             startActivity(
-                                Intent(Intent.ACTION_VIEW, getString(R.string.privacy_policy_url).toUri())
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                             )
                         }
-                    },
-                    showPrivacyOptions = consent.privacyOptionsRequired,
-                    onPrivacyOptionsClick = {
-                        ConsentManager.showPrivacyOptions(this@ContactActivity) { errorMessage ->
-                            if (errorMessage != null) viewModel.reportError(errorMessage)
+                    }
+                }
+
+                LaunchedEffect(Unit) {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            // Launched, not awaited: showSnackbar suspends until the message goes,
+                            // which held back the notifications prompt after an import.
+                            is ContactViewModel.UiEvent.Message ->
+                                scope.launch { snackbarHostState.showSnackbar(event.text) }
+                            ContactViewModel.UiEvent.BirthdaysImported ->
+                                if (!notifier.canPost() && !settings.askedForNotifications) {
+                                    showNotificationsRationale = true
+                                }
                         }
+                    }
+                }
+
+                val selectTab: (HomeTab) -> Unit = { tab = it }
+                val hasReminders = contacts.orEmpty().any {
+                    it.expiresAt == null && (it.birthday != null || it.keepInTouchDays != null)
+                }
+
+                HomeScreen(
+                    tab = tab,
+                    contacts = contacts,
+                    today = today,
+                    zone = ZoneId.systemDefault(),
+                    query = query,
+                    circle = circle,
+                    isBusy = isBusy,
+                    showNotificationsCard = hasReminders && !notificationsAllowed,
+                    showPrivacyOptions = consent.privacyOptionsRequired,
+                    defaultCountryIso = remember { PhoneNumbers.defaultCountryIso(this) },
+                    temporaryDays = prefs.temporaryDays,
+                    snackbarHostState = snackbarHostState,
+                    actions = object : HomeActions {
+                        override fun onTabChange(tab: HomeTab) = selectTab(tab)
+                        override fun onQueryChange(query: String) = viewModel.onQueryChange(query)
+                        override fun onCircleChange(circle: Circle?) = viewModel.onCircleChange(circle)
+                        override fun onAddClick() = openEdit(null)
+                        override fun onPersonClick(id: String) = startActivity(PersonActivity.intent(this@ContactActivity, id))
+                        override fun onImportClick() {
+                            // The disclosure only comes before the first permission request; once
+                            // granted, importing again just runs.
+                            if (hasContactsPermission()) viewModel.importFromPhone()
+                            else showImportDisclosure = true
+                        }
+                        override fun onExportClick() {
+                            startOrExplain { exportFile.launch("contact-us-backup-${LocalDate.now()}.json") }
+                        }
+                        override fun onRestoreClick() {
+                            startOrExplain { restoreFile.launch(RESTORE_MIME_TYPES) }
+                        }
+                        override fun onSettingsClick() =
+                            startActivity(Intent(this@ContactActivity, SettingsActivity::class.java))
+                        override fun onPrivacyPolicyClick() {
+                            startOrExplain {
+                                startActivity(Intent(Intent.ACTION_VIEW, getString(R.string.privacy_policy_url).toUri()))
+                            }
+                        }
+                        override fun onPrivacyOptionsClick() {
+                            ConsentManager.showPrivacyOptions(this@ContactActivity) { errorMessage ->
+                                if (errorMessage != null) viewModel.reportError(errorMessage)
+                            }
+                        }
+                        override fun onEnableNotificationsClick() {
+                            requestNotifications()
+                        }
+                        override fun onReach(contact: Contact, channel: Channel) {
+                            val target = ReachOut.intent(this@ContactActivity, contact, channel)
+                            if (target == null) {
+                                scope.launch { snackbarHostState.showSnackbar(getString(R.string.whatsapp_needs_country_code)) }
+                                return
+                            }
+                            if (startOrExplain { startActivity(target) }) viewModel.recordContacted(contact.id)
+                        }
+                        override fun onMarkContacted(id: String) = viewModel.markContacted(id)
+                        override fun onOpenWhatsApp(
+                            digits: String,
+                            message: String,
+                            saveAsName: String?,
+                            displayNumber: String
+                        ) {
+                            val opened = startOrExplain { startActivity(ReachOut.whatsApp(digits, message)) }
+                            if (opened && saveAsName != null) {
+                                viewModel.saveTemporary(saveAsName, displayNumber, prefs.temporaryDays)
+                            }
+                        }
+                        override fun onKeep(id: String) = viewModel.keep(id)
                     }
                 )
 
@@ -129,11 +219,23 @@ class ContactActivity : AppCompatActivity() {
                         onDismiss = { showImportDisclosure = false }
                     )
                 }
+                if (showNotificationsRationale) {
+                    NotificationsRationale(
+                        onContinue = {
+                            showNotificationsRationale = false
+                            requestNotifications()
+                        },
+                        onDismiss = {
+                            showNotificationsRationale = false
+                            // Don't ask again after every import; the card on Upcoming stays.
+                            settings.askedForNotifications = true
+                        }
+                    )
+                }
             }
         }
 
-        // The splash normally settles consent before handing over. If the user skipped it or it
-        // timed out first, gather here so the form still appears; ads stay off until it settles.
+        // Ads stay off until UMP has settled consent; the form shows here on first launch.
         if (!ConsentManager.isSettled) ConsentManager.gather(this)
     }
 
@@ -141,14 +243,18 @@ class ContactActivity : AppCompatActivity() {
         ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) ==
             PackageManager.PERMISSION_GRANTED
 
-    /** Some stripped-down phones ship without a document picker or a browser. */
-    private fun startOrExplain(launch: () -> Unit) {
+    /**
+     * Some stripped-down phones ship without a dialler, document picker or browser. Returns
+     * whether the other app opened.
+     */
+    private fun startOrExplain(launch: () -> Unit): Boolean =
         try {
             launch()
+            true
         } catch (e: ActivityNotFoundException) {
             viewModel.reportError(getString(R.string.no_app_for_action))
+            false
         }
-    }
 
     /** Opens the edit screen. A null id starts a new contact. */
     private fun openEdit(contactId: String?) {

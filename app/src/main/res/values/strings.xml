@@ -3,10 +3,7 @@
 
     <!-- Admob -->
     <string name="admob_unit_id">ca-app-pub-4541063798492496~6134709371</string>
-    <string name="admob_app_open_ad_unit_id">ca-app-pub-4541063798492496/9654888656</string>
     <string name="admob_banner_ad_unit_id">ca-app-pub-4541063798492496/3093349734</string>
-
-    <string name="splash_activity_text" translatable="false">CONTACT US</string>
 
     <!-- Contact list -->
     <string name="contacts_title">Contacts</string>
@@ -30,7 +27,7 @@
     <string name="privacy_policy_url" translatable="false">https://github.com/William-Chow/Contact-Us/blob/main/PRIVACY.md</string>
     <string name="empty_contacts_import">Import from phone contacts</string>
     <string name="import_disclosure_title">Import phone contacts?</string>
-    <string name="import_disclosure_body">Contact Us will read the contacts saved on this phone and copy their names, phone numbers and email addresses into this app. We never receive them and they aren\'t used for ads. If Android backup is on, Android may include them in your own Google account backup.</string>
+    <string name="import_disclosure_body">Contact Us will read the contacts saved on this phone and copy their names, phone numbers, email addresses and birthdays into this app. We never receive them and they aren\'t used for ads. If Android backup is on, Android may include them in your own Google account backup.</string>
     <string name="import_disclosure_continue">Continue</string>
     <string name="not_now">Not now</string>
     <string name="import_permission_denied">Contacts access wasn\'t allowed, so nothing was imported. You can allow it in Settings.</string>
@@ -71,7 +68,6 @@
     <string name="action_message">Message</string>
     <string name="action_email">Email</string>
     <string name="no_app_for_action">No app on this phone can do that.</string>
-    <string name="skip"><![CDATA[Skip >>>]]></string>
 
     <string name="contact_name_empty">Enter a first or last name.</string>
     <string name="contact_email_invalid">Email is invalid.</string>
@@ -82,4 +78,162 @@
     <string name="delete">Delete</string>
     <string name="delete_contact">Delete contact</string>
     <string name="delete_contact_confirm">This contact will be removed from this device. This cannot be undone.</string>
+
+    <!-- 6.0: Upcoming, People, Chat without saving -->
+    <string name="tab_upcoming">Upcoming</string>
+    <string name="tab_people">People</string>
+    <string name="tab_chat">Chat</string>
+    <string name="chat_title">Chat without saving</string>
+    <string name="menu_reminder_settings">Reminder settings</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="yesterday">Yesterday</string>
+    <plurals name="in_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · turns %2$d</string>
+    <string name="catch_up_label">Catch up · %1$s</string>
+    <string name="catch_up_due_today">Due today</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="one">%1$d day overdue</item>
+        <item quantity="other">%1$d days overdue</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+
+    <!-- Person page and editor -->
+    <string name="section_birthday">Birthday</string>
+    <string name="section_keep_in_touch">Keep in touch</string>
+    <string name="section_notes">Notes</string>
+    <string name="section_reminders">Reminders</string>
+    <string name="section_circle">Group</string>
+    <string name="birthday_add">Add birthday</string>
+    <string name="birthday_next">Next birthday</string>
+    <string name="birthday_year_hint">Year (optional)</string>
+    <string name="birthday_invalid">That date doesn\'t exist.</string>
+    <string name="notes_add">Add notes</string>
+    <string name="notes_hint">How you met, their family, what you talked about…</string>
+    <string name="circle_all">All</string>
+    <string name="circle_family">Family</string>
+    <string name="circle_friends">Friends</string>
+    <string name="circle_work">Work</string>
+    <string name="circle_other">Other</string>
+    <string name="keep_in_touch_weekly">Every week</string>
+    <string name="keep_in_touch_fortnightly">Every 2 weeks</string>
+    <string name="keep_in_touch_monthly">Every month</string>
+    <string name="keep_in_touch_quarterly">Every 3 months</string>
+    <string name="keep_in_touch_twice_a_year">Every 6 months</string>
+    <string name="keep_in_touch_yearly">Every year</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="one">Every %1$d day</item>
+        <item quantity="other">Every %1$d days</item>
+    </plurals>
+    <string name="keep_in_touch_off">Off</string>
+    <string name="keep_in_touch_reminder">Keep in touch</string>
+    <string name="keep_in_touch_set">Set a reminder</string>
+    <string name="keep_in_touch_next">Next catch-up</string>
+    <string name="keep_in_touch_explain">Get a reminder when it has been this long since you last called or messaged them from this app.</string>
+    <string name="last_contacted">Last contacted</string>
+    <string name="last_contacted_never">Not yet</string>
+    <string name="action_mark_contacted">Contacted today</string>
+    <string name="action_mark_contacted_short">Done</string>
+    <string name="marked_contacted">Marked as contacted today.</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">Add the country code to this number to open WhatsApp.</string>
+    <string name="back">Back</string>
+    <string name="edit">Edit</string>
+    <string name="ok">OK</string>
+    <string name="remove">Remove</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_today">Today</string>
+    <string name="upcoming_coming_up">Coming up</string>
+    <string name="upcoming_empty_title">Nothing coming up</string>
+    <string name="upcoming_empty_hint">No birthdays or catch-ups in the next 30 days. Import your phone contacts to bring in their birthdays, or open someone in People to add one.</string>
+    <string name="upcoming_empty_open_people">Open People</string>
+    <string name="welcome_title">Never miss a birthday</string>
+    <string name="welcome_hint">Bring in the birthdays saved in your phone contacts and get a reminder on the day. Add keep-in-touch reminders for the people you don\'t want to drift away from.</string>
+    <string name="welcome_import">Import phone contacts</string>
+    <string name="notifications_card">Turn on notifications to get reminded on the day.</string>
+    <string name="notifications_turn_on">Turn on</string>
+    <string name="notifications_rationale_title">Get birthday reminders?</string>
+    <string name="notifications_rationale_body">Contact Us can remind you on the morning of each birthday, and when it\'s time to catch up with someone. Reminders are worked out on your phone; nothing is sent anywhere.</string>
+
+    <!-- Chat without saving -->
+    <string name="chat_intro">Message a number on WhatsApp without adding it to your phone\'s contacts: a delivery, a seller, a one-off booking.</string>
+    <string name="chat_number">Phone number</string>
+    <string name="chat_number_hint">Phone number</string>
+    <string name="chat_paste">Paste</string>
+    <string name="chat_hint_local">Numbers without a country code are read as %1$s numbers.</string>
+    <string name="chat_hint_country_code">Include the country code, for example +60 12 345 6789.</string>
+    <string name="chat_number_invalid">Check the number, or add its country code (for example +60).</string>
+    <string name="chat_will_open">Opens a chat with %1$s</string>
+    <string name="chat_message">Message</string>
+    <string name="chat_message_hint">First message (optional)</string>
+    <string name="chat_save_temporary">Save as a temporary contact</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="one">Deleted after %1$d day unless you keep it</item>
+        <item quantity="other">Deleted after %1$d days unless you keep it</item>
+    </plurals>
+    <string name="chat_name_hint">Name (optional)</string>
+    <string name="chat_open_whatsapp">Open in WhatsApp</string>
+    <string name="chat_temporary_contacts">Temporary contacts</string>
+    <string name="temporary_contact">Temporary contact</string>
+    <string name="temporary_keep">Keep</string>
+    <string name="temporary_kept">Kept. You\'ll find them in People.</string>
+    <string name="temporary_deleted_today">Deleted today</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="one">Deleted in %1$d day</item>
+        <item quantity="other">Deleted in %1$d days</item>
+    </plurals>
+
+    <!-- Reminder settings -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_off">Off for this app</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_time">Reminder time</string>
+    <string name="settings_birthdays">Birthdays</string>
+    <string name="settings_day_before">Also the day before</string>
+    <string name="settings_catch_ups">Keep-in-touch reminders</string>
+    <string name="settings_temporary_keep_for">Keep for</string>
+    <string name="settings_footer">Reminders are worked out on this phone from the birthdays and reminders you saved. Nothing is sent to us.</string>
+
+    <!-- Notifications -->
+    <string name="channel_birthdays">Birthdays</string>
+    <string name="channel_birthdays_description">On the day of a birthday, and the day before if you turn that on.</string>
+    <string name="channel_catch_ups">Keep in touch</string>
+    <string name="channel_catch_ups_description">When it\'s time to catch up with someone.</string>
+    <string name="notify_birthday_today">It\'s %1$s\'s birthday today 🎂</string>
+    <string name="notify_birthday_today_age">%1$s turns %2$d today 🎂</string>
+    <string name="notify_birthday_today_text">Send your wishes.</string>
+    <string name="notify_birthday_tomorrow">%1$s\'s birthday is tomorrow</string>
+    <string name="notify_birthday_tomorrow_age">%1$s turns %2$d tomorrow</string>
+    <string name="notify_birthday_tomorrow_text">A good moment to plan something.</string>
+    <string name="notify_catch_up">Time to catch up with %1$s</string>
+    <string name="notify_catch_up_text_due">You wanted to keep in touch. Say hi?</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="one">It\'s %1$d day past your keep-in-touch reminder.</item>
+        <item quantity="other">It\'s %1$d days past your keep-in-touch reminder.</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="one">%1$d birthday added</item>
+        <item quantity="other">%1$d birthdays added</item>
+    </plurals>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">Upcoming birthdays</string>
+    <string name="widget_description">Today\'s and upcoming birthdays, and who\'s due a catch-up.</string>
+    <string name="widget_empty">No birthdays or catch-ups in the next 30 days.</string>
 </resources>

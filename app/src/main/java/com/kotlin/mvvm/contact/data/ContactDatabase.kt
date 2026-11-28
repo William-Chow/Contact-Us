@@ -1,6 +1,7 @@
 package com.kotlin.mvvm.contact.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -8,10 +9,12 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 // The schema is exported to app/schemas (see the room block in app/build.gradle). v1 predates the
-// export, which is why MIGRATION_1_2 is hand-written.
+// export, which is why MIGRATION_1_2 is hand-written. v3 (6.0) only adds nullable columns for
+// birthdays, notes, groups, keep-in-touch reminders and temporary contacts, so Room generates it.
 @Database(
     entities = [ContactEntity::class, DeletedContactEntity::class],
-    version = 2
+    version = 3,
+    autoMigrations = [AutoMigration(from = 2, to = 3)]
 )
 abstract class ContactDatabase : RoomDatabase() {
 

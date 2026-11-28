@@ -17,6 +17,24 @@ interface ContactDao {
     @Query("SELECT * FROM contacts WHERE id = :id")
     suspend fun getById(id: String): ContactEntity?
 
+    @Query("SELECT * FROM contacts WHERE id = :id")
+    fun observeById(id: String): Flow<ContactEntity?>
+
+    @Query("UPDATE contacts SET lastContactedAt = :at WHERE id = :id")
+    suspend fun markContacted(id: String, at: Long)
+
+    /** Turns a temporary contact into a normal one. */
+    @Query("UPDATE contacts SET expiresAt = NULL WHERE id = :id")
+    suspend fun keep(id: String)
+
+    /** Temporary contacts are not worth a tombstone: their ids are random and never re-imported. */
+    @Query("DELETE FROM contacts WHERE expiresAt IS NOT NULL AND expiresAt <= :now")
+    suspend fun deleteExpired(now: Long): Int
+
+    /** Adds a birthday found on the phone, but never replaces one the user set here. */
+    @Query("UPDATE contacts SET birthday = :birthday WHERE id = :id AND birthday IS NULL")
+    suspend fun fillBirthday(id: String, birthday: String): Int
+
     @Query("SELECT COUNT(*) FROM contacts")
     suspend fun count(): Int
 

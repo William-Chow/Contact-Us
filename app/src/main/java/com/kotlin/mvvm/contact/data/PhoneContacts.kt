@@ -6,10 +6,12 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Email
+import android.provider.ContactsContract.CommonDataKinds.Event
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.CommonDataKinds.StructuredName
 import android.provider.ContactsContract.Data
 import androidx.activity.result.contract.ActivityResultContract
+import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.Contact
 
 /** One row of the phone's ContactsContract.Data table, reduced to what the import needs. */
@@ -47,9 +49,15 @@ object PhoneContactsMapper {
                 firstName = firstName,
                 lastName = lastName,
                 email = preferred(group, Email.CONTENT_ITEM_TYPE),
-                phone = preferred(group, Phone.CONTENT_ITEM_TYPE)
+                phone = preferred(group, Phone.CONTENT_ITEM_TYPE),
+                birthday = birthday(group)
             )
         }
+
+    /** The contact's birthday event (an Event row of TYPE_BIRTHDAY), if it is a date we can read. */
+    fun birthday(group: List<PhoneContactRow>): Birthday? =
+        group.filter { it.mimeType == Event.CONTENT_ITEM_TYPE && it.data2 == Event.TYPE_BIRTHDAY.toString() }
+            .firstNotNullOfOrNull { Birthday.parse(it.data1) }
 
     /**
      * Splits a display name at its last space: "Grace Brewster Hopper" → ("Grace Brewster",
@@ -95,7 +103,7 @@ class PhoneContactsReader(private val resolver: ContentResolver) : PhoneContacts
     /**
      * The contact behind a phone number the user picked with [PickPhoneContact]. The picker's
      * one-off grant covers only that number's row (name and number). With READ_CONTACTS also held,
-     * the proper first/last name and the email address are filled in too.
+     * the proper first/last name, the email address and the birthday are filled in too.
      */
     override fun readPicked(phoneUri: Uri): Contact? {
         val picked = resolver.query(
@@ -124,7 +132,8 @@ class PhoneContactsReader(private val resolver: ContentResolver) : PhoneContacts
             firstName = fullDetails?.firstName ?: first,
             lastName = fullDetails?.lastName ?: last,
             email = fullDetails?.email,
-            phone = number?.trim()?.ifBlank { null } ?: fullDetails?.phone
+            phone = number?.trim()?.ifBlank { null } ?: fullDetails?.phone,
+            birthday = fullDetails?.birthday
         )
     }
 
@@ -132,10 +141,11 @@ class PhoneContactsReader(private val resolver: ContentResolver) : PhoneContacts
         val mimeTypes = arrayOf(
             StructuredName.CONTENT_ITEM_TYPE,
             Phone.CONTENT_ITEM_TYPE,
-            Email.CONTENT_ITEM_TYPE
+            Email.CONTENT_ITEM_TYPE,
+            Event.CONTENT_ITEM_TYPE
         )
         val selection = buildString {
-            append("${Data.MIMETYPE} IN (?, ?, ?)")
+            append("${Data.MIMETYPE} IN (?, ?, ?, ?)")
             if (extraSelection != null) append(" AND ($extraSelection)")
         }
         val rows = mutableListOf<PhoneContactRow>()

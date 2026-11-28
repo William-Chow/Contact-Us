@@ -14,8 +14,8 @@ android {
         applicationId = "com.kotlin.mvvm.contact"
         minSdk = 28
         targetSdk = 36
-        versionCode = 10
-        versionName = "5.2.3"
+        versionCode = 11
+        versionName = "6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -104,4 +104,10 @@ dependencies {
 
     // ViewModel utilities for Compose
     implementation libs.lifecycle.viewmodel.compose
+    implementation libs.lifecycle.runtime.compose
+
+    // Daily birthday and keep-in-touch reminders
+    implementation libs.work.runtime.ktx
+    // Home screen widget
+    implementation libs.glance.appwidget
 }
