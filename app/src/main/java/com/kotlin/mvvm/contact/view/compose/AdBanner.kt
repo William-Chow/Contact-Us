@@ -1,5 +1,10 @@
 package com.kotlin.mvvm.contact.view.compose
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -8,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -38,5 +44,18 @@ fun AdBanner(modifier: Modifier = Modifier) {
         onDispose { adView.destroy() }
     }
 
-    AndroidView(modifier = modifier, factory = { adView })
+    // Both callers dock the banner at the bottom: under scrolling rows and the FAB, and on Home
+    // directly on top of the navigation bar. Flush against those, taps meant for the app landed on
+    // the ad (the banner ran a 5% CTR, the old app-open ad 34%; about 1% is normal), and AdMob
+    // treats accidental clicks as invalid traffic. The divider marks where the ad starts, and the
+    // padding keeps a strip that belongs to neither on both sides.
+    Column(modifier = modifier) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        AndroidView(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp, bottom = 16.dp),
+            factory = { adView }
+        )
+    }
 }
