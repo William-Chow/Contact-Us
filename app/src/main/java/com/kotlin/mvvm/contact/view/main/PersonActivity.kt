@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.Utils
+import com.kotlin.mvvm.contact.reach.BirthdayCard
 import com.kotlin.mvvm.contact.reach.ReachOut
 import com.kotlin.mvvm.contact.view.compose.ContactUsTheme
 import com.kotlin.mvvm.contact.view.compose.PersonScreen
@@ -113,6 +114,23 @@ class PersonActivity : AppCompatActivity() {
                                     viewModel.recordContacted()
                                 } catch (e: ActivityNotFoundException) {
                                     scope.launch { snackbarHostState.showSnackbar(getString(R.string.no_app_for_action)) }
+                                }
+                            }
+                        },
+                        onSendCard = { message, style ->
+                            wishOpen = false
+                            scope.launch {
+                                // Plain text if the picture can't be made (no space left, say).
+                                val target = try {
+                                    BirthdayCard.shareIntent(this@PersonActivity, person, message, style)
+                                } catch (e: Exception) {
+                                    ReachOut.share(message, getString(R.string.wish_share_title))
+                                }
+                                try {
+                                    startActivity(target)
+                                    viewModel.recordContacted()
+                                } catch (e: ActivityNotFoundException) {
+                                    snackbarHostState.showSnackbar(getString(R.string.no_app_for_action))
                                 }
                             }
                         },

@@ -291,6 +291,10 @@
     <string name="wish_via_sms">SMS</string>
     <string name="wish_via_more">تطبيقات أخرى</string>
     <string name="wish_share_title">إرسال التهنئة عبر</string>
+    <string name="wish_via_card">إرسال كبطاقة</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">عيد ميلاد سعيد</string>
+    <string name="card_footer">Contact Us: تذكير عيد الميلاد</string>
     <string name="wish_1">عيد ميلاد سعيد يا %1$s! 🎂 كل سنة وأنت بخير، وأتمنى لك سنة جديدة جميلة.</string>
     <string name="wish_2">عقبال 100 سنة يا %1$s! أتمنى لك الصحة والسعادة والنجاح دائمًا. 🎉</string>
     <string name="wish_3">يا %1$s، عيد ميلاد سعيد! 🥳 أتمنى لك يومًا رائعًا وسنة أروع!</string>

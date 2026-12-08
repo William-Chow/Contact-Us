@@ -32,6 +32,7 @@ import com.kotlin.mvvm.contact.Utils
 import com.kotlin.mvvm.contact.ads.ConsentManager
 import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
+import com.kotlin.mvvm.contact.reach.BirthdayCard
 import com.kotlin.mvvm.contact.reach.Channel
 import com.kotlin.mvvm.contact.reach.PhoneNumbers
 import com.kotlin.mvvm.contact.reach.ReachOut
@@ -229,6 +230,18 @@ class ContactActivity : AppCompatActivity() {
                                 Toast.makeText(this, R.string.whatsapp_needs_country_code, Toast.LENGTH_LONG).show()
                             } else {
                                 wishForId = null
+                                if (startOrExplain { startActivity(target) }) viewModel.recordContacted(person.id)
+                            }
+                        },
+                        onSendCard = { message, style ->
+                            wishForId = null
+                            scope.launch {
+                                // Plain text if the picture can't be made (no space left, say).
+                                val target = try {
+                                    BirthdayCard.shareIntent(this@ContactActivity, person, message, style)
+                                } catch (e: Exception) {
+                                    ReachOut.share(message, getString(R.string.wish_share_title))
+                                }
                                 if (startOrExplain { startActivity(target) }) viewModel.recordContacted(person.id)
                             }
                         },

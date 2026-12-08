@@ -249,6 +249,10 @@
     <string name="wish_via_sms">SMS</string>
     <string name="wish_via_more">Outros apps</string>
     <string name="wish_share_title">Enviar parabéns por</string>
+    <string name="wish_via_card">Enviar como cartão</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">Feliz aniversário</string>
+    <string name="card_footer">Contact Us: Aniversários</string>
     <string name="wish_1">Feliz aniversário, %1$s! 🎂 Que esse novo ano de vida seja maravilhoso.</string>
     <string name="wish_2">Parabéns, %1$s! Muitos anos de vida, com muita saúde, felicidade e sucesso. 🎉</string>
     <string name="wish_3">Feliz aniversário, %1$s! 🥳 Que o seu dia seja incrível e o ano todo, sensacional!</string>

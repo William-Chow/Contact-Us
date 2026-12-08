@@ -1,7 +1,10 @@
 package com.kotlin.mvvm.contact.view.compose
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.model.Contact
@@ -40,13 +44,15 @@ import com.kotlin.mvvm.contact.reach.ReachOut
 
 /**
  * A ready-made birthday message for [contact], which the user can swap for another or edit, then
- * send on WhatsApp, by SMS or with any other app. [onSend] gets null as the channel for "More
- * apps" (the share sheet).
+ * send on WhatsApp, by SMS or with any other app, as text or on a birthday card picture.
+ * [onSend] gets null as the channel for "More apps" (the share sheet); [onSendCard] gets the
+ * message and which template it came from, which picks the card's colours.
  */
 @Composable
 fun WishDialog(
     contact: Contact,
     onSend: (channel: Channel?, message: String) -> Unit,
+    onSendCard: (message: String, style: Int) -> Unit,
     onDismiss: () -> Unit
 ) {
     val name = Wishes.greetingName(contact)
@@ -76,6 +82,10 @@ fun WishDialog(
                 Spacer(modifier = Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val text = message.trim()
+                    val outlined = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.tertiary)
+                    val outline = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
+                    // Half-width buttons: less side padding, so "Outros apps" and the like fit.
+                    val halfPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     if (canMessage) {
                         Button(
                             onClick = { onSend(Channel.WHATSAPP, text) },
@@ -90,22 +100,45 @@ fun WishDialog(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(R.string.wish_via_whatsapp))
                         }
-                        FilledTonalButton(
-                            onClick = { onSend(Channel.MESSAGE, text) },
-                            enabled = text.isNotEmpty(),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(stringResource(R.string.wish_via_sms))
-                        }
                     }
-                    OutlinedButton(
-                        onClick = { onSend(null, text) },
+                    FilledTonalButton(
+                        onClick = { onSendCard(text, index) },
                         enabled = text.isNotEmpty(),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.ic_cake), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(stringResource(R.string.wish_via_more))
+                        Text(stringResource(R.string.wish_via_card))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (canMessage) {
+                            OutlinedButton(
+                                onClick = { onSend(Channel.MESSAGE, text) },
+                                enabled = text.isNotEmpty(),
+                                colors = outlined,
+                                border = outline,
+                                contentPadding = halfPadding,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(stringResource(R.string.wish_via_sms), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = { onSend(null, text) },
+                            enabled = text.isNotEmpty(),
+                            colors = outlined,
+                            border = outline,
+                            contentPadding = halfPadding,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.wish_via_more), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
             }

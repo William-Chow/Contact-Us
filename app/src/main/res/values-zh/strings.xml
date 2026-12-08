@@ -221,6 +221,10 @@
     <string name="wish_via_sms">短信</string>
     <string name="wish_via_more">其他应用</string>
     <string name="wish_share_title">用以下方式发送祝福</string>
+    <string name="wish_via_card">做成贺卡发送</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">生日快乐</string>
+    <string name="card_footer">Contact Us：生日提醒</string>
     <string name="wish_1">%1$s，生日快乐！🎂 祝你新的一岁一切顺利。</string>
     <string name="wish_2">%1$s，生日快乐！祝你身体健康、开心如意、事事顺心。🎉</string>
     <string name="wish_3">%1$s 生日快乐！🥳 今天玩得开心，新的一年精彩不断！</string>

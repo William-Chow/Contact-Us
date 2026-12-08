@@ -235,6 +235,10 @@
     <string name="wish_via_sms">SMS</string>
     <string name="wish_via_more">और ऐप</string>
     <string name="wish_share_title">इससे शुभकामनाएँ भेजें</string>
+    <string name="wish_via_card">कार्ड बनाकर भेजें</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">जन्मदिन मुबारक</string>
+    <string name="card_footer">Contact Us: जन्मदिन रिमाइंडर</string>
     <string name="wish_1">जन्मदिन की हार्दिक शुभकामनाएँ, %1$s! 🎂 आने वाला साल आपके लिए बहुत शानदार हो।</string>
     <string name="wish_2">%1$s, जन्मदिन की ढेरों बधाइयाँ! ऐसा खुशियों भरा दिन बार-बार आए। आप हमेशा स्वस्थ, खुश और कामयाब रहें। 🎉</string>
     <string name="wish_3">हैप्पी बर्थडे %1$s! 🥳 आज का दिन धमाकेदार हो और पूरा साल ज़बरदस्त!</string>

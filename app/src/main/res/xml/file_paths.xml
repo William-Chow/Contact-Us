@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Birthday card pictures, shared with the app the user picks. Nothing else is served. -->
+<paths>
+    <cache-path name="cards" path="cards/" />
+</paths>
