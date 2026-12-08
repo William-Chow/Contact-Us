@@ -19,6 +19,7 @@ BIRTHDAY WISHES
 • From the reminder to a ready-made birthday message in one tap
 • Pick another message or write your own
 • Send it on WhatsApp, by SMS or with any other app
+• Or send it as a colourful birthday card picture
 
 BIRTHDAY REMINDERS
 • Import birthdays from your phone contacts in one tap

@@ -19,6 +19,7 @@ MENSAGENS DE PARABÉNS
 • Do lembrete a uma mensagem de parabéns pronta com um toque
 • Escolha outra mensagem ou escreva a sua
 • Envie pelo WhatsApp, por SMS ou por qualquer outro app
+• Ou envie como um cartão de aniversário colorido
 
 LEMBRETES DE ANIVERSÁRIO
 • Importe os aniversários dos contatos do celular com um toque
