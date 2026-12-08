@@ -35,6 +35,10 @@ interface ContactDao {
     @Query("UPDATE contacts SET birthday = :birthday WHERE id = :id AND birthday IS NULL")
     suspend fun fillBirthday(id: String, birthday: String): Int
 
+    /** Sets or clears a birthday from the Add birthdays list. */
+    @Query("UPDATE contacts SET birthday = :birthday WHERE id = :id")
+    suspend fun setBirthday(id: String, birthday: String?): Int
+
     @Query("SELECT COUNT(*) FROM contacts")
     suspend fun count(): Int
 

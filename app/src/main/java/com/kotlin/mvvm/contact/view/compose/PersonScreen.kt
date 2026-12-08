@@ -11,14 +11,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -53,8 +58,10 @@ fun PersonScreen(
     onEditClick: () -> Unit,
     onReach: (Channel) -> Unit,
     onMarkContacted: () -> Unit,
-    onKeepClick: () -> Unit
+    onKeepClick: () -> Unit,
+    onWishClick: () -> Unit
 ) {
+    val nextBirthday = Reminders.nextBirthday(contact, today)
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { PersonHeader(onBackClick = onBackClick, onEditClick = onEditClick) },
@@ -131,6 +138,23 @@ fun PersonScreen(
                 )
             }
 
+            if (nextBirthday?.daysAway == 0) {
+                Button(
+                    onClick = onWishClick,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    modifier = Modifier
+                        .padding(top = 20.dp)
+                        .align(Alignment.CenterHorizontally)
+                ) {
+                    Icon(painterResource(R.drawable.ic_cake), contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.wish_send), fontWeight = FontWeight.Bold)
+                }
+            }
+
             contact.expiresAt?.let { expiresAt ->
                 Spacer(modifier = Modifier.height(20.dp))
                 GroupedCard {
@@ -157,7 +181,7 @@ fun PersonScreen(
                         onClick = onEditClick
                     )
                 } else {
-                    val next = Reminders.nextBirthday(contact, today)!!
+                    val next = nextBirthday!!
                     InfoRow(label = stringResource(R.string.section_birthday), value = birthdayText(birthday))
                     CardDivider()
                     InfoRow(

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- हिंदी। ऐप का नाम और AdMob नंबर का अनुवाद नहीं होता, ये values/strings.xml से लिए जाते हैं। -->
+<resources>
+    <!-- Contact list -->
+    <string name="contacts_title">कॉन्टैक्ट</string>
+    <string name="search_contacts">कॉन्टैक्ट खोजें</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%1$d कॉन्टैक्ट</item>
+        <item quantity="other">%1$d कॉन्टैक्ट</item>
+    </plurals>
+    <string name="cd_privacy_options">प्राइवेसी के विकल्प</string>
+    <string name="new_contact_fab">नया कॉन्टैक्ट</string>
+    <string name="empty_contacts">कोई कॉन्टैक्ट नहीं</string>
+    <string name="empty_contacts_hint">आप जो कॉन्टैक्ट जोड़ेंगे, वे यहाँ दिखेंगे।</string>
+    <string name="empty_contacts_cta">कॉन्टैक्ट जोड़ें</string>
+    <string name="no_results">कोई नतीजा नहीं</string>
+    <string name="cd_more_options">और विकल्प</string>
+    <string name="menu_import_phone">फ़ोन के कॉन्टैक्ट इम्पोर्ट करें</string>
+    <string name="menu_export_backup">बैकअप एक्सपोर्ट करें</string>
+    <string name="menu_restore_backup">बैकअप से रीस्टोर करें</string>
+    <string name="menu_privacy_policy">प्राइवेसी पॉलिसी</string>
+    <string name="empty_contacts_import">फ़ोन के कॉन्टैक्ट से इम्पोर्ट करें</string>
+    <string name="import_disclosure_title">फ़ोन के कॉन्टैक्ट इम्पोर्ट करें?</string>
+    <string name="import_disclosure_body">Contact Us इस फ़ोन में सेव कॉन्टैक्ट पढ़ेगा और उनके नाम, फ़ोन नंबर, ईमेल पते और जन्मदिन इस ऐप में कॉपी करेगा। ये हम तक कभी नहीं पहुँचते और विज्ञापनों के लिए इस्तेमाल नहीं होते। अगर Android बैकअप चालू है, तो Android इन्हें आपके अपने Google अकाउंट के बैकअप में शामिल कर सकता है।</string>
+    <string name="import_disclosure_continue">जारी रखें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="import_permission_denied">कॉन्टैक्ट की अनुमति नहीं मिली, इसलिए कुछ भी इम्पोर्ट नहीं हुआ। आप सेटिंग में जाकर अनुमति दे सकते हैं।</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d कॉन्टैक्ट इम्पोर्ट हुआ</item>
+        <item quantity="other">%1$d कॉन्टैक्ट इम्पोर्ट हुए</item>
+    </plurals>
+    <string name="import_up_to_date">सब पहले से अपडेट है</string>
+    <plurals name="backup_exported">
+        <item quantity="one">बैकअप सेव हो गया (%1$d कॉन्टैक्ट)</item>
+        <item quantity="other">बैकअप सेव हो गया (%1$d कॉन्टैक्ट)</item>
+    </plurals>
+    <string name="backup_exported_empty">बैकअप सेव हो गया (कोई कॉन्टैक्ट नहीं)</string>
+    <string name="export_failed">बैकअप सेव नहीं हो सका। फिर से कोशिश करें।</string>
+    <plurals name="restore_added">
+        <item quantity="one">%1$d कॉन्टैक्ट रीस्टोर हुआ</item>
+        <item quantity="other">%1$d कॉन्टैक्ट रीस्टोर हुए</item>
+    </plurals>
+    <string name="restore_invalid">यह फ़ाइल Contact Us का बैकअप नहीं है।</string>
+    <string name="restore_read_failed">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="storage_error">इस डिवाइस पर कॉन्टैक्ट अपडेट नहीं हो सके। फिर से कोशिश करें।</string>
+
+    <!-- Edit contact -->
+    <string name="new_contact">नया कॉन्टैक्ट</string>
+    <string name="edit_contact">कॉन्टैक्ट एडिट करें</string>
+
+    <string name="save">सेव करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="main_information">मुख्य जानकारी</string>
+    <string name="sub_information">अन्य जानकारी</string>
+    <string name="first_name">पहला नाम</string>
+    <string name="email">ईमेल</string>
+    <string name="phone">फ़ोन</string>
+    <string name="last_name">सरनेम</string>
+    <string name="fill_from_contacts">फ़ोन के कॉन्टैक्ट से भरें</string>
+    <string name="pick_contact_failed">यह कॉन्टैक्ट पढ़ा नहीं जा सका।</string>
+    <string name="action_call">कॉल करें</string>
+    <string name="action_message">मैसेज करें</string>
+    <string name="action_email">ईमेल करें</string>
+    <string name="no_app_for_action">इस फ़ोन में ऐसा कोई ऐप नहीं है जो यह कर सके।</string>
+
+    <string name="contact_name_empty">पहला नाम या सरनेम डालें।</string>
+    <string name="contact_email_invalid">ईमेल सही नहीं है।</string>
+    <string name="contact_update_success">कॉन्टैक्ट अपडेट हो गया।</string>
+    <string name="contact_added_success">कॉन्टैक्ट जुड़ गया।</string>
+    <string name="contact_deleted">कॉन्टैक्ट डिलीट हो गया।</string>
+    <string name="contact_not_found">यह कॉन्टैक्ट अब मौजूद नहीं है।</string>
+    <string name="delete">डिलीट करें</string>
+    <string name="delete_contact">कॉन्टैक्ट डिलीट करें</string>
+    <string name="delete_contact_confirm">यह कॉन्टैक्ट इस डिवाइस से हटा दिया जाएगा। इसे वापस नहीं लाया जा सकता।</string>
+
+    <!-- 6.0: Upcoming, People, Chat without saving -->
+    <string name="tab_upcoming">आने वाले</string>
+    <string name="tab_people">लोग</string>
+    <string name="tab_chat">चैट</string>
+    <string name="chat_title">बिना सेव किए चैट</string>
+    <string name="menu_reminder_settings">रिमाइंडर सेटिंग</string>
+    <string name="today">आज</string>
+    <string name="tomorrow">कल</string>
+    <string name="yesterday">कल</string>
+    <plurals name="in_days">
+        <item quantity="one">%1$d दिन में</item>
+        <item quantity="other">%1$d दिन में</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · %2$d साल के होंगे</string>
+    <string name="catch_up_label">हालचाल पूछें · %1$s</string>
+    <string name="catch_up_due_today">आज करना है</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="one">%1$d दिन की देरी</item>
+        <item quantity="other">%1$d दिन की देरी</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="one">%1$d दिन में</item>
+        <item quantity="other">%1$d दिन में</item>
+    </plurals>
+
+    <!-- Person page and editor -->
+    <string name="section_birthday">जन्मदिन</string>
+    <string name="section_keep_in_touch">संपर्क में रहें</string>
+    <string name="section_notes">नोट्स</string>
+    <string name="section_reminders">रिमाइंडर</string>
+    <string name="section_circle">ग्रुप</string>
+    <string name="birthday_add">जन्मदिन जोड़ें</string>
+    <string name="birthday_next">अगला जन्मदिन</string>
+    <string name="birthday_year_hint">साल (ज़रूरी नहीं)</string>
+    <string name="birthday_invalid">ऐसी कोई तारीख नहीं होती।</string>
+    <string name="notes_add">नोट्स जोड़ें</string>
+    <string name="notes_hint">कैसे मिले, उनका परिवार, किस बारे में बात हुई…</string>
+    <string name="circle_all">सभी</string>
+    <string name="circle_family">परिवार</string>
+    <string name="circle_friends">दोस्त</string>
+    <string name="circle_work">काम</string>
+    <string name="circle_other">अन्य</string>
+    <string name="keep_in_touch_weekly">हर हफ़्ते</string>
+    <string name="keep_in_touch_fortnightly">हर 2 हफ़्ते</string>
+    <string name="keep_in_touch_monthly">हर महीने</string>
+    <string name="keep_in_touch_quarterly">हर 3 महीने</string>
+    <string name="keep_in_touch_twice_a_year">हर 6 महीने</string>
+    <string name="keep_in_touch_yearly">हर साल</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="one">हर %1$d दिन</item>
+        <item quantity="other">हर %1$d दिन</item>
+    </plurals>
+    <string name="keep_in_touch_off">बंद</string>
+    <string name="keep_in_touch_reminder">संपर्क में रहें</string>
+    <string name="keep_in_touch_set">रिमाइंडर सेट करें</string>
+    <string name="keep_in_touch_next">अगली बातचीत</string>
+    <string name="keep_in_touch_explain">आपने इस ऐप से उन्हें आख़िरी बार जब कॉल या मैसेज किया था, उसके बाद इतना समय बीत जाने पर आपको रिमाइंडर मिलेगा।</string>
+    <string name="last_contacted">आख़िरी बातचीत</string>
+    <string name="last_contacted_never">अभी तक नहीं</string>
+    <string name="action_mark_contacted">आज बात हुई</string>
+    <string name="action_mark_contacted_short">हो गया</string>
+    <string name="marked_contacted">आज की बातचीत दर्ज हो गई।</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">WhatsApp खोलने के लिए इस नंबर में कंट्री कोड जोड़ें।</string>
+    <string name="back">वापस</string>
+    <string name="edit">एडिट करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="remove">हटाएँ</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_today">आज</string>
+    <string name="upcoming_coming_up">जल्द आने वाले</string>
+    <string name="upcoming_empty_title">फ़िलहाल कुछ नहीं</string>
+    <string name="upcoming_empty_hint">अगले 30 दिनों में कोई जन्मदिन या बातचीत का रिमाइंडर नहीं है। अपने खास लोगों के जन्मदिन जोड़ें, आपको उसी दिन रिमाइंडर मिल जाएगा।</string>
+    <string name="upcoming_empty_open_people">लोग खोलें</string>
+    <string name="welcome_title">अब कोई जन्मदिन न भूलें</string>
+    <string name="welcome_hint">अपने फ़ोन के कॉन्टैक्ट में सेव जन्मदिन यहाँ ले आएँ और उसी दिन रिमाइंडर पाएँ। जिन लोगों से दूरी नहीं बढ़ने देना चाहते, उनके लिए संपर्क में रहने के रिमाइंडर लगाएँ।</string>
+    <string name="welcome_import">फ़ोन के कॉन्टैक्ट इम्पोर्ट करें</string>
+    <string name="notifications_card">उसी दिन रिमाइंडर पाने के लिए नोटिफ़िकेशन चालू करें।</string>
+    <string name="notifications_turn_on">चालू करें</string>
+    <string name="notifications_rationale_title">जन्मदिन के रिमाइंडर चाहिए?</string>
+    <string name="notifications_rationale_body">Contact Us हर जन्मदिन की सुबह आपको याद दिला सकता है, और तब भी जब किसी से बात करने का समय हो। रिमाइंडर आपके फ़ोन पर ही तय होते हैं; कुछ भी कहीं नहीं भेजा जाता।</string>
+
+    <!-- Chat without saving -->
+    <string name="chat_intro">किसी नंबर को फ़ोन के कॉन्टैक्ट में जोड़े बिना WhatsApp पर मैसेज करें: डिलीवरी वाले, सेलर या एक बार की बुकिंग के लिए।</string>
+    <string name="chat_number">फ़ोन नंबर</string>
+    <string name="chat_number_hint">फ़ोन नंबर</string>
+    <string name="chat_paste">पेस्ट करें</string>
+    <string name="chat_hint_local">बिना कंट्री कोड वाले नंबर %1$s के नंबर माने जाएँगे।</string>
+    <string name="chat_hint_country_code">कंट्री कोड के साथ लिखें, जैसे +91 98765 43210</string>
+    <string name="chat_number_invalid">नंबर जाँचें, या उसका कंट्री कोड जोड़ें (जैसे +91)।</string>
+    <string name="chat_will_open">%1$s के साथ चैट खुलेगी</string>
+    <string name="chat_message">मैसेज</string>
+    <string name="chat_message_hint">पहला मैसेज (ज़रूरी नहीं)</string>
+    <string name="chat_save_temporary">टेम्परेरी कॉन्टैक्ट के रूप में सेव करें</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="one">%1$d दिन बाद डिलीट हो जाएगा, अगर आप इसे न रखें</item>
+        <item quantity="other">%1$d दिन बाद डिलीट हो जाएगा, अगर आप इसे न रखें</item>
+    </plurals>
+    <string name="chat_name_hint">नाम (ज़रूरी नहीं)</string>
+    <string name="chat_open_whatsapp">WhatsApp में खोलें</string>
+    <string name="chat_temporary_contacts">टेम्परेरी कॉन्टैक्ट</string>
+    <string name="temporary_contact">टेम्परेरी कॉन्टैक्ट</string>
+    <string name="temporary_keep">रखें</string>
+    <string name="temporary_kept">रख लिया गया। यह आपको लोग टैब में मिलेगा।</string>
+    <string name="temporary_deleted_today">आज डिलीट होगा</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="one">%1$d दिन में डिलीट होगा</item>
+        <item quantity="other">%1$d दिन में डिलीट होगा</item>
+    </plurals>
+
+    <!-- Reminder settings -->
+    <string name="settings_notifications">नोटिफ़िकेशन</string>
+    <string name="settings_notifications_off">इस ऐप के लिए बंद हैं</string>
+    <string name="settings_reminders">रिमाइंडर</string>
+    <string name="settings_time">रिमाइंडर का समय</string>
+    <string name="settings_birthdays">जन्मदिन</string>
+    <string name="settings_day_before">एक दिन पहले भी</string>
+    <string name="settings_catch_ups">संपर्क में रहने के रिमाइंडर</string>
+    <string name="settings_temporary_keep_for">कितने समय तक रखें</string>
+    <string name="settings_footer">रिमाइंडर इसी फ़ोन पर, आपके सेव किए जन्मदिनों और रिमाइंडर से तय होते हैं। हमें कुछ नहीं भेजा जाता।</string>
+
+    <!-- Notifications -->
+    <string name="channel_birthdays">जन्मदिन</string>
+    <string name="channel_birthdays_description">जन्मदिन के दिन, और अगर आप चालू करें तो एक दिन पहले भी।</string>
+    <string name="channel_catch_ups">संपर्क में रहें</string>
+    <string name="channel_catch_ups_description">जब किसी से बात करने का समय हो।</string>
+    <string name="notify_birthday_today">आज %1$s का जन्मदिन है 🎂</string>
+    <string name="notify_birthday_today_age">आज %1$s %2$d साल के हो गए 🎂</string>
+    <string name="notify_birthday_today_text">अपनी शुभकामनाएँ भेजें।</string>
+    <string name="notify_birthday_tomorrow">कल %1$s का जन्मदिन है</string>
+    <string name="notify_birthday_tomorrow_age">कल %1$s %2$d साल के हो जाएँगे</string>
+    <string name="notify_birthday_tomorrow_text">कुछ प्लान करने का अच्छा मौका है।</string>
+    <string name="notify_catch_up">%1$s से बात करने का समय</string>
+    <string name="notify_catch_up_text_due">आप संपर्क में रहना चाहते थे। एक हाय भेज दें?</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="one">संपर्क में रहने का रिमाइंडर %1$d दिन पहले था।</item>
+        <item quantity="other">संपर्क में रहने का रिमाइंडर %1$d दिन पहले था।</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="one">%1$d जन्मदिन जोड़ा गया</item>
+        <item quantity="other">%1$d जन्मदिन जोड़े गए</item>
+    </plurals>
+
+    <!-- 6.1: Birthday wishes. %1$s is the person's first name. -->
+    <string name="wish_send">शुभकामनाएँ भेजें</string>
+    <string name="wish_short">विश करें</string>
+    <string name="wish_title">%1$s को जन्मदिन की बधाई दें</string>
+    <string name="wish_another">दूसरा मैसेज</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">और ऐप</string>
+    <string name="wish_share_title">इससे शुभकामनाएँ भेजें</string>
+    <string name="wish_1">जन्मदिन की हार्दिक शुभकामनाएँ, %1$s! 🎂 आने वाला साल आपके लिए बहुत शानदार हो।</string>
+    <string name="wish_2">%1$s, जन्मदिन की ढेरों बधाइयाँ! ऐसा खुशियों भरा दिन बार-बार आए। आप हमेशा स्वस्थ, खुश और कामयाब रहें। 🎉</string>
+    <string name="wish_3">हैप्पी बर्थडे %1$s! 🥳 आज का दिन धमाकेदार हो और पूरा साल ज़बरदस्त!</string>
+    <string name="wish_4">%1$s, जन्मदिन की बहुत-बहुत बधाई! आपके सारे सपने पूरे हों। 🎈</string>
+    <string name="wish_5">जन्मदिन मुबारक हो, %1$s! आज आपकी बहुत याद आ रही है। जल्दी मिलते हैं। 😊</string>
+    <string name="wish_6">जन्मदिन की शुभकामनाएँ, %1$s! 🙏 भगवान आपको ढेर सारी खुशियाँ, सुकून और लंबी उम्र दें।</string>
+
+    <!-- 6.1: Add birthdays quickly -->
+    <string name="add_birthdays_title">जन्मदिन जोड़ें</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="one">%1$d व्यक्ति का जन्मदिन नहीं जुड़ा</item>
+        <item quantity="other">%1$d लोगों का जन्मदिन नहीं जुड़ा</item>
+    </plurals>
+    <string name="add_birthdays_hint">किसी पर टैप करके उनका जन्मदिन जोड़ें। उसी दिन आपको रिमाइंडर मिलेगा।</string>
+    <string name="add_birthdays_all_done">अब यहाँ सबका जन्मदिन जुड़ गया है। 🎉</string>
+    <string name="add_birthdays_no_contacts">अभी कोई कॉन्टैक्ट नहीं है। पहले अपने फ़ोन के कॉन्टैक्ट इम्पोर्ट करें।</string>
+    <string name="add_birthdays_add">जोड़ें</string>
+    <string name="birthday_saved">%1$s का जन्मदिन सेव हो गया।</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="one">%1$d व्यक्ति का जन्मदिन अभी सेव नहीं है।</item>
+        <item quantity="other">%1$d लोगों का जन्मदिन अभी सेव नहीं है।</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">जन्मदिन जोड़ें</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">आने वाले जन्मदिन</string>
+    <string name="widget_description">आज और आने वाले जन्मदिन, और किससे बात करने का समय है।</string>
+    <string name="widget_empty">अगले 30 दिनों में कोई जन्मदिन या बातचीत का रिमाइंडर नहीं।</string>
+</resources>

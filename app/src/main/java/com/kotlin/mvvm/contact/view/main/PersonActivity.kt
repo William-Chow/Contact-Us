@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -23,6 +25,7 @@ import com.kotlin.mvvm.contact.Utils
 import com.kotlin.mvvm.contact.reach.ReachOut
 import com.kotlin.mvvm.contact.view.compose.ContactUsTheme
 import com.kotlin.mvvm.contact.view.compose.PersonScreen
+import com.kotlin.mvvm.contact.view.compose.WishDialog
 import com.kotlin.mvvm.contact.viewmodel.PersonViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -51,6 +54,8 @@ class PersonActivity : AppCompatActivity() {
                 val snackbarHostState = remember { SnackbarHostState() }
                 val scope = rememberCoroutineScope()
                 var today by remember { mutableStateOf(LocalDate.now()) }
+                // The birthday notification opens this page with the wish dialog already up.
+                var wishOpen by rememberSaveable { mutableStateOf(intent.getBooleanExtra(EXTRA_OPEN_WISH, false)) }
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { today = LocalDate.now() }
                 LaunchedEffect(Unit) {
                     viewModel.messages.collect { snackbarHostState.showSnackbar(it) }
@@ -88,7 +93,30 @@ class PersonActivity : AppCompatActivity() {
                             }
                         },
                         onMarkContacted = viewModel::markContacted,
-                        onKeepClick = viewModel::keep
+                        onKeepClick = viewModel::keep,
+                        onWishClick = { wishOpen = true }
+                    )
+                }
+                val person = (state as? PersonViewModel.State.Loaded)?.contact
+                if (wishOpen && person != null) {
+                    WishDialog(
+                        contact = person,
+                        onSend = { channel, message ->
+                            val target = if (channel == null) ReachOut.share(message, getString(R.string.wish_share_title))
+                            else ReachOut.withMessage(this, person, channel, message)
+                            if (target == null) {
+                                Toast.makeText(this, R.string.whatsapp_needs_country_code, Toast.LENGTH_LONG).show()
+                            } else {
+                                wishOpen = false
+                                try {
+                                    startActivity(target)
+                                    viewModel.recordContacted()
+                                } catch (e: ActivityNotFoundException) {
+                                    scope.launch { snackbarHostState.showSnackbar(getString(R.string.no_app_for_action)) }
+                                }
+                            }
+                        },
+                        onDismiss = { wishOpen = false }
                     )
                 }
             }
@@ -96,10 +124,14 @@ class PersonActivity : AppCompatActivity() {
     }
 
     companion object {
-        fun intent(context: Context, contactId: String): Intent =
+        private const val EXTRA_OPEN_WISH = "open_wish"
+
+        /** [openWish] opens the birthday wish dialog straight away (from the birthday notification). */
+        fun intent(context: Context, contactId: String, openWish: Boolean = false): Intent =
             Intent(context, PersonActivity::class.java)
                 .putExtra(Utils.EXTRA_CONTACT_ID, contactId)
-                // Distinct per person, so PendingIntents for different people don't replace each other.
-                .setAction("person:$contactId")
+                .putExtra(EXTRA_OPEN_WISH, openWish)
+                // Distinct per person and purpose, so PendingIntents don't replace each other.
+                .setAction(if (openWish) "wish:$contactId" else "person:$contactId")
     }
 }

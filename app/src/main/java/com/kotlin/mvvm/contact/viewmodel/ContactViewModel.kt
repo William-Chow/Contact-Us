@@ -8,8 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.data.ContactRepository
+import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
+import com.kotlin.mvvm.contact.model.ContactNames
 import com.kotlin.mvvm.contact.network.ResponseState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -132,6 +134,23 @@ class ContactViewModel @JvmOverloads constructor(
                 )
             )
             if (result is ResponseState.Error) emit(result.message)
+        }
+    }
+
+    /** From the Add birthdays list: saves [birthday] for [contact] and says so. */
+    fun setBirthday(contact: Contact, birthday: Birthday?) {
+        viewModelScope.launch {
+            when (val result = repository.setBirthday(contact.id, birthday)) {
+                is ResponseState.Success -> if (birthday != null) {
+                    emit(
+                        getApplication<Application>().getString(
+                            R.string.birthday_saved,
+                            ContactNames.displayName(contact.firstName, contact.lastName)
+                        )
+                    )
+                }
+                is ResponseState.Error -> emit(result.message)
+            }
         }
     }
 

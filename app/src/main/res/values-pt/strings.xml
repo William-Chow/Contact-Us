@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Português (Brasil). O nome do app e os IDs do AdMob não são traduzidos; vêm de values/strings.xml. -->
+<resources>
+    <!-- Contact list -->
+    <string name="contacts_title">Contatos</string>
+    <string name="search_contacts">Pesquisar contatos</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%1$d contato</item>
+        <item quantity="many">%1$d contatos</item>
+        <item quantity="other">%1$d contatos</item>
+    </plurals>
+    <string name="cd_privacy_options">Opções de privacidade</string>
+    <string name="new_contact_fab">Novo contato</string>
+    <string name="empty_contacts">Nenhum contato</string>
+    <string name="empty_contacts_hint">Os contatos que você adicionar vão aparecer aqui.</string>
+    <string name="empty_contacts_cta">Adicionar contato</string>
+    <string name="no_results">Nenhum resultado</string>
+    <string name="cd_more_options">Mais opções</string>
+    <string name="menu_import_phone">Importar contatos do celular</string>
+    <string name="menu_export_backup">Exportar backup</string>
+    <string name="menu_restore_backup">Restaurar backup</string>
+    <string name="menu_privacy_policy">Política de privacidade</string>
+    <string name="empty_contacts_import">Importar dos contatos do celular</string>
+    <string name="import_disclosure_title">Importar contatos do celular?</string>
+    <string name="import_disclosure_body">O Contact Us vai ler os contatos salvos neste celular e copiar nomes, números de telefone, e-mails e aniversários para este app. Nós nunca recebemos esses dados, e eles não são usados para anúncios. Se o backup do Android estiver ativado, o Android pode incluí-los no backup da sua própria Conta do Google.</string>
+    <string name="import_disclosure_continue">Continuar</string>
+    <string name="not_now">Agora não</string>
+    <string name="import_permission_denied">O acesso aos contatos não foi permitido, então nada foi importado. Você pode permitir nas Configurações.</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d contato importado</item>
+        <item quantity="many">%1$d contatos importados</item>
+        <item quantity="other">%1$d contatos importados</item>
+    </plurals>
+    <string name="import_up_to_date">Já está tudo atualizado</string>
+    <plurals name="backup_exported">
+        <item quantity="one">Backup salvo (%1$d contato)</item>
+        <item quantity="many">Backup salvo (%1$d contatos)</item>
+        <item quantity="other">Backup salvo (%1$d contatos)</item>
+    </plurals>
+    <string name="backup_exported_empty">Backup salvo (nenhum contato)</string>
+    <string name="export_failed">Não foi possível salvar o backup. Tente de novo.</string>
+    <plurals name="restore_added">
+        <item quantity="one">%1$d contato restaurado</item>
+        <item quantity="many">%1$d contatos restaurados</item>
+        <item quantity="other">%1$d contatos restaurados</item>
+    </plurals>
+    <string name="restore_invalid">Este arquivo não é um backup do Contact Us.</string>
+    <string name="restore_read_failed">Não foi possível ler esse arquivo.</string>
+    <string name="storage_error">Não foi possível atualizar os contatos neste aparelho. Tente de novo.</string>
+
+    <!-- Edit contact -->
+    <string name="new_contact">Novo contato</string>
+    <string name="edit_contact">Editar contato</string>
+
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="main_information">Informações principais</string>
+    <string name="sub_information">Dados de contato</string>
+    <string name="first_name">Nome</string>
+    <string name="email">E-mail</string>
+    <string name="phone">Telefone</string>
+    <string name="last_name">Sobrenome</string>
+    <string name="fill_from_contacts">Preencher com os contatos do celular</string>
+    <string name="pick_contact_failed">Não foi possível ler esse contato.</string>
+    <string name="action_call">Ligar</string>
+    <string name="action_message">Mensagem</string>
+    <string name="action_email">E-mail</string>
+    <string name="no_app_for_action">Nenhum app neste celular consegue fazer isso.</string>
+
+    <string name="contact_name_empty">Digite um nome ou sobrenome.</string>
+    <string name="contact_email_invalid">E-mail inválido.</string>
+    <string name="contact_update_success">Contato atualizado.</string>
+    <string name="contact_added_success">Contato adicionado.</string>
+    <string name="contact_deleted">Contato excluído.</string>
+    <string name="contact_not_found">Esse contato não existe mais.</string>
+    <string name="delete">Excluir</string>
+    <string name="delete_contact">Excluir contato</string>
+    <string name="delete_contact_confirm">Este contato será removido deste aparelho. Não é possível desfazer.</string>
+
+    <!-- 6.0: Próximos, Pessoas, Conversar sem salvar -->
+    <string name="tab_upcoming">Próximos</string>
+    <string name="tab_people">Pessoas</string>
+    <string name="tab_chat">Chat</string>
+    <string name="chat_title">Conversar sem salvar</string>
+    <string name="menu_reminder_settings">Configurações de lembretes</string>
+    <string name="today">Hoje</string>
+    <string name="tomorrow">Amanhã</string>
+    <string name="yesterday">Ontem</string>
+    <plurals name="in_days">
+        <item quantity="one">Em %1$d dia</item>
+        <item quantity="many">Em %1$d dias</item>
+        <item quantity="other">Em %1$d dias</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">Há %1$d dia</item>
+        <item quantity="many">Há %1$d dias</item>
+        <item quantity="other">Há %1$d dias</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · faz %2$d anos</string>
+    <string name="catch_up_label">Dar um oi · %1$s</string>
+    <string name="catch_up_due_today">Para hoje</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="one">%1$d dia de atraso</item>
+        <item quantity="many">%1$d dias de atraso</item>
+        <item quantity="other">%1$d dias de atraso</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="one">Em %1$d dia</item>
+        <item quantity="many">Em %1$d dias</item>
+        <item quantity="other">Em %1$d dias</item>
+    </plurals>
+
+    <!-- Página da pessoa e editor -->
+    <string name="section_birthday">Aniversário</string>
+    <string name="section_keep_in_touch">Manter contato</string>
+    <string name="section_notes">Anotações</string>
+    <string name="section_reminders">Lembretes</string>
+    <string name="section_circle">Grupo</string>
+    <string name="birthday_add">Adicionar aniversário</string>
+    <string name="birthday_next">Próximo aniversário</string>
+    <string name="birthday_year_hint">Ano (opcional)</string>
+    <string name="birthday_invalid">Essa data não existe.</string>
+    <string name="notes_add">Adicionar anotações</string>
+    <string name="notes_hint">Como vocês se conheceram, a família, sobre o que conversaram…</string>
+    <string name="circle_all">Todos</string>
+    <string name="circle_family">Família</string>
+    <string name="circle_friends">Amigos</string>
+    <string name="circle_work">Trabalho</string>
+    <string name="circle_other">Outros</string>
+    <string name="keep_in_touch_weekly">Toda semana</string>
+    <string name="keep_in_touch_fortnightly">A cada 2 semanas</string>
+    <string name="keep_in_touch_monthly">Todo mês</string>
+    <string name="keep_in_touch_quarterly">A cada 3 meses</string>
+    <string name="keep_in_touch_twice_a_year">A cada 6 meses</string>
+    <string name="keep_in_touch_yearly">Todo ano</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="one">A cada %1$d dia</item>
+        <item quantity="many">A cada %1$d dias</item>
+        <item quantity="other">A cada %1$d dias</item>
+    </plurals>
+    <string name="keep_in_touch_off">Desativado</string>
+    <string name="keep_in_touch_reminder">Manter contato</string>
+    <string name="keep_in_touch_set">Definir lembrete</string>
+    <string name="keep_in_touch_next">Próximo contato</string>
+    <string name="keep_in_touch_explain">Receba um lembrete quando passar esse tempo desde a última vez que você ligou ou mandou mensagem para a pessoa por este app.</string>
+    <string name="last_contacted">Último contato</string>
+    <string name="last_contacted_never">Ainda não</string>
+    <string name="action_mark_contacted">Contato feito hoje</string>
+    <string name="action_mark_contacted_short">Feito</string>
+    <string name="marked_contacted">Contato de hoje registrado.</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">Adicione o código do país a este número para abrir no WhatsApp.</string>
+    <string name="back">Voltar</string>
+    <string name="edit">Editar</string>
+    <string name="ok">OK</string>
+    <string name="remove">Remover</string>
+
+    <!-- Próximos -->
+    <string name="upcoming_today">Hoje</string>
+    <string name="upcoming_coming_up">Em breve</string>
+    <string name="upcoming_empty_title">Nada nos próximos dias</string>
+    <string name="upcoming_empty_hint">Nenhum aniversário nem lembrete de contato nos próximos 30 dias. Adicione os aniversários das pessoas importantes para você e receba um lembrete no dia.</string>
+    <string name="upcoming_empty_open_people">Abrir Pessoas</string>
+    <string name="welcome_title">Nunca mais esqueça um aniversário</string>
+    <string name="welcome_hint">Traga os aniversários salvos nos contatos do seu celular e receba um lembrete no dia. Crie lembretes para manter contato com as pessoas de quem você não quer se afastar.</string>
+    <string name="welcome_import">Importar contatos do celular</string>
+    <string name="notifications_card">Ative as notificações para receber o lembrete no dia.</string>
+    <string name="notifications_turn_on">Ativar</string>
+    <string name="notifications_rationale_title">Receber lembretes de aniversário?</string>
+    <string name="notifications_rationale_body">O Contact Us pode avisar você na manhã de cada aniversário e quando for hora de falar com alguém. Os lembretes são calculados no seu celular; nada é enviado para lugar nenhum.</string>
+
+    <!-- Conversar sem salvar -->
+    <string name="chat_intro">Mande mensagem no WhatsApp para um número sem salvá-lo nos contatos do celular: um entregador, um vendedor, uma reserva avulsa.</string>
+    <string name="chat_number">Número de telefone</string>
+    <string name="chat_number_hint">Número de telefone</string>
+    <string name="chat_paste">Colar</string>
+    <string name="chat_hint_local">Números sem código do país são considerados nacionais (%1$s).</string>
+    <string name="chat_hint_country_code">Inclua o código do país, por exemplo +55 11 91234-5678.</string>
+    <string name="chat_number_invalid">Confira o número ou adicione o código do país (por exemplo +55).</string>
+    <string name="chat_will_open">Abre uma conversa com %1$s</string>
+    <string name="chat_message">Mensagem</string>
+    <string name="chat_message_hint">Primeira mensagem (opcional)</string>
+    <string name="chat_save_temporary">Salvar como contato temporário</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="one">Excluído após %1$d dia, a menos que você o mantenha</item>
+        <item quantity="many">Excluído após %1$d dias, a menos que você o mantenha</item>
+        <item quantity="other">Excluído após %1$d dias, a menos que você o mantenha</item>
+    </plurals>
+    <string name="chat_name_hint">Nome (opcional)</string>
+    <string name="chat_open_whatsapp">Abrir no WhatsApp</string>
+    <string name="chat_temporary_contacts">Contatos temporários</string>
+    <string name="temporary_contact">Contato temporário</string>
+    <string name="temporary_keep">Manter</string>
+    <string name="temporary_kept">Contato mantido. Agora ele está em Pessoas.</string>
+    <string name="temporary_deleted_today">Será excluído hoje</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="one">Será excluído em %1$d dia</item>
+        <item quantity="many">Será excluído em %1$d dias</item>
+        <item quantity="other">Será excluído em %1$d dias</item>
+    </plurals>
+
+    <!-- Configurações de lembretes -->
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_notifications_off">Desativadas para este app</string>
+    <string name="settings_reminders">Lembretes</string>
+    <string name="settings_time">Horário do lembrete</string>
+    <string name="settings_birthdays">Aniversários</string>
+    <string name="settings_day_before">Também no dia anterior</string>
+    <string name="settings_catch_ups">Lembretes para manter contato</string>
+    <string name="settings_temporary_keep_for">Manter por</string>
+    <string name="settings_footer">Os lembretes são calculados neste celular, com base nos aniversários e lembretes que você salvou. Nada é enviado para nós.</string>
+
+    <!-- Notificações -->
+    <string name="channel_birthdays">Aniversários</string>
+    <string name="channel_birthdays_description">No dia do aniversário e, se você ativar, também no dia anterior.</string>
+    <string name="channel_catch_ups">Manter contato</string>
+    <string name="channel_catch_ups_description">Quando for hora de falar com alguém.</string>
+    <string name="notify_birthday_today">Hoje é o aniversário de %1$s 🎂</string>
+    <string name="notify_birthday_today_age">%1$s faz %2$d anos hoje 🎂</string>
+    <string name="notify_birthday_today_text">Mande seus parabéns.</string>
+    <string name="notify_birthday_tomorrow">Amanhã é o aniversário de %1$s</string>
+    <string name="notify_birthday_tomorrow_age">%1$s faz %2$d anos amanhã</string>
+    <string name="notify_birthday_tomorrow_text">Um bom momento para planejar alguma coisa.</string>
+    <string name="notify_catch_up">Hora de falar com %1$s</string>
+    <string name="notify_catch_up_text_due">Você queria manter contato. Que tal dar um oi?</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="one">Seu lembrete para manter contato passou há %1$d dia.</item>
+        <item quantity="many">Seu lembrete para manter contato passou há %1$d dias.</item>
+        <item quantity="other">Seu lembrete para manter contato passou há %1$d dias.</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="one">%1$d aniversário adicionado</item>
+        <item quantity="many">%1$d aniversários adicionados</item>
+        <item quantity="other">%1$d aniversários adicionados</item>
+    </plurals>
+
+    <!-- 6.1: Mensagens de parabéns. %1$s é o primeiro nome da pessoa. -->
+    <string name="wish_send">Enviar parabéns</string>
+    <string name="wish_short">Parabéns</string>
+    <string name="wish_title">Dê os parabéns para %1$s</string>
+    <string name="wish_another">Outra mensagem</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">Outros apps</string>
+    <string name="wish_share_title">Enviar parabéns por</string>
+    <string name="wish_1">Feliz aniversário, %1$s! 🎂 Que esse novo ano de vida seja maravilhoso.</string>
+    <string name="wish_2">Parabéns, %1$s! Muitos anos de vida, com muita saúde, felicidade e sucesso. 🎉</string>
+    <string name="wish_3">Feliz aniversário, %1$s! 🥳 Que o seu dia seja incrível e o ano todo, sensacional!</string>
+    <string name="wish_4">Desejo a você um aniversário muito feliz, %1$s! Que todos os seus sonhos se realizem. 🎈</string>
+    <string name="wish_5">Feliz aniversário, %1$s! Hoje estou pensando em você. Vamos colocar o papo em dia logo! 😊</string>
+    <string name="wish_6">Feliz aniversário, %1$s! 🙏 Que Deus te abençoe com muita alegria, paz e uma vida longa.</string>
+
+    <!-- 6.1: Adicionar aniversários rapidamente -->
+    <string name="add_birthdays_title">Adicionar aniversários</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="one">%1$d pessoa sem aniversário</item>
+        <item quantity="many">%1$d pessoas sem aniversário</item>
+        <item quantity="other">%1$d pessoas sem aniversário</item>
+    </plurals>
+    <string name="add_birthdays_hint">Toque em alguém para adicionar o aniversário. Você vai receber um lembrete no dia.</string>
+    <string name="add_birthdays_all_done">Todo mundo aqui já tem aniversário salvo. 🎉</string>
+    <string name="add_birthdays_no_contacts">Nenhum contato ainda. Importe primeiro os contatos do seu celular.</string>
+    <string name="add_birthdays_add">Adicionar</string>
+    <string name="birthday_saved">Aniversário de %1$s salvo.</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="one">%1$d pessoa ainda não tem aniversário salvo.</item>
+        <item quantity="many">%1$d pessoas ainda não têm aniversário salvo.</item>
+        <item quantity="other">%1$d pessoas ainda não têm aniversário salvo.</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">Adicionar aniversários</string>
+
+    <!-- Widget da tela inicial -->
+    <string name="widget_name">Próximos aniversários</string>
+    <string name="widget_description">Aniversários de hoje e dos próximos dias, e com quem está na hora de falar.</string>
+    <string name="widget_empty">Nenhum aniversário nem lembrete de contato nos próximos 30 dias.</string>
+</resources>

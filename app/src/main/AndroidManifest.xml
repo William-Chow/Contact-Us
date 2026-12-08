@@ -57,6 +57,10 @@
         <activity
             android:name=".view.main.SettingsActivity"
             android:exported="false" />
+        <activity
+            android:name=".view.main.BirthdaysActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
         <!-- Call / WhatsApp buttons on notifications and the widget; shows nothing itself. -->
         <activity
             android:name=".reach.ReachOutActivity"

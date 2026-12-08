@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -42,6 +43,7 @@ import com.kotlin.mvvm.contact.view.compose.HomeScreen
 import com.kotlin.mvvm.contact.view.compose.HomeTab
 import com.kotlin.mvvm.contact.view.compose.ImportContactsDisclosure
 import com.kotlin.mvvm.contact.view.compose.NotificationsRationale
+import com.kotlin.mvvm.contact.view.compose.WishDialog
 import com.kotlin.mvvm.contact.viewmodel.ContactViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -75,6 +77,7 @@ class ContactActivity : AppCompatActivity() {
                 var tab by rememberSaveable { mutableStateOf(HomeTab.UPCOMING) }
                 var showImportDisclosure by rememberSaveable { mutableStateOf(false) }
                 var showNotificationsRationale by rememberSaveable { mutableStateOf(false) }
+                var wishForId by rememberSaveable { mutableStateOf<String?>(null) }
                 // Re-read on resume: the date moves on overnight, and notifications may have been
                 // allowed in Android settings meanwhile.
                 var today by remember { mutableStateOf(LocalDate.now()) }
@@ -207,8 +210,31 @@ class ContactActivity : AppCompatActivity() {
                             }
                         }
                         override fun onKeep(id: String) = viewModel.keep(id)
+                        override fun onWish(contact: Contact) {
+                            wishForId = contact.id
+                        }
+                        override fun onAddBirthdaysClick() =
+                            startActivity(Intent(this@ContactActivity, BirthdaysActivity::class.java))
                     }
                 )
+
+                contacts?.firstOrNull { it.id == wishForId }?.let { person ->
+                    WishDialog(
+                        contact = person,
+                        onSend = { channel, message ->
+                            val target = if (channel == null) ReachOut.share(message, getString(R.string.wish_share_title))
+                            else ReachOut.withMessage(this, person, channel, message)
+                            if (target == null) {
+                                // A toast, because a snackbar would sit under the dialog's scrim.
+                                Toast.makeText(this, R.string.whatsapp_needs_country_code, Toast.LENGTH_LONG).show()
+                            } else {
+                                wishForId = null
+                                if (startOrExplain { startActivity(target) }) viewModel.recordContacted(person.id)
+                            }
+                        },
+                        onDismiss = { wishForId = null }
+                    )
+                }
 
                 if (showImportDisclosure) {
                     ImportContactsDisclosure(

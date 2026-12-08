@@ -78,4 +78,18 @@ class ContactDaoTest {
         assertEquals("First gone", dao.getById("gone")?.firstName)
         assertEquals(emptyList<String>(), dao.deletedIds())
     }
+
+    @Test
+    fun setBirthdayReplacesAndClearsTheBirthday() = runTest(dispatcher) {
+        dao.upsert(contactEntity("1"))
+
+        dao.setBirthday("1", "--03-14")
+        assertEquals("--03-14", dao.getById("1")?.birthday)
+
+        dao.setBirthday("1", "1990-07-01")
+        assertEquals("1990-07-01", dao.getById("1")?.birthday)
+
+        dao.setBirthday("1", null)
+        assertNull(dao.getById("1")?.birthday)
+    }
 }

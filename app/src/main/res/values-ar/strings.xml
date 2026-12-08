@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- العربية. اسم التطبيق ورابط سياسة الخصوصية ومعرّفات AdMob لا تُترجم، وتُؤخذ من values/strings.xml. -->
+<resources>
+    <!-- Contact list -->
+    <string name="contacts_title">جهات الاتصال</string>
+    <string name="search_contacts">ابحث في جهات الاتصال</string>
+    <plurals name="contacts_count">
+        <item quantity="zero">%1$d جهة اتصال</item>
+        <item quantity="one">جهة اتصال واحدة (%1$d)</item>
+        <item quantity="two">جهتا اتصال (%1$d)</item>
+        <item quantity="few">%1$d جهات اتصال</item>
+        <item quantity="many">%1$d جهة اتصال</item>
+        <item quantity="other">%1$d جهة اتصال</item>
+    </plurals>
+    <string name="cd_privacy_options">خيارات الخصوصية</string>
+    <string name="new_contact_fab">جهة اتصال جديدة</string>
+    <string name="empty_contacts">لا توجد جهات اتصال</string>
+    <string name="empty_contacts_hint">ستظهر هنا جهات الاتصال التي تضيفها.</string>
+    <string name="empty_contacts_cta">إضافة جهة اتصال</string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="cd_more_options">المزيد من الخيارات</string>
+    <string name="menu_import_phone">استيراد جهات اتصال الهاتف</string>
+    <string name="menu_export_backup">تصدير نسخة احتياطية</string>
+    <string name="menu_restore_backup">الاستعادة من نسخة احتياطية</string>
+    <string name="menu_privacy_policy">سياسة الخصوصية</string>
+    <string name="empty_contacts_import">الاستيراد من جهات اتصال الهاتف</string>
+    <string name="import_disclosure_title">استيراد جهات اتصال الهاتف؟</string>
+    <string name="import_disclosure_body">سيقرأ تطبيق Contact Us جهات الاتصال المحفوظة على هذا الهاتف، وينسخ الأسماء وأرقام الهواتف وعناوين البريد الإلكتروني وأعياد الميلاد إلى هذا التطبيق. لا تصلنا هذه البيانات أبدًا، ولا تُستخدم في الإعلانات. إذا كان النسخ الاحتياطي في Android مفعّلًا، فقد يضمّنها Android في النسخة الاحتياطية لحسابك على Google.</string>
+    <string name="import_disclosure_continue">متابعة</string>
+    <string name="not_now">ليس الآن</string>
+    <string name="import_permission_denied">لم يتم السماح بالوصول إلى جهات الاتصال، لذلك لم يتم استيراد أي شيء. يمكنك السماح بذلك من الإعدادات.</string>
+    <plurals name="import_added">
+        <item quantity="zero">تم استيراد %1$d جهة اتصال</item>
+        <item quantity="one">تم استيراد جهة اتصال واحدة (%1$d)</item>
+        <item quantity="two">تم استيراد جهتي اتصال (%1$d)</item>
+        <item quantity="few">تم استيراد %1$d جهات اتصال</item>
+        <item quantity="many">تم استيراد %1$d جهة اتصال</item>
+        <item quantity="other">تم استيراد %1$d جهة اتصال</item>
+    </plurals>
+    <string name="import_up_to_date">كل شيء محدّث بالفعل</string>
+    <plurals name="backup_exported">
+        <item quantity="zero">تم حفظ نسخة احتياطية من %1$d جهة اتصال</item>
+        <item quantity="one">تم حفظ نسخة احتياطية من جهة اتصال واحدة (%1$d)</item>
+        <item quantity="two">تم حفظ نسخة احتياطية من جهتي اتصال (%1$d)</item>
+        <item quantity="few">تم حفظ نسخة احتياطية من %1$d جهات اتصال</item>
+        <item quantity="many">تم حفظ نسخة احتياطية من %1$d جهة اتصال</item>
+        <item quantity="other">تم حفظ نسخة احتياطية من %1$d جهة اتصال</item>
+    </plurals>
+    <string name="backup_exported_empty">تم حفظ النسخة الاحتياطية (بدون جهات اتصال)</string>
+    <string name="export_failed">تعذّر حفظ النسخة الاحتياطية. حاول مرة أخرى.</string>
+    <plurals name="restore_added">
+        <item quantity="zero">تمت استعادة %1$d جهة اتصال</item>
+        <item quantity="one">تمت استعادة جهة اتصال واحدة (%1$d)</item>
+        <item quantity="two">تمت استعادة جهتي اتصال (%1$d)</item>
+        <item quantity="few">تمت استعادة %1$d جهات اتصال</item>
+        <item quantity="many">تمت استعادة %1$d جهة اتصال</item>
+        <item quantity="other">تمت استعادة %1$d جهة اتصال</item>
+    </plurals>
+    <string name="restore_invalid">هذا الملف ليس نسخة احتياطية من Contact Us.</string>
+    <string name="restore_read_failed">تعذّرت قراءة هذا الملف.</string>
+    <string name="storage_error">تعذّر تحديث جهات الاتصال على هذا الجهاز. حاول مرة أخرى.</string>
+
+    <!-- Edit contact -->
+    <string name="new_contact">جهة اتصال جديدة</string>
+    <string name="edit_contact">تعديل جهة الاتصال</string>
+
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="main_information">المعلومات الأساسية</string>
+    <string name="sub_information">بيانات الاتصال</string>
+    <string name="first_name">الاسم الأول</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="phone">الهاتف</string>
+    <string name="last_name">اسم العائلة</string>
+    <string name="fill_from_contacts">التعبئة من جهات اتصال الهاتف</string>
+    <string name="pick_contact_failed">تعذّرت قراءة جهة الاتصال هذه.</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_message">رسالة</string>
+    <string name="action_email">بريد إلكتروني</string>
+    <string name="no_app_for_action">لا يوجد تطبيق على هذا الهاتف يمكنه تنفيذ ذلك.</string>
+
+    <string name="contact_name_empty">أدخِل الاسم الأول أو اسم العائلة.</string>
+    <string name="contact_email_invalid">البريد الإلكتروني غير صالح.</string>
+    <string name="contact_update_success">تم تحديث جهة الاتصال.</string>
+    <string name="contact_added_success">تمت إضافة جهة الاتصال.</string>
+    <string name="contact_deleted">تم حذف جهة الاتصال.</string>
+    <string name="contact_not_found">جهة الاتصال هذه لم تعد موجودة.</string>
+    <string name="delete">حذف</string>
+    <string name="delete_contact">حذف جهة الاتصال</string>
+    <string name="delete_contact_confirm">ستُحذف جهة الاتصال هذه من هذا الجهاز، ولا يمكن التراجع عن ذلك.</string>
+
+    <!-- 6.0: Upcoming, People, Chat without saving -->
+    <string name="tab_upcoming">القادمة</string>
+    <string name="tab_people">الأشخاص</string>
+    <string name="tab_chat">دردشة</string>
+    <string name="chat_title">دردشة بدون حفظ الرقم</string>
+    <string name="menu_reminder_settings">إعدادات التذكير</string>
+    <string name="today">اليوم</string>
+    <string name="tomorrow">غدًا</string>
+    <string name="yesterday">أمس</string>
+    <plurals name="in_days">
+        <item quantity="zero">بعد %1$d يوم</item>
+        <item quantity="one">بعد يوم واحد (%1$d)</item>
+        <item quantity="two">بعد يومين (%1$d)</item>
+        <item quantity="few">بعد %1$d أيام</item>
+        <item quantity="many">بعد %1$d يومًا</item>
+        <item quantity="other">بعد %1$d يوم</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="zero">منذ %1$d يوم</item>
+        <item quantity="one">منذ يوم واحد (%1$d)</item>
+        <item quantity="two">منذ يومين (%1$d)</item>
+        <item quantity="few">منذ %1$d أيام</item>
+        <item quantity="many">منذ %1$d يومًا</item>
+        <item quantity="other">منذ %1$d يوم</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد (%1$d)</item>
+        <item quantity="two">يومان (%1$d)</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · عيد الميلاد الـ%2$d</string>
+    <string name="catch_up_label">تواصل · %1$s</string>
+    <string name="catch_up_due_today">موعده اليوم</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="zero">متأخر منذ %1$d يوم</item>
+        <item quantity="one">متأخر منذ يوم واحد (%1$d)</item>
+        <item quantity="two">متأخر منذ يومين (%1$d)</item>
+        <item quantity="few">متأخر منذ %1$d أيام</item>
+        <item quantity="many">متأخر منذ %1$d يومًا</item>
+        <item quantity="other">متأخر منذ %1$d يوم</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="zero">بعد %1$d يوم</item>
+        <item quantity="one">بعد يوم واحد (%1$d)</item>
+        <item quantity="two">بعد يومين (%1$d)</item>
+        <item quantity="few">بعد %1$d أيام</item>
+        <item quantity="many">بعد %1$d يومًا</item>
+        <item quantity="other">بعد %1$d يوم</item>
+    </plurals>
+
+    <!-- Person page and editor -->
+    <string name="section_birthday">عيد الميلاد</string>
+    <string name="section_keep_in_touch">البقاء على تواصل</string>
+    <string name="section_notes">ملاحظات</string>
+    <string name="section_reminders">التذكيرات</string>
+    <string name="section_circle">المجموعة</string>
+    <string name="birthday_add">إضافة عيد ميلاد</string>
+    <string name="birthday_next">عيد الميلاد القادم</string>
+    <string name="birthday_year_hint">السنة (اختياري)</string>
+    <string name="birthday_invalid">هذا التاريخ غير موجود.</string>
+    <string name="notes_add">إضافة ملاحظات</string>
+    <string name="notes_hint">كيف تعارفتم، العائلة، ما تحدثتم عنه…</string>
+    <string name="circle_all">الكل</string>
+    <string name="circle_family">العائلة</string>
+    <string name="circle_friends">الأصدقاء</string>
+    <string name="circle_work">العمل</string>
+    <string name="circle_other">أخرى</string>
+    <string name="keep_in_touch_weekly">كل أسبوع</string>
+    <string name="keep_in_touch_fortnightly">كل أسبوعين</string>
+    <string name="keep_in_touch_monthly">كل شهر</string>
+    <string name="keep_in_touch_quarterly">كل 3 أشهر</string>
+    <string name="keep_in_touch_twice_a_year">كل 6 أشهر</string>
+    <string name="keep_in_touch_yearly">كل سنة</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="zero">كل %1$d يوم</item>
+        <item quantity="one">كل يوم (%1$d)</item>
+        <item quantity="two">كل يومين (%1$d)</item>
+        <item quantity="few">كل %1$d أيام</item>
+        <item quantity="many">كل %1$d يومًا</item>
+        <item quantity="other">كل %1$d يوم</item>
+    </plurals>
+    <string name="keep_in_touch_off">إيقاف</string>
+    <string name="keep_in_touch_reminder">البقاء على تواصل</string>
+    <string name="keep_in_touch_set">ضبط تذكير</string>
+    <string name="keep_in_touch_next">التواصل القادم</string>
+    <string name="keep_in_touch_explain">سيصلك تذكير عندما تمرّ هذه المدة على آخر مرة اتصلت فيها بالشخص أو راسلته من هذا التطبيق.</string>
+    <string name="last_contacted">آخر تواصل</string>
+    <string name="last_contacted_never">لم يحدث بعد</string>
+    <string name="action_mark_contacted">تواصلت اليوم</string>
+    <string name="action_mark_contacted_short">تم</string>
+    <string name="marked_contacted">تم تسجيل التواصل اليوم.</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">أضف رمز الدولة إلى هذا الرقم لفتح WhatsApp.</string>
+    <string name="back">رجوع</string>
+    <string name="edit">تعديل</string>
+    <string name="ok">حسنًا</string>
+    <string name="remove">إزالة</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_today">اليوم</string>
+    <string name="upcoming_coming_up">قريبًا</string>
+    <string name="upcoming_empty_title">لا مناسبات قادمة</string>
+    <string name="upcoming_empty_hint">لا توجد أعياد ميلاد أو مواعيد تواصل خلال الأيام الـ30 القادمة. أضف أعياد ميلاد من يهمّك أمرهم، وسيصلك تذكير في يومها.</string>
+    <string name="upcoming_empty_open_people">عرض الأشخاص</string>
+    <string name="welcome_title">لا تفوّت أي عيد ميلاد</string>
+    <string name="welcome_hint">استورد أعياد الميلاد المحفوظة في جهات اتصال هاتفك، وسيصلك تذكير في يومها. وأضف تذكيرات للبقاء على تواصل مع من لا تريد أن تبتعد عنهم.</string>
+    <string name="welcome_import">استيراد جهات اتصال الهاتف</string>
+    <string name="notifications_card">فعّل الإشعارات ليصلك التذكير في اليوم نفسه.</string>
+    <string name="notifications_turn_on">تفعيل</string>
+    <string name="notifications_rationale_title">تلقّي تذكيرات أعياد الميلاد؟</string>
+    <string name="notifications_rationale_body">يمكن لتطبيق Contact Us تذكيرك صباح كل عيد ميلاد، وعندما يحين وقت التواصل مع شخص ما. تُحسب التذكيرات على هاتفك، ولا يُرسل أي شيء إلى أي مكان.</string>
+
+    <!-- Chat without saving -->
+    <string name="chat_intro">راسل أي رقم على WhatsApp بدون إضافته إلى جهات اتصال هاتفك: مندوب توصيل، أو بائع، أو حجز لمرة واحدة.</string>
+    <string name="chat_number">رقم الهاتف</string>
+    <string name="chat_number_hint">رقم الهاتف</string>
+    <string name="chat_paste">لصق</string>
+    <string name="chat_hint_local">الأرقام بدون رمز الدولة تُعتبر أرقامًا من %1$s.</string>
+    <string name="chat_hint_country_code">أدخِل رمز الدولة، مثل ⁦+20 10 1234 5678⁩.</string>
+    <string name="chat_number_invalid">تحقّق من الرقم، أو أضف رمز الدولة (مثل ⁦+20⁩).</string>
+    <string name="chat_will_open">ستُفتح دردشة مع ⁦%1$s⁩</string>
+    <string name="chat_message">الرسالة</string>
+    <string name="chat_message_hint">الرسالة الأولى (اختياري)</string>
+    <string name="chat_save_temporary">حفظ كجهة اتصال مؤقتة</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="zero">تُحذف بعد %1$d يوم ما لم تحتفظ بها</item>
+        <item quantity="one">تُحذف بعد يوم واحد (%1$d) ما لم تحتفظ بها</item>
+        <item quantity="two">تُحذف بعد يومين (%1$d) ما لم تحتفظ بها</item>
+        <item quantity="few">تُحذف بعد %1$d أيام ما لم تحتفظ بها</item>
+        <item quantity="many">تُحذف بعد %1$d يومًا ما لم تحتفظ بها</item>
+        <item quantity="other">تُحذف بعد %1$d يوم ما لم تحتفظ بها</item>
+    </plurals>
+    <string name="chat_name_hint">الاسم (اختياري)</string>
+    <string name="chat_open_whatsapp">فتح في WhatsApp</string>
+    <string name="chat_temporary_contacts">جهات الاتصال المؤقتة</string>
+    <string name="temporary_contact">جهة اتصال مؤقتة</string>
+    <string name="temporary_keep">احتفاظ</string>
+    <string name="temporary_kept">تم الاحتفاظ بها. ستجدها في قائمة الأشخاص.</string>
+    <string name="temporary_deleted_today">تُحذف اليوم</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="zero">تُحذف بعد %1$d يوم</item>
+        <item quantity="one">تُحذف بعد يوم واحد (%1$d)</item>
+        <item quantity="two">تُحذف بعد يومين (%1$d)</item>
+        <item quantity="few">تُحذف بعد %1$d أيام</item>
+        <item quantity="many">تُحذف بعد %1$d يومًا</item>
+        <item quantity="other">تُحذف بعد %1$d يوم</item>
+    </plurals>
+
+    <!-- Reminder settings -->
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_notifications_off">متوقفة لهذا التطبيق</string>
+    <string name="settings_reminders">التذكيرات</string>
+    <string name="settings_time">وقت التذكير</string>
+    <string name="settings_birthdays">أعياد الميلاد</string>
+    <string name="settings_day_before">وفي اليوم السابق أيضًا</string>
+    <string name="settings_catch_ups">تذكيرات البقاء على تواصل</string>
+    <string name="settings_temporary_keep_for">مدة الاحتفاظ</string>
+    <string name="settings_footer">تُحسب التذكيرات على هذا الهاتف من أعياد الميلاد والتذكيرات التي حفظتها. لا يُرسل إلينا أي شيء.</string>
+
+    <!-- Notifications -->
+    <string name="channel_birthdays">أعياد الميلاد</string>
+    <string name="channel_birthdays_description">في يوم عيد الميلاد، وفي اليوم السابق له إذا فعّلت ذلك.</string>
+    <string name="channel_catch_ups">البقاء على تواصل</string>
+    <string name="channel_catch_ups_description">عندما يحين وقت التواصل مع شخص ما.</string>
+    <string name="notify_birthday_today">اليوم عيد ميلاد %1$s 🎂</string>
+    <string name="notify_birthday_today_age">اليوم عيد ميلاد %1$s الـ%2$d 🎂</string>
+    <string name="notify_birthday_today_text">أرسل تهنئتك.</string>
+    <string name="notify_birthday_tomorrow">غدًا عيد ميلاد %1$s</string>
+    <string name="notify_birthday_tomorrow_age">غدًا عيد ميلاد %1$s الـ%2$d</string>
+    <string name="notify_birthday_tomorrow_text">فرصة مناسبة للتحضير لشيء مميز.</string>
+    <string name="notify_catch_up">حان وقت التواصل مع %1$s</string>
+    <string name="notify_catch_up_text_due">أردت البقاء على تواصل. ما رأيك أن تُلقي التحية؟</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="zero">مرّ %1$d يوم على موعد التواصل الذي حدّدته.</item>
+        <item quantity="one">مرّ يوم واحد (%1$d) على موعد التواصل الذي حدّدته.</item>
+        <item quantity="two">مرّ يومان (%1$d) على موعد التواصل الذي حدّدته.</item>
+        <item quantity="few">مرّت %1$d أيام على موعد التواصل الذي حدّدته.</item>
+        <item quantity="many">مرّ %1$d يومًا على موعد التواصل الذي حدّدته.</item>
+        <item quantity="other">مرّ %1$d يوم على موعد التواصل الذي حدّدته.</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="zero">تمت إضافة %1$d عيد ميلاد</item>
+        <item quantity="one">تمت إضافة عيد ميلاد واحد (%1$d)</item>
+        <item quantity="two">تمت إضافة عيدَي ميلاد (%1$d)</item>
+        <item quantity="few">تمت إضافة %1$d أعياد ميلاد</item>
+        <item quantity="many">تمت إضافة %1$d عيد ميلاد</item>
+        <item quantity="other">تمت إضافة %1$d عيد ميلاد</item>
+    </plurals>
+
+    <!-- 6.1: Birthday wishes. %1$s is the person's first name. -->
+    <string name="wish_send">إرسال تهنئة</string>
+    <string name="wish_short">تهنئة</string>
+    <string name="wish_title">تهنئة %1$s بعيد الميلاد</string>
+    <string name="wish_another">رسالة أخرى</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">تطبيقات أخرى</string>
+    <string name="wish_share_title">إرسال التهنئة عبر</string>
+    <string name="wish_1">عيد ميلاد سعيد يا %1$s! 🎂 كل سنة وأنت بخير، وأتمنى لك سنة جديدة جميلة.</string>
+    <string name="wish_2">عقبال 100 سنة يا %1$s! أتمنى لك الصحة والسعادة والنجاح دائمًا. 🎉</string>
+    <string name="wish_3">يا %1$s، عيد ميلاد سعيد! 🥳 أتمنى لك يومًا رائعًا وسنة أروع!</string>
+    <string name="wish_4">أجمل الأمنيات في عيد ميلادك يا %1$s! إن شاء الله تتحقق كل أحلامك. 🎈</string>
+    <string name="wish_5">عيد ميلاد سعيد يا %1$s! أنت في بالي اليوم، ونتقابل قريبًا إن شاء الله. 😊</string>
+    <string name="wish_6">عيد ميلاد سعيد يا %1$s! 🙏 الله يسعدك ويرزقك الفرح وراحة البال وطول العمر.</string>
+
+    <!-- 6.1: Add birthdays quickly -->
+    <string name="add_birthdays_title">إضافة أعياد الميلاد</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="zero">%1$d شخص بلا تاريخ ميلاد</item>
+        <item quantity="one">شخص واحد (%1$d) بلا تاريخ ميلاد</item>
+        <item quantity="two">شخصان (%1$d) بلا تاريخ ميلاد</item>
+        <item quantity="few">%1$d أشخاص بلا تاريخ ميلاد</item>
+        <item quantity="many">%1$d شخصًا بلا تاريخ ميلاد</item>
+        <item quantity="other">%1$d شخص بلا تاريخ ميلاد</item>
+    </plurals>
+    <string name="add_birthdays_hint">انقر على أي شخص لإضافة عيد ميلاده، وسيصلك تذكير في يومه.</string>
+    <string name="add_birthdays_all_done">تمت إضافة أعياد ميلاد الجميع هنا. 🎉</string>
+    <string name="add_birthdays_no_contacts">لا توجد جهات اتصال بعد. استورد جهات اتصال هاتفك أولًا.</string>
+    <string name="add_birthdays_add">إضافة</string>
+    <string name="birthday_saved">تم حفظ عيد ميلاد %1$s.</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="zero">%1$d شخص بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+        <item quantity="one">شخص واحد (%1$d) بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+        <item quantity="two">شخصان (%1$d) بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+        <item quantity="few">%1$d أشخاص بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+        <item quantity="many">%1$d شخصًا بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+        <item quantity="other">%1$d شخص بلا تاريخ ميلاد محفوظ حتى الآن.</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">إضافة أعياد الميلاد</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">أعياد الميلاد القادمة</string>
+    <string name="widget_description">أعياد ميلاد اليوم والأيام القادمة، ومن حان وقت التواصل معهم.</string>
+    <string name="widget_empty">لا توجد أعياد ميلاد أو مواعيد تواصل خلال الأيام الـ30 القادمة.</string>
+</resources>

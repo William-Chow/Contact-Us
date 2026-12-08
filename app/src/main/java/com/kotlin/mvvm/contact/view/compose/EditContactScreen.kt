@@ -379,7 +379,7 @@ private fun KeepInTouchRow(days: Int?, onChange: (Int?) -> Unit) {
  * people know a friend's birthday but not their age.
  */
 @Composable
-private fun BirthdayDialog(initial: Birthday?, onConfirm: (Birthday?) -> Unit, onDismiss: () -> Unit) {
+internal fun BirthdayDialog(initial: Birthday?, onConfirm: (Birthday?) -> Unit, onDismiss: () -> Unit) {
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
     var month by rememberSaveable { mutableStateOf(initial?.month ?: LocalDate.now().monthValue) }
     var day by rememberSaveable { mutableStateOf(initial?.day ?: 1) }
@@ -462,7 +462,7 @@ private fun BirthdayDialog(initial: Birthday?, onConfirm: (Birthday?) -> Unit, o
 }
 
 @Composable
-private fun Dropdown(
+internal fun Dropdown(
     value: String,
     options: List<Pair<Int, String>>,
     onSelect: (Int) -> Unit,

@@ -71,6 +71,8 @@ interface HomeActions {
     fun onMarkContacted(id: String)
     fun onOpenWhatsApp(digits: String, message: String, saveAsName: String?, displayNumber: String)
     fun onKeep(id: String)
+    fun onWish(contact: Contact)
+    fun onAddBirthdaysClick()
 }
 
 @Composable
@@ -94,6 +96,7 @@ fun HomeScreen(
     val kept = remember(all) { all.filter { it.expiresAt == null } }
     val temporary = remember(all) { all.filter { it.expiresAt != null }.sortedByDescending { it.expiresAt } }
     val upcoming = remember(kept, today, zone) { Reminders.upcoming(kept, today, zone) }
+    val missingBirthdays = remember(kept) { kept.count { it.birthday == null } }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -136,6 +139,7 @@ fun HomeScreen(
                     items = upcoming,
                     hasLoaded = contacts != null,
                     hasContacts = kept.isNotEmpty(),
+                    missingBirthdays = missingBirthdays,
                     showNotificationsCard = showNotificationsCard,
                     actions = actions
                 )
@@ -220,6 +224,7 @@ private fun HomeHeader(
                 HeaderIcon(Icons.Default.MoreVert, stringResource(R.string.cd_more_options)) { menuOpen = true }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     MenuItem(R.string.menu_import_phone) { menuOpen = false; actions.onImportClick() }
+                    MenuItem(R.string.add_birthdays_title, enabled = hasContacts) { menuOpen = false; actions.onAddBirthdaysClick() }
                     MenuItem(R.string.menu_export_backup, enabled = hasContacts) { menuOpen = false; actions.onExportClick() }
                     MenuItem(R.string.menu_restore_backup) { menuOpen = false; actions.onRestoreClick() }
                     HorizontalDivider()
@@ -241,7 +246,7 @@ private fun MenuItem(label: Int, enabled: Boolean = true, onClick: () -> Unit) {
 
 @Composable
 private fun HeaderIcon(icon: ImageVector, contentDescription: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
+    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,

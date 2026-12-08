@@ -145,7 +145,7 @@
     <string name="upcoming_today">今天</string>
     <string name="upcoming_coming_up">即将到来</string>
     <string name="upcoming_empty_title">近期没有安排</string>
-    <string name="upcoming_empty_hint">接下来 30 天没有生日，也没有该联系的人。导入手机通讯录可以带入他们的生日，也可以在联系人里打开某个人手动添加。</string>
+    <string name="upcoming_empty_hint">接下来 30 天没有生日，也没有该联系的人。把在乎的人的生日加上，到了那天就会提醒你。</string>
     <string name="upcoming_empty_open_people">打开联系人</string>
     <string name="welcome_title">不再错过任何生日</string>
     <string name="welcome_hint">把手机通讯录里存的生日带进来，当天就提醒你。还可以给不想疏远的人设置保持联系提醒。</string>
@@ -211,6 +211,37 @@
     <plurals name="import_birthdays">
         <item quantity="other">新增 %1$d 个生日</item>
     </plurals>
+
+    <!-- 6.1：生日祝福。%1$s 是对方的名字。 -->
+    <string name="wish_send">发送祝福</string>
+    <string name="wish_short">祝福</string>
+    <string name="wish_title">祝 %1$s 生日快乐</string>
+    <string name="wish_another">换一句</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">短信</string>
+    <string name="wish_via_more">其他应用</string>
+    <string name="wish_share_title">用以下方式发送祝福</string>
+    <string name="wish_1">%1$s，生日快乐！🎂 祝你新的一岁一切顺利。</string>
+    <string name="wish_2">%1$s，生日快乐！祝你身体健康、开心如意、事事顺心。🎉</string>
+    <string name="wish_3">%1$s 生日快乐！🥳 今天玩得开心，新的一年精彩不断！</string>
+    <string name="wish_4">祝 %1$s 生日快乐！愿你所有的心愿都能实现。🎈</string>
+    <string name="wish_5">%1$s，生日快乐！今天特别想你，找时间聚聚吧。😊</string>
+    <string name="wish_6">%1$s，生日快乐！🙏 愿你平安喜乐，福寿安康。</string>
+
+    <!-- 6.1：快速添加生日 -->
+    <string name="add_birthdays_title">添加生日</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="other">还有 %1$d 人没有生日</item>
+    </plurals>
+    <string name="add_birthdays_hint">点一下某个人就能添加生日，到了那天会提醒你。</string>
+    <string name="add_birthdays_all_done">所有人都有生日了。🎉</string>
+    <string name="add_birthdays_no_contacts">还没有联系人。请先导入手机通讯录。</string>
+    <string name="add_birthdays_add">添加</string>
+    <string name="birthday_saved">已保存 %1$s 的生日。</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="other">还有 %1$d 人没有保存生日。</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">添加生日</string>
 
     <!-- 桌面小部件 -->
     <string name="widget_name">即将到来的生日</string>

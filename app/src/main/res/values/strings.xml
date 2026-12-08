@@ -161,7 +161,7 @@
     <string name="upcoming_today">Today</string>
     <string name="upcoming_coming_up">Coming up</string>
     <string name="upcoming_empty_title">Nothing coming up</string>
-    <string name="upcoming_empty_hint">No birthdays or catch-ups in the next 30 days. Import your phone contacts to bring in their birthdays, or open someone in People to add one.</string>
+    <string name="upcoming_empty_hint">No birthdays or catch-ups in the next 30 days. Add the birthdays of the people you care about and you\'ll get a reminder on the day.</string>
     <string name="upcoming_empty_open_people">Open People</string>
     <string name="welcome_title">Never miss a birthday</string>
     <string name="welcome_hint">Bring in the birthdays saved in your phone contacts and get a reminder on the day. Add keep-in-touch reminders for the people you don\'t want to drift away from.</string>
@@ -231,6 +231,39 @@
         <item quantity="one">%1$d birthday added</item>
         <item quantity="other">%1$d birthdays added</item>
     </plurals>
+
+    <!-- 6.1: Birthday wishes. %1$s is the person's first name. -->
+    <string name="wish_send">Send wishes</string>
+    <string name="wish_short">Wish</string>
+    <string name="wish_title">Wish %1$s a happy birthday</string>
+    <string name="wish_another">Another message</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">More apps</string>
+    <string name="wish_share_title">Send wishes with</string>
+    <string name="wish_1">Happy birthday, %1$s! 🎂 Wishing you a wonderful year ahead.</string>
+    <string name="wish_2">Many happy returns of the day, %1$s! Wishing you good health, happiness and success. 🎉</string>
+    <string name="wish_3">Happy birthday %1$s! 🥳 Have an amazing day and a fantastic year.</string>
+    <string name="wish_4">Wishing you a very happy birthday, %1$s! May all your dreams come true. 🎈</string>
+    <string name="wish_5">Happy birthday, %1$s! Thinking of you today. Let\'s catch up soon. 😊</string>
+    <string name="wish_6">Happy birthday, %1$s! 🙏 May God bless you with joy, peace and a long life.</string>
+
+    <!-- 6.1: Add birthdays quickly -->
+    <string name="add_birthdays_title">Add birthdays</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="one">%1$d person without a birthday</item>
+        <item quantity="other">%1$d people without a birthday</item>
+    </plurals>
+    <string name="add_birthdays_hint">Tap someone to add their birthday. You\'ll get a reminder on the day.</string>
+    <string name="add_birthdays_all_done">Everyone here has a birthday now. 🎉</string>
+    <string name="add_birthdays_no_contacts">No contacts yet. Import your phone contacts first.</string>
+    <string name="add_birthdays_add">Add</string>
+    <string name="birthday_saved">Birthday saved for %1$s.</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="one">%1$d person has no birthday saved yet.</item>
+        <item quantity="other">%1$d people have no birthday saved yet.</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">Add birthdays</string>
 
     <!-- Home screen widget -->
     <string name="widget_name">Upcoming birthdays</string>

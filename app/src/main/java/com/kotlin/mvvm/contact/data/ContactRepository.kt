@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.annotation.StringRes
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.Contact
 import com.kotlin.mvvm.contact.network.ResponseState
 import kotlinx.coroutines.CancellationException
@@ -43,6 +44,10 @@ class ContactRepository(
     /** Records that the user called, messaged or met this person, which resets their reminder. */
     suspend fun markContacted(id: String, at: Long = System.currentTimeMillis()): ResponseState<Unit> =
         stored { dao.markContacted(id, at) }
+
+    /** Sets (or with null, removes) one person's birthday without opening the editor. */
+    suspend fun setBirthday(id: String, birthday: Birthday?): ResponseState<Unit> =
+        stored { dao.setBirthday(id, birthday?.toStorage()) }
 
     /** Keeps a temporary contact for good. */
     suspend fun keep(id: String): ResponseState<Unit> = stored { dao.keep(id) }

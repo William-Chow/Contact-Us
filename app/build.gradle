@@ -14,8 +14,8 @@ android {
         applicationId = "com.kotlin.mvvm.contact"
         minSdk = 28
         targetSdk = 36
-        versionCode = 11
-        versionName = "6.0"
+        versionCode = 12
+        versionName = "6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -41,6 +41,9 @@ android {
         release {
             signingConfig signingConfigs.release
             minifyEnabled = true
+            // Drops resources no code reaches (Play's R8 recommendation). Nothing looks resources
+            // up by name, so all the ones the app uses are seen.
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -53,6 +56,11 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    // Lists the app's languages for Android 13+'s per-app language setting (Settings → Apps →
+    // Contact Us → Language), so someone whose phone is in English can still use it in Hindi.
+    androidResources {
+        generateLocaleConfig = true
     }
     testOptions {
         // Robolectric tests read string resources

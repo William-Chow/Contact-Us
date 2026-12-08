@@ -35,6 +35,40 @@ object ReachOut {
     }
 
     /**
+     * Opens a chat with [message] already typed in: WhatsApp or SMS. The user still presses send
+     * there. Null when the contact has no number, or (WhatsApp) no country code for it.
+     */
+    fun withMessage(context: Context, contact: Contact, channel: Channel, message: String): Intent? {
+        if (!isAvailable(contact, channel)) return null
+        val phone = contact.phone.orEmpty().trim()
+        return when (channel) {
+            Channel.WHATSAPP -> PhoneNumbers.internationalDigits(phone, PhoneNumbers.defaultCountryIso(context))
+                ?.let { whatsApp(it, message) }
+            Channel.MESSAGE -> Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", phone, null))
+                .putExtra("sms_body", message)
+            Channel.EMAIL -> Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", contact.email!!.trim(), null))
+                .putExtra(Intent.EXTRA_TEXT, message)
+            Channel.CALL -> null
+        }
+    }
+
+    /** The share sheet with [message], for every other app (Telegram, Messenger, Instagram…). */
+    fun share(message: String, chooserTitle: String): Intent =
+        Intent.createChooser(
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message),
+            chooserTitle
+        )
+
+    /**
+     * Where a wish goes when there is no time to ask (the notification's button): WhatsApp, then
+     * SMS, then the share sheet, which always works.
+     */
+    fun bestWish(context: Context, contact: Contact, message: String, chooserTitle: String): Intent =
+        withMessage(context, contact, Channel.WHATSAPP, message)
+            ?: withMessage(context, contact, Channel.MESSAGE, message)
+            ?: share(message, chooserTitle)
+
+    /**
      * A wa.me link: it opens the chat in WhatsApp (or WhatsApp Business) when installed, and
      * WhatsApp's web page otherwise. The number doesn't have to be saved anywhere.
      */

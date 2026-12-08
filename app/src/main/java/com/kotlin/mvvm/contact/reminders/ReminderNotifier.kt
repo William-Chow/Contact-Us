@@ -99,15 +99,34 @@ class ReminderNotifier(private val context: Context) {
             .setGroup(GROUP)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setContentIntent(
+
+        val isBirthdayToday = item is ReminderPlanner.BirthdayToday
+        builder.setContentIntent(
+            PendingIntent.getActivity(
+                context,
+                id,
+                // On the day, tapping the reminder opens the person with a wish ready to send.
+                PersonActivity.intent(context, contact.id, openWish = isBirthdayToday),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
+        if (isBirthdayToday) {
+            // Sends the ready-made wish without opening the app: WhatsApp, SMS or the share sheet.
+            builder.addAction(
+                0,
+                context.getString(R.string.wish_send),
                 PendingIntent.getActivity(
                     context,
                     id,
-                    PersonActivity.intent(context, contact.id),
+                    ReachOutActivity.wishIntent(context, contact.id, id),
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
             )
-        listOf(Channel.WHATSAPP to R.string.action_whatsapp, Channel.CALL to R.string.action_call)
+        }
+        // On the day the wish button already covers WhatsApp, so only Call is added next to it.
+        val ways = if (isBirthdayToday) listOf(Channel.CALL to R.string.action_call)
+        else listOf(Channel.WHATSAPP to R.string.action_whatsapp, Channel.CALL to R.string.action_call)
+        ways
             .filter { (way, _) -> ReachOut.isAvailable(contact, way) }
             .forEach { (way, label) ->
                 builder.addAction(

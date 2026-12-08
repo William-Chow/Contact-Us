@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,13 +51,14 @@ fun UpcomingTab(
     items: List<Reminders.Item>,
     hasLoaded: Boolean,
     hasContacts: Boolean,
+    missingBirthdays: Int,
     showNotificationsCard: Boolean,
     actions: HomeActions
 ) {
     // Before Room's first emission there is nothing to say yet.
     if (!hasLoaded) return
     if (items.isEmpty()) {
-        UpcomingEmpty(hasContacts = hasContacts, actions = actions)
+        UpcomingEmpty(hasContacts = hasContacts, missingBirthdays = missingBirthdays, actions = actions)
         return
     }
     val (now, later) = items.partition { it.daysAway <= 0 }
@@ -74,6 +76,46 @@ fun UpcomingTab(
         if (later.isNotEmpty()) {
             item(key = "later") { SectionHeader(stringResource(R.string.upcoming_coming_up)) }
             item(key = "later-card") { UpcomingCard(later, actions) }
+        }
+        if (missingBirthdays > 0) {
+            item(key = "missing") {
+                MissingBirthdaysCard(count = missingBirthdays, onAdd = actions::onAddBirthdaysClick)
+            }
+        }
+    }
+}
+
+/** Under the list: most imported contacts come without a birthday, and this is where to add them. */
+@Composable
+private fun MissingBirthdaysCard(count: Int, onAdd: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .padding(start = 12.dp, end = 12.dp, top = 20.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_cake),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.tertiary,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = pluralStringResource(R.plurals.upcoming_missing_birthdays, count, count),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f)
+        )
+        TextButton(onClick = onAdd) {
+            Text(
+                text = stringResource(R.string.upcoming_missing_birthdays_action),
+                color = MaterialTheme.colorScheme.tertiary,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }
@@ -134,7 +176,36 @@ private fun UpcomingRow(item: Reminders.Item, actions: HomeActions) {
                 )
             }
         }
-        if (ReachOut.isAvailable(contact, Channel.WHATSAPP)) {
+        val isBirthdayToday = item is Reminders.BirthdayItem && item.daysAway == 0
+        if (isBirthdayToday) {
+            // The one thing to do today: the wish dialog also offers WhatsApp and SMS.
+            FilledTonalButton(
+                onClick = { actions.onWish(contact) },
+                contentPadding = PaddingValues(horizontal = 14.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_cake),
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.wish_short), fontWeight = FontWeight.Bold)
+            }
+            if (ReachOut.isAvailable(contact, Channel.CALL)) {
+                IconButton(onClick = { actions.onReach(contact, Channel.CALL) }) {
+                    Icon(
+                        imageVector = Icons.Default.Call,
+                        contentDescription = stringResource(R.string.action_call),
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        } else if (ReachOut.isAvailable(contact, Channel.WHATSAPP)) {
             IconButton(onClick = { actions.onReach(contact, Channel.WHATSAPP) }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_chat),
@@ -204,7 +275,9 @@ private fun NotificationsCard(onEnable: () -> Unit) {
  * it useful: bringing in the birthdays already saved in their phone contacts.
  */
 @Composable
-private fun UpcomingEmpty(hasContacts: Boolean, actions: HomeActions) {
+private fun UpcomingEmpty(hasContacts: Boolean, missingBirthdays: Int, actions: HomeActions) {
+    // With contacts but no dates, the useful next step is adding birthdays, not another import.
+    val addBirthdaysFirst = hasContacts && missingBirthdays > 0
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             modifier = Modifier.padding(horizontal = 32.dp),
@@ -242,17 +315,24 @@ private fun UpcomingEmpty(hasContacts: Boolean, actions: HomeActions) {
             )
             Spacer(modifier = Modifier.height(20.dp))
             FilledTonalButton(
-                onClick = actions::onImportClick,
+                onClick = if (addBirthdaysFirst) actions::onAddBirthdaysClick else actions::onImportClick,
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             ) {
-                Text(stringResource(R.string.welcome_import))
-            }
-            TextButton(onClick = if (hasContacts) ({ actions.onTabChange(HomeTab.PEOPLE) }) else actions::onAddClick) {
                 Text(
-                    text = stringResource(if (hasContacts) R.string.upcoming_empty_open_people else R.string.empty_contacts_cta),
+                    stringResource(if (addBirthdaysFirst) R.string.add_birthdays_title else R.string.welcome_import)
+                )
+            }
+            val secondary: Pair<Int, () -> Unit> = when {
+                addBirthdaysFirst -> R.string.welcome_import to actions::onImportClick
+                hasContacts -> R.string.upcoming_empty_open_people to { actions.onTabChange(HomeTab.PEOPLE) }
+                else -> R.string.empty_contacts_cta to actions::onAddClick
+            }
+            TextButton(onClick = secondary.second) {
+                Text(
+                    text = stringResource(secondary.first),
                     color = MaterialTheme.colorScheme.tertiary
                 )
             }

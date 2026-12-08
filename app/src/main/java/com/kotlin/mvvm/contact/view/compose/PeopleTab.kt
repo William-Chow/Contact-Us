@@ -210,7 +210,7 @@ private fun personSubtitle(contact: Contact, today: LocalDate, zone: ZoneId): Pa
 }
 
 @Composable
-private fun SearchField(
+internal fun SearchField(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -218,7 +218,8 @@ private fun SearchField(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(40.dp)
+            // 48dp: the pre-launch report flagged the 40dp field as too small a touch target.
+            .height(48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(horizontal = 12.dp),
