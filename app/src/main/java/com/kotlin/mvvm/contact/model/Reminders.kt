@@ -79,6 +79,21 @@ object Reminders {
         )
     }
 
+    /**
+     * The next [limit] birthdays however far off, soonest first, for the Next birthdays widget and
+     * the card after a wish. Temporary contacts from Chat without saving are left out.
+     */
+    fun nextBirthdays(contacts: List<Contact>, today: LocalDate, limit: Int): List<BirthdayItem> =
+        contacts.asSequence()
+            .filter { it.expiresAt == null }
+            .mapNotNull { nextBirthday(it, today) }
+            .sortedWith(
+                compareBy<BirthdayItem> { it.daysAway }
+                    .thenBy { ContactNames.displayName(it.contact.firstName, it.contact.lastName).lowercase() }
+            )
+            .take(limit)
+            .toList()
+
     fun toDate(epochMillis: Long, zone: ZoneId): LocalDate =
         Instant.ofEpochMilli(epochMillis).atZone(zone).toLocalDate()
 

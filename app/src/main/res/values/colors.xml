@@ -10,4 +10,5 @@
 
     <color name="orange">#ff8c00</color>
     <color name="gray">#ddd</color>
+    <color name="splash_background">#B0408E</color>
 </resources>

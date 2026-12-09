@@ -1,0 +1,14 @@
+<resources>
+    <!--
+      Google's official AdMob test ids, used by the debug and qa build types (see build.gradle) so
+      development and emulator testing never reach the production ad units. Clicking your own live
+      ads risks having the AdMob account suspended, which is why these must not be the real ids
+      during development.
+    -->
+    <string name="admob_unit_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_app_open_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9257395921</string>
+    <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_interstitial_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="admob_rewarded_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="admob_native_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+</resources>

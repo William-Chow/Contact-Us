@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- qa build only (never in the Play build): lets the emulator move the ad pacing clock.
+     See AdTestReceiver for the adb command. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <receiver
+            android:name=".ads.AdTestReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

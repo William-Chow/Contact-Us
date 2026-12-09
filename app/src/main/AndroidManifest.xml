@@ -32,9 +32,12 @@
 
         <!-- stateAlwaysHidden: coming back from the edit screen must not leave its keyboard up over
              the list (it hid the New contact button and the banner). Tapping search still opens it. -->
+        <!-- The starting theme draws the splash screen (icon on the app's background) on every
+             Android version; the activity swaps to Theme.ContactUs as it starts. -->
         <activity
             android:name=".view.main.ContactActivity"
             android:exported="false"
+            android:theme="@style/Theme.ContactUs.Starting"
             android:windowSoftInputMode="stateAlwaysHidden" />
         <!-- The launcher entry keeps the old splash screen's component name, so icons and shortcuts
              users already placed on their home screen keep working. The splash itself, and the
@@ -84,6 +87,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/upcoming_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.NextBirthdaysWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_next_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_birthdays_widget_info" />
         </receiver>
 
         <!-- Hands birthday card pictures to the app the user shares them with. -->

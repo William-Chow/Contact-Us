@@ -283,4 +283,48 @@
     <string name="widget_name">Próximos cumpleaños</string>
     <string name="widget_description">Los cumpleaños de hoy y los que vienen, y con quién te toca hablar.</string>
     <string name="widget_empty">No hay cumpleaños ni recordatorios de contacto en los próximos 30 días.</string>
+
+    <!-- 6.3: card designs (premium ones unlock for a day after a rewarded ad), the card after a
+         wish was sent, the native ad badge and the Next birthdays widget -->
+    <string name="card_pick_title">Elige una tarjeta</string>
+    <string name="card_send">Enviar tarjeta</string>
+    <string name="card_premium_label">Premium</string>
+    <string name="card_unlock_cta">Mira un anuncio: %1$d diseños premium por 24 h</string>
+    <string name="card_unlock_button">Desbloquear</string>
+    <string name="card_unlock_title">Desbloquea las tarjetas premium</string>
+    <string name="card_unlock_body">Mira un anuncio corto para usar los %1$d diseños premium, cada uno con su propio arte y letra, durante las próximas 24 horas.</string>
+    <string name="card_unlock_watch">Ver anuncio</string>
+    <string name="card_unlock_loading">Cargando…</string>
+    <string name="card_unlocked">Diseños premium desbloqueados por 24 horas 🎉</string>
+    <string name="card_unlocked_no_ad">Ahora no hay ningún anuncio disponible, así que igual te desbloqueamos los diseños premium por 24 horas.</string>
+    <string name="card_unlock_closed">El anuncio se cerró antes de tiempo, así que los diseños premium siguen bloqueados.</string>
+    <string name="card_premium_until">Diseños premium desbloqueados hasta las %1$s</string>
+    <string name="card_locked_cd">%1$s, premium, bloqueado</string>
+    <string name="card_preview_cd">Vista previa de la tarjeta: %1$s</string>
+    <string name="card_design_orange">Naranja</string>
+    <string name="card_design_rose">Rosa</string>
+    <string name="card_design_violet">Violeta</string>
+    <string name="card_design_teal">Turquesa</string>
+    <string name="card_design_blue">Azul</string>
+    <string name="card_design_amber">Ámbar</string>
+    <string name="card_design_gold">Dorado</string>
+    <string name="card_design_balloons">Globos</string>
+    <string name="card_design_night">Noche estrellada</string>
+    <string name="card_design_blossom">Flores</string>
+    <string name="card_design_neon">Neón</string>
+    <string name="card_design_party">Fiesta</string>
+    <string name="wish_sent_title">¡Ojalá a %1$s le encante!</string>
+    <string name="wish_sent_title_no_name">¡Ojalá le encante!</string>
+    <string name="wish_sent_next">Próximos cumpleaños</string>
+    <string name="wish_sent_none">Todavía no hay otros cumpleaños guardados.</string>
+    <string name="done">Listo</string>
+    <string name="ad_badge">Anuncio</string>
+    <string name="widget_next_name">Cuenta regresiva de cumpleaños</string>
+    <string name="widget_next_description">Los próximos cumpleaños, con cuenta regresiva.</string>
+    <string name="widget_next_empty">Aún no hay cumpleaños guardados. Toca para agregar.</string>
+    <string name="widget_next_today">Hoy 🎉</string>
+    <string name="widget_card_text">Mira los próximos cumpleaños en tu pantalla principal.</string>
+    <string name="widget_card_add">Agregar widget</string>
+    <string name="menu_add_widget">Agregar widget a la pantalla principal</string>
+    <string name="cd_dismiss">Descartar</string>
 </resources>

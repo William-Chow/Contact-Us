@@ -14,8 +14,8 @@ android {
         applicationId = "com.kotlin.mvvm.contact"
         minSdk = 28
         targetSdk = 36
-        versionCode = 13
-        versionName = "6.2"
+        versionCode = 14
+        versionName = "6.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -46,6 +46,19 @@ android {
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // The release build exactly (R8, resource shrinking), but signed with the debug key and
+        // serving Google's test ads, for emulator testing of the shrunk app. Its own source set
+        // adds a broadcast receiver that moves the ad pacing clock (src/qa).
+        qa {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+    sourceSets {
+        // Test ad unit ids for every build that isn't going to Play.
+        debug.res.srcDirs += 'src/testAds/res'
+        qa.res.srcDirs += 'src/testAds/res'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -118,4 +131,6 @@ dependencies {
     implementation libs.work.runtime.ktx
     // Home screen widget
     implementation libs.glance.appwidget
+    // Splash screen on every Android version; it stays up while an app-open ad loads
+    implementation libs.core.splashscreen
 }

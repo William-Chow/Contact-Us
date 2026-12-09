@@ -27,6 +27,8 @@ import com.kotlin.mvvm.contact.reach.ReachOut
 import com.kotlin.mvvm.contact.view.compose.ContactUsTheme
 import com.kotlin.mvvm.contact.view.compose.PersonScreen
 import com.kotlin.mvvm.contact.view.compose.WishDialog
+import com.kotlin.mvvm.contact.view.compose.WishFollowUpHost
+import com.kotlin.mvvm.contact.view.compose.rememberWishFollowUp
 import com.kotlin.mvvm.contact.viewmodel.PersonViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -57,6 +59,7 @@ class PersonActivity : AppCompatActivity() {
                 var today by remember { mutableStateOf(LocalDate.now()) }
                 // The birthday notification opens this page with the wish dialog already up.
                 var wishOpen by rememberSaveable { mutableStateOf(intent.getBooleanExtra(EXTRA_OPEN_WISH, false)) }
+                val wishFollowUp = rememberWishFollowUp()
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { today = LocalDate.now() }
                 LaunchedEffect(Unit) {
                     viewModel.messages.collect { snackbarHostState.showSnackbar(it) }
@@ -112,23 +115,25 @@ class PersonActivity : AppCompatActivity() {
                                 try {
                                     startActivity(target)
                                     viewModel.recordContacted()
+                                    wishFollowUp.markSent(person.id)
                                 } catch (e: ActivityNotFoundException) {
                                     scope.launch { snackbarHostState.showSnackbar(getString(R.string.no_app_for_action)) }
                                 }
                             }
                         },
-                        onSendCard = { message, style ->
+                        onSendCard = { message, design ->
                             wishOpen = false
                             scope.launch {
                                 // Plain text if the picture can't be made (no space left, say).
                                 val target = try {
-                                    BirthdayCard.shareIntent(this@PersonActivity, person, message, style)
+                                    BirthdayCard.shareIntent(this@PersonActivity, person, message, design)
                                 } catch (e: Exception) {
                                     ReachOut.share(message, getString(R.string.wish_share_title))
                                 }
                                 try {
                                     startActivity(target)
                                     viewModel.recordContacted()
+                                    wishFollowUp.markSent(person.id)
                                 } catch (e: ActivityNotFoundException) {
                                     snackbarHostState.showSnackbar(getString(R.string.no_app_for_action))
                                 }
@@ -137,6 +142,7 @@ class PersonActivity : AppCompatActivity() {
                         onDismiss = { wishOpen = false }
                     )
                 }
+                WishFollowUpHost(wishFollowUp)
             }
         }
     }

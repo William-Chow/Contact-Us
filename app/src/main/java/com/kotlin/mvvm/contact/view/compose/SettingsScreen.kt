@@ -34,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -44,7 +45,6 @@ import com.kotlin.mvvm.contact.reminders.ReminderPrefs
 import com.kotlin.mvvm.contact.reminders.ReminderSettings
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -112,7 +112,7 @@ fun SettingsScreen(
                 InfoRow(
                     label = stringResource(R.string.settings_time),
                     value = LocalTime.of(prefs.hour, prefs.minute).format(
-                        DateTimeFormatter.ofPattern(if (is24h) "HH:mm" else "h:mm a", Locale.getDefault())
+                        DateTimeFormatter.ofPattern(if (is24h) "HH:mm" else "h:mm a", LocalConfiguration.current.locales[0])
                     ),
                     onClick = { pickingTime = true }
                 )

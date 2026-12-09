@@ -4,6 +4,11 @@
     <!-- Admob -->
     <string name="admob_unit_id">ca-app-pub-4541063798492496~6134709371</string>
     <string name="admob_banner_ad_unit_id">ca-app-pub-4541063798492496/3093349734</string>
+    <!-- 6.3 units, all under the Contact Us app in AdMob. -->
+    <string name="admob_app_open_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/3729047238</string>
+    <string name="admob_interstitial_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/5341511807</string>
+    <string name="admob_rewarded_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/2802978373</string>
+    <string name="admob_native_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/7476720554</string>
 
     <!-- Contact list -->
     <string name="contacts_title">Contacts</string>
@@ -273,4 +278,48 @@
     <string name="widget_name">Upcoming birthdays</string>
     <string name="widget_description">Today\'s and upcoming birthdays, and who\'s due a catch-up.</string>
     <string name="widget_empty">No birthdays or catch-ups in the next 30 days.</string>
+
+    <!-- 6.3: card designs (premium ones unlock for a day after a rewarded ad), the card after a
+         wish was sent, the native ad badge and the Next birthdays widget -->
+    <string name="card_pick_title">Pick a card</string>
+    <string name="card_send">Send card</string>
+    <string name="card_premium_label">Premium</string>
+    <string name="card_unlock_cta">Watch an ad: %1$d premium designs for 24 h</string>
+    <string name="card_unlock_button">Unlock</string>
+    <string name="card_unlock_title">Unlock premium cards</string>
+    <string name="card_unlock_body">Watch a short ad to use all %1$d premium designs, each with its own artwork and lettering, for the next 24 hours.</string>
+    <string name="card_unlock_watch">Watch ad</string>
+    <string name="card_unlock_loading">Loading…</string>
+    <string name="card_unlocked">Premium designs unlocked for 24 hours 🎉</string>
+    <string name="card_unlocked_no_ad">No ad is available right now, so the premium designs are unlocked for 24 hours anyway.</string>
+    <string name="card_unlock_closed">The ad was closed early, so the premium designs are still locked.</string>
+    <string name="card_premium_until">Premium designs unlocked until %1$s</string>
+    <string name="card_locked_cd">%1$s, premium, locked</string>
+    <string name="card_preview_cd">Card preview: %1$s</string>
+    <string name="card_design_orange">Orange</string>
+    <string name="card_design_rose">Rose</string>
+    <string name="card_design_violet">Violet</string>
+    <string name="card_design_teal">Teal</string>
+    <string name="card_design_blue">Blue</string>
+    <string name="card_design_amber">Amber</string>
+    <string name="card_design_gold">Gold</string>
+    <string name="card_design_balloons">Balloons</string>
+    <string name="card_design_night">Starry night</string>
+    <string name="card_design_blossom">Blossom</string>
+    <string name="card_design_neon">Neon</string>
+    <string name="card_design_party">Party</string>
+    <string name="wish_sent_title">Hope %1$s loves it!</string>
+    <string name="wish_sent_title_no_name">Hope they love it!</string>
+    <string name="wish_sent_next">Next birthdays</string>
+    <string name="wish_sent_none">No other birthdays saved yet.</string>
+    <string name="done">Done</string>
+    <string name="ad_badge">Ad</string>
+    <string name="widget_next_name">Next birthdays</string>
+    <string name="widget_next_description">The next birthdays coming up, with a countdown.</string>
+    <string name="widget_next_empty">No birthdays saved yet. Tap to add some.</string>
+    <string name="widget_next_today">Today 🎉</string>
+    <string name="widget_card_text">See the next birthdays on your home screen.</string>
+    <string name="widget_card_add">Add widget</string>
+    <string name="menu_add_widget">Add home screen widget</string>
+    <string name="cd_dismiss">Dismiss</string>
 </resources>

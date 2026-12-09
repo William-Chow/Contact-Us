@@ -1,0 +1,321 @@
+package com.kotlin.mvvm.contact.ads
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.appopen.AppOpenAd
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.kotlin.mvvm.contact.R
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * The three full-screen formats, each in the one place it belongs:
+ * - App open: a cold start from the launcher, shown only while the splash screen still covers the
+ *   app, so it never lands over content someone is about to tap.
+ * - Interstitial: after a birthday wish has gone out and the user closes the "sent" card, between
+ *   two screens of the app. Never between a tap and the send, never when switching back to the
+ *   app (AdMob reserves that for app-open ads).
+ * - Rewarded: only when the user asks to unlock the premium card designs.
+ * All of it waits for UMP consent and follows [AdRules]. Everything runs on the main thread.
+ */
+object FullScreenAds {
+
+    private val main = Handler(Looper.getMainLooper())
+
+    private fun now() = System.currentTimeMillis()
+
+    private fun canRequestAds() = ConsentManager.state.value.canRequestAds
+
+    private fun request() = AdRequest.Builder().build()
+
+    // --- App open -------------------------------------------------------------------------------
+
+    /** Splash time the ad may use before the app shows without it. */
+    private const val APP_OPEN_WAIT_MS = 4_000L
+
+    /**
+     * Whether this cold start may hold the splash screen for an app-open ad. Consent is not
+     * checked here: UMP only reports it once this session's update has run, which [showAppOpen]
+     * waits for under the splash.
+     */
+    fun appOpenAllowed(context: Context, coldLaunchFromLauncher: Boolean): Boolean {
+        val prefs = AdPrefs.get(context)
+        return AdRules.appOpenAllowed(
+            now = now(),
+            installedAt = prefs.installedAt,
+            lastFullScreenAt = prefs.lastFullScreenAt,
+            lastAppOpenAt = prefs.lastAppOpenAt,
+            coldLaunchFromLauncher = coldLaunchFromLauncher
+        )
+    }
+
+    /**
+     * Gathers consent for this session (UMP's stored answer isn't reported before that), then
+     * loads an app-open ad and shows it if all of that is done within [APP_OPEN_WAIT_MS] while
+     * [activity] is still in front. [onSplashCanGo] fires once: when the ad is on screen, or when
+     * there will be no ad. An ad that arrives later is dropped rather than shown over the app, and
+     * a consent form that has to go up ends the wait with no ad.
+     */
+    fun showAppOpen(activity: Activity, onSplashCanGo: () -> Unit) {
+        var settled = false
+        val timeout = Runnable { if (!settled) { settled = true; onSplashCanGo() } }
+        fun settle() {
+            main.removeCallbacks(timeout)
+            if (settled) return
+            settled = true
+            onSplashCanGo()
+        }
+        main.postDelayed(timeout, APP_OPEN_WAIT_MS)
+        var requested = false
+        fun load() {
+            if (settled || requested) return
+            requested = true
+            // Once the ad is about to go up, the timeout must not drop the splash from under it.
+            loadAppOpen(activity, isSettled = { settled }, beforeShow = { main.removeCallbacks(timeout) }, settle = ::settle)
+        }
+        if (canRequestAds()) load()
+        if (!ConsentManager.isSettled) {
+            ConsentManager.gather(
+                activity,
+                onFormShowing = { settle() },
+                onReady = { allowed -> if (allowed) load() else settle() }
+            )
+        } else if (!canRequestAds()) {
+            settle()
+        }
+    }
+
+    private fun loadAppOpen(
+        activity: Activity,
+        isSettled: () -> Boolean,
+        beforeShow: () -> Unit,
+        settle: () -> Unit
+    ) {
+        AppOpenAd.load(
+            activity,
+            activity.getString(R.string.admob_app_open_ad_unit_id),
+            request(),
+            object : AppOpenAd.AppOpenAdLoadCallback() {
+                override fun onAdLoaded(ad: AppOpenAd) {
+                    if (isSettled() || !isInFront(activity)) {
+                        settle()
+                        return
+                    }
+                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                        override fun onAdShowedFullScreenContent() = settle()
+                        override fun onAdFailedToShowFullScreenContent(error: AdError) = settle()
+                        override fun onAdDismissedFullScreenContent() = settle()
+                    }
+                    beforeShow()
+                    recordShown(activity, appOpen = true)
+                    ad.show(activity)
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) = settle()
+            }
+        )
+    }
+
+    /** A cold start from the launcher icon, not a widget, notification, recents or restore. */
+    fun isLauncherIntent(intent: Intent?): Boolean =
+        intent != null &&
+            intent.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_LAUNCHER) &&
+            intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
+
+    // --- Interstitial ---------------------------------------------------------------------------
+
+    private var interstitial: InterstitialAd? = null
+    private var interstitialLoadedAt = 0L
+    private var interstitialLoading = false
+
+    /** Gets an interstitial ready while the user writes a wish, so none has to load later. */
+    fun preloadInterstitial(context: Context) {
+        if (!canRequestAds() || interstitialLoading) return
+        if (AdRules.isFirstDay(now(), AdPrefs.get(context).installedAt)) return
+        if (interstitial != null && AdRules.isFresh(now(), interstitialLoadedAt)) return
+        interstitialLoading = true
+        InterstitialAd.load(
+            context.applicationContext,
+            context.getString(R.string.admob_interstitial_ad_unit_id),
+            request(),
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitial = ad
+                    interstitialLoadedAt = now()
+                    interstitialLoading = false
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    interstitialLoading = false
+                }
+            }
+        )
+    }
+
+    /**
+     * Shows the waiting interstitial when the pacing allows, then calls [onDone] once the app is
+     * back. Without an ad, [onDone] runs straight away. Returns whether an ad was shown.
+     */
+    fun showInterstitialIfAllowed(activity: Activity, onDone: () -> Unit = {}): Boolean {
+        val ad = interstitial
+        val prefs = AdPrefs.get(activity)
+        val allowed = ad != null && canRequestAds() && isInFront(activity) &&
+            AdRules.isFresh(now(), interstitialLoadedAt) &&
+            AdRules.interstitialAllowed(now(), prefs.installedAt, prefs.lastFullScreenAt)
+        if (!allowed) {
+            onDone()
+            return false
+        }
+        interstitial = null
+        ad!!.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdDismissedFullScreenContent() = onDone()
+            override fun onAdFailedToShowFullScreenContent(error: AdError) = onDone()
+        }
+        recordShown(activity, appOpen = false)
+        ad.show(activity)
+        return true
+    }
+
+    // --- Rewarded -------------------------------------------------------------------------------
+
+    enum class RewardOutcome {
+        /** Watched to the end: unlock. */
+        EARNED,
+
+        /** Closed before the reward: stay locked. */
+        CLOSED_EARLY,
+
+        /** No ad could be had (offline, no fill, no consent): the app unlocks anyway. */
+        UNAVAILABLE
+    }
+
+    private const val REWARDED_WAIT_MS = 8_000L
+
+    private var rewarded: RewardedAd? = null
+    private var rewardedLoadedAt = 0L
+    private var rewardedLoading = false
+    private var rewardedWaiter: ((RewardedAd?) -> Unit)? = null
+
+    private val _rewardedBusy = MutableStateFlow(false)
+
+    /** True while the user waits for the ad they asked for. */
+    val rewardedBusy: StateFlow<Boolean> = _rewardedBusy.asStateFlow()
+
+    /** Starts loading when the premium designs are on screen and still locked. */
+    fun preloadRewarded(context: Context) {
+        if (!canRequestAds() || rewardedLoading) return
+        if (rewarded != null && AdRules.isFresh(now(), rewardedLoadedAt)) return
+        rewardedLoading = true
+        RewardedAd.load(
+            context.applicationContext,
+            context.getString(R.string.admob_rewarded_ad_unit_id),
+            request(),
+            object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) {
+                    rewarded = ad
+                    rewardedLoadedAt = now()
+                    rewardedLoading = false
+                    rewardedWaiter?.let { waiter ->
+                        rewardedWaiter = null
+                        waiter(takeRewarded())
+                    }
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    rewardedLoading = false
+                    rewardedWaiter?.let { waiter ->
+                        rewardedWaiter = null
+                        waiter(null)
+                    }
+                }
+            }
+        )
+    }
+
+    private fun takeRewarded(): RewardedAd? {
+        val ad = rewarded?.takeIf { AdRules.isFresh(now(), rewardedLoadedAt) }
+        rewarded = null
+        return ad
+    }
+
+    /**
+     * Shows the rewarded ad the user asked for, loading it first if needed (up to
+     * [REWARDED_WAIT_MS]), and reports how it went.
+     */
+    fun showRewarded(activity: Activity, onOutcome: (RewardOutcome) -> Unit) {
+        if (_rewardedBusy.value) return
+        if (!canRequestAds()) {
+            onOutcome(RewardOutcome.UNAVAILABLE)
+            return
+        }
+        _rewardedBusy.value = true
+        var answered = false
+        fun answer(outcome: RewardOutcome) {
+            if (answered) return
+            answered = true
+            _rewardedBusy.value = false
+            onOutcome(outcome)
+        }
+        fun present(ad: RewardedAd?) {
+            if (ad == null || !isInFront(activity)) {
+                answer(if (ad == null) RewardOutcome.UNAVAILABLE else RewardOutcome.CLOSED_EARLY)
+                return
+            }
+            var earned = false
+            ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                override fun onAdDismissedFullScreenContent() =
+                    answer(if (earned) RewardOutcome.EARNED else RewardOutcome.CLOSED_EARLY)
+
+                override fun onAdFailedToShowFullScreenContent(error: AdError) =
+                    answer(RewardOutcome.UNAVAILABLE)
+            }
+            recordShown(activity, appOpen = false)
+            ad.show(activity) { earned = true }
+        }
+
+        val ready = takeRewarded()
+        if (ready != null) {
+            present(ready)
+            return
+        }
+        val timeout = Runnable {
+            if (rewardedWaiter != null) {
+                rewardedWaiter = null
+                answer(RewardOutcome.UNAVAILABLE)
+            }
+        }
+        rewardedWaiter = { ad ->
+            main.removeCallbacks(timeout)
+            present(ad)
+        }
+        main.postDelayed(timeout, REWARDED_WAIT_MS)
+        preloadRewarded(activity)
+    }
+
+    // --- Shared ---------------------------------------------------------------------------------
+
+    private fun recordShown(context: Context, appOpen: Boolean) {
+        val prefs = AdPrefs.get(context)
+        val at = now()
+        prefs.lastFullScreenAt = at
+        if (appOpen) prefs.lastAppOpenAt = at
+    }
+
+    private fun isInFront(activity: Activity): Boolean =
+        !activity.isFinishing && !activity.isDestroyed &&
+            (activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) != false
+}

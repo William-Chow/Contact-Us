@@ -58,7 +58,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.os.ConfigurationCompat
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.Circle
@@ -380,7 +379,7 @@ private fun KeepInTouchRow(days: Int?, onChange: (Int?) -> Unit) {
  */
 @Composable
 internal fun BirthdayDialog(initial: Birthday?, onConfirm: (Birthday?) -> Unit, onDismiss: () -> Unit) {
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
+    val locale: Locale = LocalConfiguration.current.locales[0]
     var month by rememberSaveable { mutableStateOf(initial?.month ?: LocalDate.now().monthValue) }
     var day by rememberSaveable { mutableStateOf(initial?.day ?: 1) }
     var year by rememberSaveable { mutableStateOf(initial?.year?.toString().orEmpty()) }

@@ -331,4 +331,48 @@
     <string name="widget_name">أعياد الميلاد القادمة</string>
     <string name="widget_description">أعياد ميلاد اليوم والأيام القادمة، ومن حان وقت التواصل معهم.</string>
     <string name="widget_empty">لا توجد أعياد ميلاد أو مواعيد تواصل خلال الأيام الـ30 القادمة.</string>
+
+    <!-- 6.3: card designs (premium ones unlock for a day after a rewarded ad), the card after a
+         wish was sent, the native ad badge and the Next birthdays widget -->
+    <string name="card_pick_title">اختر بطاقة</string>
+    <string name="card_send">أرسل البطاقة</string>
+    <string name="card_premium_label">مميّز</string>
+    <string name="card_unlock_cta">شاهد إعلانًا: %1$d تصاميم مميّزة لمدة 24 ساعة</string>
+    <string name="card_unlock_button">افتح</string>
+    <string name="card_unlock_title">افتح البطاقات المميّزة</string>
+    <string name="card_unlock_body">شاهد إعلانًا قصيرًا لتستخدم كل التصاميم المميّزة (%1$d)، ولكل منها رسومه وخطّه، خلال الـ24 ساعة القادمة.</string>
+    <string name="card_unlock_watch">شاهد الإعلان</string>
+    <string name="card_unlock_loading">جارٍ التحميل…</string>
+    <string name="card_unlocked">فُتحت التصاميم المميّزة لمدة 24 ساعة 🎉</string>
+    <string name="card_unlocked_no_ad">لا يتوفر إعلان الآن، لذلك فتحنا لك التصاميم المميّزة لمدة 24 ساعة على أي حال.</string>
+    <string name="card_unlock_closed">أُغلق الإعلان قبل نهايته، لذلك ما زالت التصاميم المميّزة مقفلة.</string>
+    <string name="card_premium_until">التصاميم المميّزة مفتوحة حتى %1$s</string>
+    <string name="card_locked_cd">%1$s، مميّز، مقفل</string>
+    <string name="card_preview_cd">معاينة البطاقة: %1$s</string>
+    <string name="card_design_orange">برتقالي</string>
+    <string name="card_design_rose">وردي</string>
+    <string name="card_design_violet">بنفسجي</string>
+    <string name="card_design_teal">فيروزي</string>
+    <string name="card_design_blue">أزرق</string>
+    <string name="card_design_amber">كهرماني</string>
+    <string name="card_design_gold">ذهبي</string>
+    <string name="card_design_balloons">بالونات</string>
+    <string name="card_design_night">ليلة النجوم</string>
+    <string name="card_design_blossom">أزهار</string>
+    <string name="card_design_neon">نيون</string>
+    <string name="card_design_party">حفلة</string>
+    <string name="wish_sent_title">نتمنى أن تعجب %1$s!</string>
+    <string name="wish_sent_title_no_name">نتمنى أن تنال الإعجاب!</string>
+    <string name="wish_sent_next">أعياد الميلاد القادمة</string>
+    <string name="wish_sent_none">لا توجد أعياد ميلاد أخرى محفوظة بعد.</string>
+    <string name="done">تم</string>
+    <string name="ad_badge">إعلان</string>
+    <string name="widget_next_name">العدّ التنازلي لأعياد الميلاد</string>
+    <string name="widget_next_description">أقرب أعياد الميلاد مع عدّ تنازلي.</string>
+    <string name="widget_next_empty">لا توجد أعياد ميلاد محفوظة بعد. اضغط لإضافتها.</string>
+    <string name="widget_next_today">اليوم 🎉</string>
+    <string name="widget_card_text">اعرض أعياد الميلاد القادمة على شاشتك الرئيسية.</string>
+    <string name="widget_card_add">أضف الأداة</string>
+    <string name="menu_add_widget">أضف أداة إلى الشاشة الرئيسية</string>
+    <string name="cd_dismiss">إغلاق</string>
 </resources>

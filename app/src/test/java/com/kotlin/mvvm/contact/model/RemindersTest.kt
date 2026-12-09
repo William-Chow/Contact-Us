@@ -18,7 +18,8 @@ class RemindersTest {
         birthday: Birthday? = null,
         every: Int? = null,
         from: LocalDate? = null,
-        contacted: LocalDate? = null
+        contacted: LocalDate? = null,
+        expiresAt: Long? = null
     ) = Contact(
         id = id,
         firstName = id,
@@ -26,7 +27,8 @@ class RemindersTest {
         birthday = birthday,
         keepInTouchDays = every,
         keepInTouchFrom = from?.let(::millis),
-        lastContactedAt = contacted?.let(::millis)
+        lastContactedAt = contacted?.let(::millis),
+        expiresAt = expiresAt
     )
 
     @Test
@@ -64,5 +66,26 @@ class RemindersTest {
         val birthday = items.first() as Reminders.BirthdayItem
         assertEquals(36, birthday.turning)
         assertEquals(-20, items[1].daysAway)
+    }
+
+    @Test
+    fun nextBirthdaysAreTheSoonestHoweverFarOffWithoutTemporaryContacts() {
+        val contacts = listOf(
+            person("june", birthday = Birthday(6, 1)),
+            person("bea", birthday = Birthday(12, 8)),
+            person("no-birthday", every = 7, from = today),
+            person("amy", birthday = Birthday(12, 8)),
+            person("temporary", birthday = Birthday(11, 29), expiresAt = millis(today.plusDays(3))),
+            person("today", birthday = Birthday(11, 28, 1990)),
+            person("january", birthday = Birthday(1, 15))
+        )
+
+        val next = Reminders.nextBirthdays(contacts, today, limit = 4)
+
+        // Same day: by name. Past the 30-day Upcoming horizon still counts.
+        assertEquals(listOf("today", "amy", "bea", "january"), next.map { it.contact.id })
+        assertEquals(LocalDate.of(2027, 1, 15), next.last().date)
+        assertEquals(0, Reminders.nextBirthdays(emptyList(), today, limit = 3).size)
+        assertEquals(5, Reminders.nextBirthdays(contacts, today, limit = 10).size)
     }
 }

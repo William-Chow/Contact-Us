@@ -23,15 +23,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.Utils
+import com.kotlin.mvvm.contact.ads.AdPrefs
+import com.kotlin.mvvm.contact.ads.AdRules
 import com.kotlin.mvvm.contact.ads.ConsentManager
+import com.kotlin.mvvm.contact.ads.FullScreenAds
+import com.kotlin.mvvm.contact.ads.NativeAds
 import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
+import com.kotlin.mvvm.contact.model.Reminders
 import com.kotlin.mvvm.contact.reach.BirthdayCard
 import com.kotlin.mvvm.contact.reach.Channel
 import com.kotlin.mvvm.contact.reach.PhoneNumbers
@@ -43,8 +49,12 @@ import com.kotlin.mvvm.contact.view.compose.HomeActions
 import com.kotlin.mvvm.contact.view.compose.HomeScreen
 import com.kotlin.mvvm.contact.view.compose.HomeTab
 import com.kotlin.mvvm.contact.view.compose.ImportContactsDisclosure
+import com.kotlin.mvvm.contact.view.base.AppStart
 import com.kotlin.mvvm.contact.view.compose.NotificationsRationale
 import com.kotlin.mvvm.contact.view.compose.WishDialog
+import com.kotlin.mvvm.contact.view.compose.WishFollowUpHost
+import com.kotlin.mvvm.contact.view.compose.rememberWishFollowUp
+import com.kotlin.mvvm.contact.widget.WidgetPin
 import com.kotlin.mvvm.contact.viewmodel.ContactViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -58,10 +68,25 @@ class ContactActivity : AppCompatActivity() {
     private val notifier by lazy { ReminderNotifier(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
+        // Read before super.onCreate, which reports this activity as created.
+        val coldLaunch = savedInstanceState == null && !AppStart.anyActivityCreated &&
+            FullScreenAds.isLauncherIntent(intent)
         // Transparent system bars on every Android version, not only 15+ where it is enforced;
         // the Compose screens already pad for the status bar, navigation bar and keyboard.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+
+        // The app-open ad: only a cold start from the launcher icon (never a reminder, the widget
+        // or recents), not in the first 24 hours, at most every 4 hours. The splash screen stays
+        // until the ad is up or has had its 4 seconds (consent check included), so the ad never lands on a screen the user
+        // is already tapping (the 5.x one did, under a Skip button).
+        val appOpenStarted = FullScreenAds.appOpenAllowed(this, coldLaunch)
+        if (appOpenStarted) {
+            var waitingForAd = true
+            splash.setKeepOnScreenCondition { waitingForAd }
+            FullScreenAds.showAppOpen(this) { waitingForAd = false }
+        }
 
         viewModel = ViewModelProvider(this)[ContactViewModel::class.java]
 
@@ -79,6 +104,12 @@ class ContactActivity : AppCompatActivity() {
                 var showImportDisclosure by rememberSaveable { mutableStateOf(false) }
                 var showNotificationsRationale by rememberSaveable { mutableStateOf(false) }
                 var wishForId by rememberSaveable { mutableStateOf<String?>(null) }
+                val wishFollowUp = rememberWishFollowUp()
+                val nativeAd by NativeAds.ad.collectAsState()
+                val adPrefs = remember { AdPrefs.get(this) }
+                var widgetCardDismissed by remember { mutableStateOf(adPrefs.widgetCardDismissed) }
+                val canPinWidget = remember { WidgetPin.isSupported(this) }
+                var widgetPlaced by remember { mutableStateOf(WidgetPin.isPlaced(this)) }
                 // Re-read on resume: the date moves on overnight, and notifications may have been
                 // allowed in Android settings meanwhile.
                 var today by remember { mutableStateOf(LocalDate.now()) }
@@ -86,6 +117,7 @@ class ContactActivity : AppCompatActivity() {
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
                     today = LocalDate.now()
                     notificationsAllowed = notifier.canPost()
+                    widgetPlaced = WidgetPin.isPlaced(this@ContactActivity)
                 }
 
                 val contactsPermission = rememberLauncherForActivityResult(
@@ -143,6 +175,18 @@ class ContactActivity : AppCompatActivity() {
                 val hasReminders = contacts.orEmpty().any {
                     it.expiresAt == null && (it.birthday != null || it.keepInTouchDays != null)
                 }
+                val hasBirthdays = contacts.orEmpty().any { it.expiresAt == null && it.birthday != null }
+                val upcomingRows = remember(contacts, today) {
+                    Reminders.upcoming(contacts.orEmpty().filter { it.expiresAt == null }, today, ZoneId.systemDefault()).size
+                }
+                // Only asked for when the Upcoming list is long enough to carry one (AdRules), and
+                // refreshed on return once the held ad has gone stale.
+                val wantsNativeAd = tab == HomeTab.UPCOMING && consent.canRequestAds &&
+                    AdRules.nativeAdSlot(upcomingRows) != null
+                LaunchedEffect(wantsNativeAd) { if (wantsNativeAd) NativeAds.ensureLoaded(this@ContactActivity) }
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                    if (wantsNativeAd) NativeAds.ensureLoaded(this@ContactActivity)
+                }
 
                 HomeScreen(
                     tab = tab,
@@ -156,6 +200,9 @@ class ContactActivity : AppCompatActivity() {
                     showPrivacyOptions = consent.privacyOptionsRequired,
                     defaultCountryIso = remember { PhoneNumbers.defaultCountryIso(this) },
                     temporaryDays = prefs.temporaryDays,
+                    nativeAd = if (consent.canRequestAds) nativeAd else null,
+                    showWidgetCard = canPinWidget && hasBirthdays && !widgetPlaced && !widgetCardDismissed,
+                    canAddWidget = canPinWidget,
                     snackbarHostState = snackbarHostState,
                     actions = object : HomeActions {
                         override fun onTabChange(tab: HomeTab) = selectTab(tab)
@@ -216,6 +263,13 @@ class ContactActivity : AppCompatActivity() {
                         }
                         override fun onAddBirthdaysClick() =
                             startActivity(Intent(this@ContactActivity, BirthdaysActivity::class.java))
+                        override fun onAddWidgetClick() {
+                            if (!WidgetPin.request(this@ContactActivity)) viewModel.reportError(getString(R.string.no_app_for_action))
+                        }
+                        override fun onDismissWidgetCard() {
+                            adPrefs.widgetCardDismissed = true
+                            widgetCardDismissed = true
+                        }
                     }
                 )
 
@@ -230,24 +284,32 @@ class ContactActivity : AppCompatActivity() {
                                 Toast.makeText(this, R.string.whatsapp_needs_country_code, Toast.LENGTH_LONG).show()
                             } else {
                                 wishForId = null
-                                if (startOrExplain { startActivity(target) }) viewModel.recordContacted(person.id)
+                                if (startOrExplain { startActivity(target) }) {
+                                    viewModel.recordContacted(person.id)
+                                    wishFollowUp.markSent(person.id)
+                                }
                             }
                         },
-                        onSendCard = { message, style ->
+                        onSendCard = { message, design ->
                             wishForId = null
                             scope.launch {
                                 // Plain text if the picture can't be made (no space left, say).
                                 val target = try {
-                                    BirthdayCard.shareIntent(this@ContactActivity, person, message, style)
+                                    BirthdayCard.shareIntent(this@ContactActivity, person, message, design)
                                 } catch (e: Exception) {
                                     ReachOut.share(message, getString(R.string.wish_share_title))
                                 }
-                                if (startOrExplain { startActivity(target) }) viewModel.recordContacted(person.id)
+                                if (startOrExplain { startActivity(target) }) {
+                                    viewModel.recordContacted(person.id)
+                                    wishFollowUp.markSent(person.id)
+                                }
                             }
                         },
                         onDismiss = { wishForId = null }
                     )
                 }
+
+                WishFollowUpHost(wishFollowUp)
 
                 if (showImportDisclosure) {
                     ImportContactsDisclosure(
@@ -275,7 +337,8 @@ class ContactActivity : AppCompatActivity() {
         }
 
         // Ads stay off until UMP has settled consent; the form shows here on first launch.
-        if (!ConsentManager.isSettled) ConsentManager.gather(this)
+        // (A cold start that may show the app-open ad gathers it under the splash instead.)
+        if (!ConsentManager.isSettled && !appOpenStarted) ConsentManager.gather(this)
     }
 
     private fun hasContactsPermission(): Boolean =

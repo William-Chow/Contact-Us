@@ -251,4 +251,48 @@
     <string name="widget_name">即将到来的生日</string>
     <string name="widget_description">今天和近期的生日，以及该联系的人。</string>
     <string name="widget_empty">接下来 30 天没有生日，也没有该联系的人。</string>
+
+    <!-- 6.3: card designs (premium ones unlock for a day after a rewarded ad), the card after a
+         wish was sent, the native ad badge and the Next birthdays widget -->
+    <string name="card_pick_title">选择贺卡</string>
+    <string name="card_send">发送贺卡</string>
+    <string name="card_premium_label">高级</string>
+    <string name="card_unlock_cta">看广告：%1$d 款高级设计，24 小时可用</string>
+    <string name="card_unlock_button">解锁</string>
+    <string name="card_unlock_title">解锁高级贺卡</string>
+    <string name="card_unlock_body">看一段简短的广告，即可在接下来 24 小时内使用全部 %1$d 款高级设计，每款都有自己的图案和字体。</string>
+    <string name="card_unlock_watch">看广告</string>
+    <string name="card_unlock_loading">加载中…</string>
+    <string name="card_unlocked">高级设计已解锁 24 小时 🎉</string>
+    <string name="card_unlocked_no_ad">现在没有可播放的广告，所以高级设计照样为你解锁 24 小时。</string>
+    <string name="card_unlock_closed">广告提前关闭了，高级设计仍未解锁。</string>
+    <string name="card_premium_until">高级设计可用到 %1$s</string>
+    <string name="card_locked_cd">%1$s，高级，未解锁</string>
+    <string name="card_preview_cd">贺卡预览：%1$s</string>
+    <string name="card_design_orange">橙色</string>
+    <string name="card_design_rose">玫瑰</string>
+    <string name="card_design_violet">紫罗兰</string>
+    <string name="card_design_teal">青绿</string>
+    <string name="card_design_blue">蓝色</string>
+    <string name="card_design_amber">琥珀</string>
+    <string name="card_design_gold">金色</string>
+    <string name="card_design_balloons">气球</string>
+    <string name="card_design_night">星空</string>
+    <string name="card_design_blossom">樱花</string>
+    <string name="card_design_neon">霓虹</string>
+    <string name="card_design_party">派对</string>
+    <string name="wish_sent_title">希望%1$s会喜欢！</string>
+    <string name="wish_sent_title_no_name">希望对方会喜欢！</string>
+    <string name="wish_sent_next">接下来的生日</string>
+    <string name="wish_sent_none">还没有保存其他人的生日。</string>
+    <string name="done">完成</string>
+    <string name="ad_badge">广告</string>
+    <string name="widget_next_name">生日倒数</string>
+    <string name="widget_next_description">接下来的生日和倒数天数。</string>
+    <string name="widget_next_empty">还没有保存生日。点这里添加。</string>
+    <string name="widget_next_today">今天 🎉</string>
+    <string name="widget_card_text">在主屏幕上查看接下来的生日。</string>
+    <string name="widget_card_add">添加小部件</string>
+    <string name="menu_add_widget">添加桌面小部件</string>
+    <string name="cd_dismiss">关闭</string>
 </resources>

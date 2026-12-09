@@ -6,7 +6,6 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.core.os.ConfigurationCompat
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.KeepInTouch
@@ -18,7 +17,7 @@ import java.util.Locale
 @Composable
 @ReadOnlyComposable
 private fun currentLocale(): Locale =
-    ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
+    LocalConfiguration.current.locales[0]
 
 /** "14 March 1990", or "14 March" without a year, in the phone's language and date order. */
 @Composable

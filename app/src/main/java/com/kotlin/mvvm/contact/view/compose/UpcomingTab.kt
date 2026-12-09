@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -40,7 +41,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.google.android.gms.ads.nativead.NativeAd
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.ads.AdRules
 import com.kotlin.mvvm.contact.model.ContactNames
 import com.kotlin.mvvm.contact.model.Reminders
 import com.kotlin.mvvm.contact.reach.Channel
@@ -53,6 +56,8 @@ fun UpcomingTab(
     hasContacts: Boolean,
     missingBirthdays: Int,
     showNotificationsCard: Boolean,
+    nativeAd: NativeAd?,
+    showWidgetCard: Boolean,
     actions: HomeActions
 ) {
     // Before Room's first emission there is nothing to say yet.
@@ -62,6 +67,11 @@ fun UpcomingTab(
         return
     }
     val (now, later) = items.partition { it.daysAway <= 0 }
+    // The native ad goes after the user's first few rows, never above them (AdRules); the card
+    // holding that row is split around it.
+    val adAfter = if (nativeAd != null) AdRules.nativeAdSlot(items.size) else null
+    val adInNow = adAfter != null && adAfter <= now.size
+    val adInLater = adAfter != null && !adInNow
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp)
@@ -71,16 +81,80 @@ fun UpcomingTab(
         }
         if (now.isNotEmpty()) {
             item(key = "today") { SectionHeader(stringResource(R.string.upcoming_today)) }
-            item(key = "today-card") { UpcomingCard(now, actions) }
+            if (adInNow) {
+                item(key = "today-card") { UpcomingCard(now.take(adAfter!!), actions) }
+                item(key = "native-ad") { NativeAdCard(nativeAd!!) }
+                if (now.size > adAfter!!) {
+                    item(key = "today-card-2") {
+                        UpcomingCard(now.drop(adAfter), actions, modifier = Modifier.padding(top = 20.dp))
+                    }
+                }
+            } else {
+                item(key = "today-card") { UpcomingCard(now, actions) }
+            }
         }
         if (later.isNotEmpty()) {
             item(key = "later") { SectionHeader(stringResource(R.string.upcoming_coming_up)) }
-            item(key = "later-card") { UpcomingCard(later, actions) }
+            if (adInLater) {
+                val split = adAfter!! - now.size
+                item(key = "later-card") { UpcomingCard(later.take(split), actions) }
+                item(key = "native-ad") { NativeAdCard(nativeAd!!) }
+                if (later.size > split) {
+                    item(key = "later-card-2") {
+                        UpcomingCard(later.drop(split), actions, modifier = Modifier.padding(top = 20.dp))
+                    }
+                }
+            } else {
+                item(key = "later-card") { UpcomingCard(later, actions) }
+            }
         }
         if (missingBirthdays > 0) {
             item(key = "missing") {
                 MissingBirthdaysCard(count = missingBirthdays, onAdd = actions::onAddBirthdaysClick)
             }
+        }
+        if (showWidgetCard) {
+            item(key = "widget") {
+                WidgetCard(onAdd = actions::onAddWidgetClick, onDismiss = actions::onDismissWidgetCard)
+            }
+        }
+    }
+}
+
+/** One-time offer to put the Next birthdays widget on the home screen. */
+@Composable
+private fun WidgetCard(onAdd: () -> Unit, onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .padding(start = 12.dp, end = 12.dp, top = 20.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = "🎂", style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = stringResource(R.string.widget_card_text),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f)
+        )
+        TextButton(onClick = onAdd) {
+            Text(
+                text = stringResource(R.string.widget_card_add),
+                color = MaterialTheme.colorScheme.tertiary,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        IconButton(onClick = onDismiss) {
+            Icon(
+                imageVector = Icons.Default.Close,
+                contentDescription = stringResource(R.string.cd_dismiss),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }
@@ -121,8 +195,8 @@ private fun MissingBirthdaysCard(count: Int, onAdd: () -> Unit) {
 }
 
 @Composable
-private fun UpcomingCard(items: List<Reminders.Item>, actions: HomeActions) {
-    GroupedCard {
+private fun UpcomingCard(items: List<Reminders.Item>, actions: HomeActions, modifier: Modifier = Modifier) {
+    GroupedCard(modifier = modifier) {
         items.forEachIndexed { index, item ->
             UpcomingRow(item, actions)
             if (index < items.lastIndex) CardDivider(startIndent = 68.dp)

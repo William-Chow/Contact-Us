@@ -267,4 +267,48 @@
     <string name="widget_name">आने वाले जन्मदिन</string>
     <string name="widget_description">आज और आने वाले जन्मदिन, और किससे बात करने का समय है।</string>
     <string name="widget_empty">अगले 30 दिनों में कोई जन्मदिन या बातचीत का रिमाइंडर नहीं।</string>
+
+    <!-- 6.3: card designs (premium ones unlock for a day after a rewarded ad), the card after a
+         wish was sent, the native ad badge and the Next birthdays widget -->
+    <string name="card_pick_title">कार्ड चुनें</string>
+    <string name="card_send">कार्ड भेजें</string>
+    <string name="card_premium_label">प्रीमियम</string>
+    <string name="card_unlock_cta">विज्ञापन देखें: %1$d प्रीमियम डिज़ाइन 24 घंटे के लिए</string>
+    <string name="card_unlock_button">अनलॉक करें</string>
+    <string name="card_unlock_title">प्रीमियम कार्ड अनलॉक करें</string>
+    <string name="card_unlock_body">एक छोटा विज्ञापन देखें और अगले 24 घंटे तक सभी %1$d प्रीमियम डिज़ाइन इस्तेमाल करें। हर डिज़ाइन की अपनी सजावट और लिखावट है।</string>
+    <string name="card_unlock_watch">विज्ञापन देखें</string>
+    <string name="card_unlock_loading">लोड हो रहा है…</string>
+    <string name="card_unlocked">प्रीमियम डिज़ाइन 24 घंटे के लिए अनलॉक हो गए 🎉</string>
+    <string name="card_unlocked_no_ad">अभी कोई विज्ञापन उपलब्ध नहीं है, फिर भी प्रीमियम डिज़ाइन 24 घंटे के लिए अनलॉक कर दिए गए हैं।</string>
+    <string name="card_unlock_closed">विज्ञापन बीच में बंद हो गया, इसलिए प्रीमियम डिज़ाइन अभी भी लॉक हैं।</string>
+    <string name="card_premium_until">प्रीमियम डिज़ाइन %1$s तक अनलॉक हैं</string>
+    <string name="card_locked_cd">%1$s, प्रीमियम, लॉक</string>
+    <string name="card_preview_cd">कार्ड का प्रीव्यू: %1$s</string>
+    <string name="card_design_orange">नारंगी</string>
+    <string name="card_design_rose">गुलाबी</string>
+    <string name="card_design_violet">बैंगनी</string>
+    <string name="card_design_teal">फ़िरोज़ी</string>
+    <string name="card_design_blue">नीला</string>
+    <string name="card_design_amber">अंबर</string>
+    <string name="card_design_gold">सुनहरा</string>
+    <string name="card_design_balloons">गुब्बारे</string>
+    <string name="card_design_night">तारों भरी रात</string>
+    <string name="card_design_blossom">फूल</string>
+    <string name="card_design_neon">नियॉन</string>
+    <string name="card_design_party">पार्टी</string>
+    <string name="wish_sent_title">उम्मीद है %1$s को पसंद आएगा!</string>
+    <string name="wish_sent_title_no_name">उम्मीद है उन्हें पसंद आएगा!</string>
+    <string name="wish_sent_next">अगले जन्मदिन</string>
+    <string name="wish_sent_none">अभी किसी और का जन्मदिन सेव नहीं है।</string>
+    <string name="done">हो गया</string>
+    <string name="ad_badge">विज्ञापन</string>
+    <string name="widget_next_name">जन्मदिन काउंटडाउन</string>
+    <string name="widget_next_description">आने वाले जन्मदिन, उल्टी गिनती के साथ।</string>
+    <string name="widget_next_empty">अभी कोई जन्मदिन सेव नहीं है। जोड़ने के लिए टैप करें।</string>
+    <string name="widget_next_today">आज 🎉</string>
+    <string name="widget_card_text">अगले जन्मदिन अपनी होम स्क्रीन पर देखें।</string>
+    <string name="widget_card_add">विजेट जोड़ें</string>
+    <string name="menu_add_widget">होम स्क्रीन विजेट जोड़ें</string>
+    <string name="cd_dismiss">हटाएं</string>
 </resources>

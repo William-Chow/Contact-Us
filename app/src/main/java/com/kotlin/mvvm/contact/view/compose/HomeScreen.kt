@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.gms.ads.nativead.NativeAd
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.model.Circle
 import com.kotlin.mvvm.contact.model.Contact
@@ -73,6 +74,8 @@ interface HomeActions {
     fun onKeep(id: String)
     fun onWish(contact: Contact)
     fun onAddBirthdaysClick()
+    fun onAddWidgetClick()
+    fun onDismissWidgetCard()
 }
 
 @Composable
@@ -88,6 +91,9 @@ fun HomeScreen(
     showPrivacyOptions: Boolean,
     defaultCountryIso: String,
     temporaryDays: Int,
+    nativeAd: NativeAd?,
+    showWidgetCard: Boolean,
+    canAddWidget: Boolean,
     snackbarHostState: SnackbarHostState,
     actions: HomeActions
 ) {
@@ -106,6 +112,7 @@ fun HomeScreen(
                 peopleCount = kept.size,
                 hasContacts = kept.isNotEmpty(),
                 showPrivacyOptions = showPrivacyOptions,
+                canAddWidget = canAddWidget,
                 actions = actions
             )
         },
@@ -141,6 +148,8 @@ fun HomeScreen(
                     hasContacts = kept.isNotEmpty(),
                     missingBirthdays = missingBirthdays,
                     showNotificationsCard = showNotificationsCard,
+                    nativeAd = nativeAd,
+                    showWidgetCard = showWidgetCard,
                     actions = actions
                 )
                 HomeTab.PEOPLE -> PeopleTab(
@@ -178,6 +187,7 @@ private fun HomeHeader(
     peopleCount: Int,
     hasContacts: Boolean,
     showPrivacyOptions: Boolean,
+    canAddWidget: Boolean,
     actions: HomeActions
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -228,6 +238,9 @@ private fun HomeHeader(
                     MenuItem(R.string.menu_export_backup, enabled = hasContacts) { menuOpen = false; actions.onExportClick() }
                     MenuItem(R.string.menu_restore_backup) { menuOpen = false; actions.onRestoreClick() }
                     HorizontalDivider()
+                    if (canAddWidget) {
+                        MenuItem(R.string.menu_add_widget) { menuOpen = false; actions.onAddWidgetClick() }
+                    }
                     MenuItem(R.string.menu_reminder_settings) { menuOpen = false; actions.onSettingsClick() }
                     // Play's user-data policy wants the privacy policy reachable inside the app,
                     // not only from the store listing.
