@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "350678992793",
     "project_id": "fir-features-a4c4f",
-    "storage_bucket": "fir-features-a4c4f.appspot.com"
+    "storage_bucket": "fir-features-a4c4f.firebasestorage.app"
   },
   "client": [
     {
@@ -20,10 +20,6 @@
             "package_name": "com.kotlin.card",
             "certificate_hash": "cbf916310bcfe8d37d4ed1381e676efd4d600cd6"
           }
-        },
-        {
-          "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-          "client_type": 3
         }
       ],
       "api_key": [
@@ -33,12 +29,7 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       },
       "admob_app_id": "ca-app-pub-4541063798492496~7245676720"
@@ -58,10 +49,6 @@
             "package_name": "com.kotlin.mvvm.contact",
             "certificate_hash": "cbf916310bcfe8d37d4ed1381e676efd4d600cd6"
           }
-        },
-        {
-          "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-          "client_type": 3
         }
       ],
       "api_key": [
@@ -71,12 +58,7 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       },
       "admob_app_id": "ca-app-pub-4541063798492496~6134709371"
@@ -88,18 +70,53 @@
           "package_name": "com.kotlin.voice"
         }
       },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLwkGl9mK7eOh9LZHlhcDfiAphZlO_W6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      },
+      "admob_app_id": "ca-app-pub-4541063798492496~6523983389"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350678992793:android:3dc6fb85bae6c90c713508",
+        "android_client_info": {
+          "package_name": "com.menu.my.duit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLwkGl9mK7eOh9LZHlhcDfiAphZlO_W6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350678992793:android:1ab84e7afc029158713508",
+        "android_client_info": {
+          "package_name": "com.movie.tmdb.app"
+        }
+      },
       "oauth_client": [
         {
-          "client_id": "350678992793-s8f9h6bg4hknj2vds5786m0659t6s9vb.apps.googleusercontent.com",
+          "client_id": "350678992793-ouksuqaco13dvn7b7k8st2bu4qj9i0qe.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.kotlin.voice",
+            "package_name": "com.movie.tmdb.app",
             "certificate_hash": "cbf916310bcfe8d37d4ed1381e676efd4d600cd6"
           }
-        },
-        {
-          "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-          "client_type": 3
         }
       ],
       "api_key": [
@@ -109,15 +126,10 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       },
-      "admob_app_id": "ca-app-pub-4541063798492496~6523983389"
+      "admob_app_id": "ca-app-pub-4541063798492496~6327587975"
     },
     {
       "client_info": {
@@ -134,10 +146,6 @@
             "package_name": "com.movielist.tmdb",
             "certificate_hash": "cbf916310bcfe8d37d4ed1381e676efd4d600cd6"
           }
-        },
-        {
-          "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-          "client_type": 3
         }
       ],
       "api_key": [
@@ -147,15 +155,29 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "350678992793-7guuo5j516nqs4li1uc53k0s89j6sm01.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       },
       "admob_app_id": "ca-app-pub-4541063798492496~7778027755"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350678992793:android:63b35b88e9dec3a1713508",
+        "android_client_info": {
+          "package_name": "com.simple.my.weather"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLwkGl9mK7eOh9LZHlhcDfiAphZlO_W6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"
