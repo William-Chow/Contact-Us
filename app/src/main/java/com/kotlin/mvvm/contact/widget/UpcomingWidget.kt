@@ -1,5 +1,6 @@
 package com.kotlin.mvvm.contact.widget
 
+import com.kotlin.mvvm.contact.analytics.Events
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -68,6 +69,12 @@ class UpcomingWidget : GlanceAppWidget() {
 
 class UpcomingWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = UpcomingWidget()
+
+    /** The first widget of this kind went on the home screen. */
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        Events.log(context, Events.WIDGET_ADDED, Events.P_WIDGET to "upcoming")
+    }
 }
 
 @Composable

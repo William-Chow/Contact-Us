@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.os.Bundle
 import com.kotlin.mvvm.contact.ads.ConsentManager
+import com.kotlin.mvvm.contact.analytics.Events
 import com.kotlin.mvvm.contact.data.ContactDatabase
+import com.kotlin.mvvm.contact.data.ContactEntity
 import com.kotlin.mvvm.contact.reminders.ReminderNotifier
 import com.kotlin.mvvm.contact.reminders.ReminderScheduler
 import com.kotlin.mvvm.contact.widget.NextBirthdaysWidget
@@ -15,6 +17,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MyApplication : Application() {
@@ -45,6 +48,29 @@ class MyApplication : Application() {
                     NextBirthdaysWidget.refresh(this@MyApplication)
                 }
         }
+
+        scope.launch { reportFirstBirthday() }
+    }
+
+    /**
+     * Logs [Events.FIRST_BIRTHDAY_ADDED] the first time this install has a birthday saved (typed,
+     * picked or imported). Installs that already had one when this version arrived never log it.
+     */
+    private suspend fun reportFirstBirthday() {
+        val prefs = getSharedPreferences(ANALYTICS_PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_FIRST_BIRTHDAY_DONE, false)) return
+        val contacts = ContactDatabase.get(this).contactDao().observeAll()
+        val hasBirthday = { list: List<ContactEntity> -> list.any { !it.birthday.isNullOrBlank() } }
+        if (!hasBirthday(contacts.first())) {
+            contacts.first(hasBirthday)
+            Events.log(this, Events.FIRST_BIRTHDAY_ADDED)
+        }
+        prefs.edit().putBoolean(KEY_FIRST_BIRTHDAY_DONE, true).apply()
+    }
+
+    private companion object {
+        const val ANALYTICS_PREFS = "analytics"
+        const val KEY_FIRST_BIRTHDAY_DONE = "first_birthday_done"
     }
 }
 

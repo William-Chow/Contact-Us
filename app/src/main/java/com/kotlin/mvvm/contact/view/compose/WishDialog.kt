@@ -1,5 +1,6 @@
 package com.kotlin.mvvm.contact.view.compose
 
+import com.kotlin.mvvm.contact.analytics.Events
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -336,11 +337,13 @@ private fun UnlockDialog(onUnlocked: () -> Unit, onDismiss: () -> Unit) {
                         val message = when (outcome) {
                             FullScreenAds.RewardOutcome.EARNED -> {
                                 prefs.setPremiumUntil(AdRules.premiumUnlockedUntil(System.currentTimeMillis()))
+                                Events.log(activity, Events.PREMIUM_UNLOCKED, Events.P_VIA to "rewarded_ad")
                                 R.string.card_unlocked
                             }
                             // Not the user's fault: they asked for the ad and none came.
                             FullScreenAds.RewardOutcome.UNAVAILABLE -> {
                                 prefs.setPremiumUntil(AdRules.premiumUnlockedUntil(System.currentTimeMillis()))
+                                Events.log(activity, Events.PREMIUM_UNLOCKED, Events.P_VIA to "no_ad")
                                 R.string.card_unlocked_no_ad
                             }
                             FullScreenAds.RewardOutcome.CLOSED_EARLY -> R.string.card_unlock_closed

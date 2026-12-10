@@ -1,5 +1,8 @@
 package com.kotlin.mvvm.contact.view.compose
 
+import android.content.Context
+import com.kotlin.mvvm.contact.analytics.Events
+import com.kotlin.mvvm.contact.reach.CardDesign
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,8 +53,16 @@ class WishFollowUp internal constructor(
     private val sentTo: MutableState<String?>,
     internal val showFor: MutableState<String?>
 ) {
-    /** Call once the WhatsApp, SMS or share screen for [contactId]'s wish has opened. */
-    fun markSent(contactId: String) {
+    /**
+     * Call once the WhatsApp, SMS or share screen for [contactId]'s wish has opened. [design] is
+     * the card picture's design, or null for a text wish.
+     */
+    fun markSent(context: Context, contactId: String, design: CardDesign? = null) {
+        if (design == null) {
+            Events.log(context, Events.WISH_SENT, Events.P_METHOD to "text")
+        } else {
+            Events.log(context, Events.WISH_SENT, Events.P_METHOD to "card", Events.P_DESIGN to design.name.lowercase())
+        }
         sentAt.value = System.currentTimeMillis()
         sentTo.value = contactId
     }
@@ -100,9 +111,13 @@ fun WishFollowUpHost(state: WishFollowUp) {
         name = person?.let { Wishes.greetingName(it) }.orEmpty(),
         next = next,
         // Back or a tap outside just closes the card; only the Done button leads on to the ad.
-        onDismiss = { state.showFor.value = null },
+        onDismiss = {
+            state.showFor.value = null
+            Events.log(context, Events.SENT_CARD_CLOSED, Events.P_VIA to "dismiss")
+        },
         onDone = {
             state.showFor.value = null
+            Events.log(context, Events.SENT_CARD_CLOSED, Events.P_VIA to "done")
             context.findActivity()?.let { FullScreenAds.showInterstitialIfAllowed(it) }
         }
     )

@@ -1,5 +1,6 @@
 package com.kotlin.mvvm.contact.widget
 
+import com.kotlin.mvvm.contact.analytics.Events
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -72,6 +73,12 @@ class NextBirthdaysWidget : GlanceAppWidget() {
 
 class NextBirthdaysWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = NextBirthdaysWidget()
+
+    /** The first widget of this kind went on the home screen. */
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        Events.log(context, Events.WIDGET_ADDED, Events.P_WIDGET to "next_birthdays")
+    }
 }
 
 @Composable

@@ -1,6 +1,6 @@
 # Privacy Policy for Contact Us
 
-Last updated: November 28, 2026
+Last updated: December 10, 2026
 
 Contact Us is an Android app for keeping in touch with people: birthday reminders, keep-in-touch reminders and a contact book, published on Google Play by Chow Wee Lim ("we", "us"). This policy explains what information the app handles, where it is kept and who can see it.
 
@@ -8,6 +8,7 @@ Contact Us is an Android app for keeping in touch with people: birthday reminder
 
 - The contacts you keep in Contact Us, with their birthdays, notes and reminders, are stored on your phone. We don't run any servers, and the app has no accounts or sign-in.
 - The app shows ads from Google AdMob, which collects information about your device and how you use the app, as described below.
+- The app uses Google Analytics for Firebase to count how the app is used, and Firebase Crashlytics to report crashes. Neither receives your contacts, their birthdays or your messages.
 - The app does not send your contacts to us or to any advertiser. If Android's own backup is on, Android may include them in the backup kept in your Google account.
 
 ## Contacts you add
@@ -41,7 +42,7 @@ If Android's own backup is turned on, Android may include this app's data, inclu
 
 ## Advertising
 
-The app uses the Google Mobile Ads SDK (AdMob) to show banner ads. The SDK collects the information below and shares it with Google for advertising, analytics and fraud prevention:
+The app uses the Google Mobile Ads SDK (AdMob) to show ads: banners, an ad in the Upcoming list, and full-screen ads (when the app opens, after you close the "sent" card, and a video you can choose to watch to unlock card designs). The SDK collects the information below and shares it with Google for advertising, analytics and fraud prevention:
 
 - device identifiers, such as your advertising ID and app set ID
 - your IP address, and an approximate location worked out from it
@@ -53,15 +54,26 @@ In the European Economic Area, the United Kingdom, Switzerland and other places 
 
 Google handles this data under its own policies. See [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites) and [Google's Privacy Policy](https://policies.google.com/privacy).
 
+## Usage statistics and crash reports
+
+To learn which features help people and to fix problems, the app uses two Google services. Google processes this data for us as a service provider.
+
+- **Google Analytics for Firebase** records that the app was opened, how long it was used, which screens were shown, the ads shown, and a few steps in the app: whether you allowed the Contacts permission, that you saved your first birthday, that you sent a wish (as text or as a card picture, and which card design), that you closed the "sent" card, that you unlocked the premium card designs, and that you added a home screen widget. With these it sends an app instance ID, your advertising ID where allowed, your device model, Android version, app version, language, and a country or approximate location worked out from your IP address. It never sends a contact's name, phone number, email, birthday or the text of a wish.
+- **Firebase Crashlytics** sends a report when the app crashes or hits a serious error: what the app was doing in its own code (a stack trace), your device model, Android version, app version, free memory and storage, the time, and a Crashlytics installation ID. Crash reports are kept for 90 days.
+
+Where the consent form described under Advertising applies, your answer there also controls whether Analytics may store identifiers and use data for ads. Debug copies of the app used for testing send nothing.
+
+Google handles this data under the [Firebase privacy and security terms](https://firebase.google.com/support/privacy) and [Google's Privacy Policy](https://policies.google.com/privacy).
+
 ## What we don't do
 
 - We don't collect, store or receive your contacts or any other personal information on our own servers.
-- We don't add analytics or crash-reporting services of our own. The diagnostic information above is collected by Google's ad SDK.
-- We don't sell your information, and we share nothing beyond the ad data described above.
+- We don't run analytics or crash-reporting servers of our own. We only see the totals and crash reports that Google's services above show us, never your contacts.
+- We don't sell your information, and we share nothing beyond the ad, statistics and crash data described above.
 
 ## Keeping and deleting your data
 
-Your contacts stay on your phone until you delete them in the app or uninstall it. Uninstalling removes everything the app has stored on your phone, but not backup files you exported or a backup Android keeps in your Google account. Because we hold none of your data, there is nothing for us to delete on our side. Data collected by Google for ads is kept and deleted under Google's policies.
+Your contacts stay on your phone until you delete them in the app or uninstall it. Uninstalling removes everything the app has stored on your phone, but not backup files you exported or a backup Android keeps in your Google account. Because we hold none of your data, there is nothing for us to delete on our side. Data collected by Google for ads, statistics and crash reports is kept and deleted under Google's policies. Uninstalling the app resets its Analytics and Crashlytics IDs. To ask us to delete the statistics or crash reports tied to your copy of the app, email us.
 
 ## Security
 

@@ -1,5 +1,6 @@
 package com.kotlin.mvvm.contact.view.main
 
+import com.kotlin.mvvm.contact.analytics.Events
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -123,6 +124,7 @@ class ContactActivity : AppCompatActivity() {
                 val contactsPermission = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission()
                 ) { granted ->
+                    Events.log(this@ContactActivity, Events.CONTACTS_PERMISSION, Events.P_GRANTED to if (granted) 1L else 0L)
                     if (granted) viewModel.importFromPhone() else viewModel.onImportPermissionDenied()
                 }
                 val notificationsPermission = rememberLauncherForActivityResult(
@@ -286,7 +288,7 @@ class ContactActivity : AppCompatActivity() {
                                 wishForId = null
                                 if (startOrExplain { startActivity(target) }) {
                                     viewModel.recordContacted(person.id)
-                                    wishFollowUp.markSent(person.id)
+                                    wishFollowUp.markSent(this@ContactActivity, person.id)
                                 }
                             }
                         },
@@ -301,7 +303,7 @@ class ContactActivity : AppCompatActivity() {
                                 }
                                 if (startOrExplain { startActivity(target) }) {
                                     viewModel.recordContacted(person.id)
-                                    wishFollowUp.markSent(person.id)
+                                    wishFollowUp.markSent(this@ContactActivity, person.id, design)
                                 }
                             }
                         },

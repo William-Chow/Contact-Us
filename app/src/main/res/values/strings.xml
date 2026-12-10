@@ -3,7 +3,7 @@
 
     <!-- Admob -->
     <string name="admob_unit_id">ca-app-pub-4541063798492496~6134709371</string>
-    <string name="admob_banner_ad_unit_id">ca-app-pub-4541063798492496/3093349734</string>
+    <string name="admob_banner_ad_unit_id">ca-app-pub-4541063798492496/9307697033</string>
     <!-- 6.3 units, all under the Contact Us app in AdMob. -->
     <string name="admob_app_open_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/3729047238</string>
     <string name="admob_interstitial_ad_unit_id" translatable="false">ca-app-pub-4541063798492496/5341511807</string>

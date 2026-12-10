@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+    // Reads app/google-services.json (Firebase project "Firebase Features")
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -14,8 +17,8 @@ android {
         applicationId = "com.kotlin.mvvm.contact"
         minSdk = 28
         targetSdk = 36
-        versionCode = 14
-        versionName = "6.3"
+        versionCode = 15
+        versionName = "6.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -45,6 +48,19 @@ android {
             // up by name, so all the ones the app uses are seen.
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Firebase Analytics and Crashlytics collect (subject to UMP consent, see the manifest).
+            manifestPlaceholders = [firebaseCollection: "true"]
+            // Uploads R8's mapping file so Crashlytics shows readable stack traces.
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+            }
+        }
+        // Debug builds never send analytics or crash reports.
+        debug {
+            manifestPlaceholders = [firebaseCollection: "false"]
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
         }
         // The release build exactly (R8, resource shrinking), but signed with the debug key and
         // serving Google's test ads, for emulator testing of the shrunk app. Its own source set
@@ -133,4 +149,9 @@ dependencies {
     implementation libs.glance.appwidget
     // Splash screen on every Android version; it stays up while an app-open ad loads
     implementation libs.core.splashscreen
+
+    // Usage statistics (retention, a few named steps) and crash reports
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.analytics
+    implementation libs.firebase.crashlytics
 }

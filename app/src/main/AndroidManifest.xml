@@ -30,6 +30,29 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_unit_id" />
 
+        <!-- Firebase Analytics and Crashlytics: off in debug builds (build.gradle sets the value). -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="${firebaseCollection}" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${firebaseCollection}" />
+        <!-- Consent mode v2 defaults, Google's setup for apps using UMP: where EU rules apply, the
+             UMP SDK (3.2.0+) passes the user's answer to Analytics; ad user data and ad
+             personalisation start denied there (eu_consent_policy), granted elsewhere. -->
+        <meta-data
+            android:name="google_analytics_default_allow_analytics_storage"
+            android:value="true" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_storage"
+            android:value="true" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_user_data"
+            android:value="eu_consent_policy" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="eu_consent_policy" />
+
         <!-- stateAlwaysHidden: coming back from the edit screen must not leave its keyboard up over
              the list (it hid the New contact button and the banner). Tapping search still opens it. -->
         <!-- The starting theme draws the splash screen (icon on the app's background) on every

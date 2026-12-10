@@ -115,7 +115,7 @@ class PersonActivity : AppCompatActivity() {
                                 try {
                                     startActivity(target)
                                     viewModel.recordContacted()
-                                    wishFollowUp.markSent(person.id)
+                                    wishFollowUp.markSent(this@PersonActivity, person.id)
                                 } catch (e: ActivityNotFoundException) {
                                     scope.launch { snackbarHostState.showSnackbar(getString(R.string.no_app_for_action)) }
                                 }
@@ -133,7 +133,7 @@ class PersonActivity : AppCompatActivity() {
                                 try {
                                     startActivity(target)
                                     viewModel.recordContacted()
-                                    wishFollowUp.markSent(person.id)
+                                    wishFollowUp.markSent(this@PersonActivity, person.id, design)
                                 } catch (e: ActivityNotFoundException) {
                                     snackbarHostState.showSnackbar(getString(R.string.no_app_for_action))
                                 }
