@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日本語（です・ます）。アプリ名と AdMob の ID は翻訳しない（values/strings.xml のものを使う）。 -->
+<resources>
+    <!-- Contact list -->
+    <string name="contacts_title">連絡先</string>
+    <string name="search_contacts">連絡先を検索</string>
+    <plurals name="contacts_count">
+        <item quantity="other">%1$d 件の連絡先</item>
+    </plurals>
+    <string name="cd_privacy_options">プライバシー設定</string>
+    <string name="new_contact_fab">新しい連絡先</string>
+    <string name="empty_contacts">連絡先がありません</string>
+    <string name="empty_contacts_hint">追加した連絡先がここに表示されます。</string>
+    <string name="empty_contacts_cta">連絡先を追加</string>
+    <string name="no_results">見つかりませんでした</string>
+    <string name="cd_more_options">その他のオプション</string>
+    <string name="menu_import_phone">端末の連絡先を取り込む</string>
+    <string name="menu_export_backup">バックアップを書き出す</string>
+    <string name="menu_restore_backup">バックアップから復元</string>
+    <string name="menu_privacy_policy">プライバシーポリシー</string>
+    <string name="empty_contacts_import">端末の連絡先から取り込む</string>
+    <string name="import_disclosure_title">端末の連絡先を取り込みますか？</string>
+    <string name="import_disclosure_body">Contact Us はこの端末に保存された連絡先を読み取り、名前・電話番号・メールアドレス・誕生日をこのアプリにコピーします。私たちがそれを受け取ることはなく、広告にも使いません。Android のバックアップがオンの場合、Android がご自身の Google アカウントのバックアップに含めることがあります。</string>
+    <string name="import_disclosure_continue">続ける</string>
+    <string name="not_now">後で</string>
+    <string name="import_permission_denied">連絡先へのアクセスが許可されなかったため、何も取り込んでいません。設定から許可できます。</string>
+    <plurals name="import_added">
+        <item quantity="other">%1$d 件の連絡先を取り込みました</item>
+    </plurals>
+    <string name="import_up_to_date">すでに最新です</string>
+    <plurals name="backup_exported">
+        <item quantity="other">バックアップを保存しました（連絡先 %1$d 件）</item>
+    </plurals>
+    <string name="backup_exported_empty">バックアップを保存しました（連絡先なし）</string>
+    <string name="export_failed">バックアップを保存できませんでした。もう一度お試しください。</string>
+    <plurals name="restore_added">
+        <item quantity="other">%1$d 件の連絡先を復元しました</item>
+    </plurals>
+    <string name="restore_invalid">このファイルは Contact Us のバックアップではありません。</string>
+    <string name="restore_read_failed">ファイルを読み込めませんでした。</string>
+    <string name="storage_error">この端末の連絡先を更新できませんでした。もう一度お試しください。</string>
+
+    <!-- Edit contact -->
+    <string name="new_contact">新しい連絡先</string>
+    <string name="edit_contact">連絡先を編集</string>
+
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="main_information">基本情報</string>
+    <string name="sub_information">その他の情報</string>
+    <string name="first_name">名</string>
+    <string name="email">メール</string>
+    <string name="phone">電話</string>
+    <string name="last_name">姓</string>
+    <string name="fill_from_contacts">端末の連絡先から入力</string>
+    <string name="pick_contact_failed">その連絡先を読み込めませんでした。</string>
+    <string name="action_call">電話</string>
+    <string name="action_message">メッセージ</string>
+    <string name="action_email">メール</string>
+    <string name="no_app_for_action">この操作ができるアプリが端末にありません。</string>
+
+    <string name="contact_name_empty">名または姓を入力してください。</string>
+    <string name="contact_email_invalid">メールアドレスが正しくありません。</string>
+    <string name="contact_update_success">連絡先を更新しました。</string>
+    <string name="contact_added_success">連絡先を追加しました。</string>
+    <string name="contact_deleted">連絡先を削除しました。</string>
+    <string name="contact_not_found">その連絡先はもう存在しません。</string>
+    <string name="delete">削除</string>
+    <string name="delete_contact">連絡先を削除</string>
+    <string name="delete_contact_confirm">この連絡先はこの端末から削除されます。元に戻すことはできません。</string>
+
+    <!-- 6.0: Upcoming, People, Chat without saving -->
+    <string name="tab_upcoming">予定</string>
+    <string name="tab_people">人</string>
+    <string name="tab_chat">チャット</string>
+    <string name="chat_title">保存せずにチャット</string>
+    <string name="menu_reminder_settings">リマインダー設定</string>
+    <string name="today">今日</string>
+    <string name="tomorrow">明日</string>
+    <string name="yesterday">昨日</string>
+    <plurals name="in_days">
+        <item quantity="other">%1$d 日後</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="other">%1$d 日前</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%1$d 日</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · %2$d 歳に</string>
+    <string name="catch_up_label">連絡 · %1$s</string>
+    <string name="catch_up_due_today">今日が予定日</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="other">%1$d 日過ぎています</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="other">%1$d 日後</item>
+    </plurals>
+
+    <!-- Person page and editor -->
+    <string name="section_birthday">誕生日</string>
+    <string name="section_keep_in_touch">連絡を取り合う</string>
+    <string name="section_notes">メモ</string>
+    <string name="section_reminders">リマインダー</string>
+    <string name="section_circle">グループ</string>
+    <string name="birthday_add">誕生日を追加</string>
+    <string name="birthday_next">次の誕生日</string>
+    <string name="birthday_year_hint">年（任意）</string>
+    <string name="birthday_invalid">その日付は存在しません。</string>
+    <string name="notes_add">メモを追加</string>
+    <string name="notes_hint">出会ったきっかけ、家族のこと、話した内容など…</string>
+    <string name="circle_all">すべて</string>
+    <string name="circle_family">家族</string>
+    <string name="circle_friends">友人</string>
+    <string name="circle_work">仕事</string>
+    <string name="circle_other">その他</string>
+    <string name="keep_in_touch_weekly">毎週</string>
+    <string name="keep_in_touch_fortnightly">2 週間ごと</string>
+    <string name="keep_in_touch_monthly">毎月</string>
+    <string name="keep_in_touch_quarterly">3 か月ごと</string>
+    <string name="keep_in_touch_twice_a_year">6 か月ごと</string>
+    <string name="keep_in_touch_yearly">毎年</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="other">%1$d 日ごと</item>
+    </plurals>
+    <string name="keep_in_touch_off">オフ</string>
+    <string name="keep_in_touch_reminder">連絡を取り合う</string>
+    <string name="keep_in_touch_set">リマインダーを設定</string>
+    <string name="keep_in_touch_next">次の連絡</string>
+    <string name="keep_in_touch_explain">このアプリから最後に電話やメッセージをしてからこの期間が過ぎると、お知らせします。</string>
+    <string name="last_contacted">最後の連絡</string>
+    <string name="last_contacted_never">まだありません</string>
+    <string name="action_mark_contacted">今日連絡した</string>
+    <string name="action_mark_contacted_short">完了</string>
+    <string name="marked_contacted">今日連絡済みにしました。</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">WhatsApp を開くには、この番号に国番号を付けてください。</string>
+    <string name="back">戻る</string>
+    <string name="edit">編集</string>
+    <string name="ok">OK</string>
+    <string name="remove">外す</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_today">今日</string>
+    <string name="upcoming_coming_up">もうすぐ</string>
+    <string name="upcoming_empty_title">予定はありません</string>
+    <string name="upcoming_empty_hint">30 日以内に誕生日や連絡の予定はありません。大切な人の誕生日を追加すると、当日にお知らせします。</string>
+    <string name="upcoming_empty_open_people">人を開く</string>
+    <string name="welcome_title">誕生日をもう忘れない</string>
+    <string name="welcome_hint">端末の連絡先に保存された誕生日を取り込んで、当日にお知らせを受け取りましょう。疎遠になりたくない人には連絡リマインダーを設定できます。</string>
+    <string name="welcome_import">端末の連絡先を取り込む</string>
+    <string name="notifications_card">通知をオンにすると、当日にお知らせします。</string>
+    <string name="notifications_turn_on">オンにする</string>
+    <string name="notifications_rationale_title">誕生日のお知らせを受け取りますか？</string>
+    <string name="notifications_rationale_body">Contact Us は誕生日の朝と、誰かに連絡する頃合いにお知らせできます。リマインダーは端末の中で計算され、どこにも送信されません。</string>
+
+    <!-- Chat without saving -->
+    <string name="chat_intro">端末の連絡先に登録せずに、WhatsApp でメッセージを送れます。配達、販売者、一度きりの予約などに。</string>
+    <string name="chat_number">電話番号</string>
+    <string name="chat_number_hint">電話番号</string>
+    <string name="chat_paste">貼り付け</string>
+    <string name="chat_hint_local">国番号のない番号は %1$s の番号として扱います。</string>
+    <string name="chat_hint_country_code">国番号を付けて入力してください（例：+81 90 1234 5678）。</string>
+    <string name="chat_number_invalid">番号を確認するか、国番号を付けてください（例：+81）。</string>
+    <string name="chat_will_open">%1$s とのチャットを開きます</string>
+    <string name="chat_message">メッセージ</string>
+    <string name="chat_message_hint">最初のメッセージ（任意）</string>
+    <string name="chat_save_temporary">一時的な連絡先として保存</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="other">残さない場合は %1$d 日後に削除されます</item>
+    </plurals>
+    <string name="chat_name_hint">名前（任意）</string>
+    <string name="chat_open_whatsapp">WhatsApp で開く</string>
+    <string name="chat_temporary_contacts">一時的な連絡先</string>
+    <string name="temporary_contact">一時的な連絡先</string>
+    <string name="temporary_keep">残す</string>
+    <string name="temporary_kept">残しました。「人」で見られます。</string>
+    <string name="temporary_deleted_today">今日削除されます</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="other">%1$d 日後に削除されます</item>
+    </plurals>
+
+    <!-- Reminder settings -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_notifications_off">このアプリではオフ</string>
+    <string name="settings_reminders">リマインダー</string>
+    <string name="settings_time">お知らせの時刻</string>
+    <string name="settings_birthdays">誕生日</string>
+    <string name="settings_day_before">前日にもお知らせ</string>
+    <string name="settings_catch_ups">連絡リマインダー</string>
+    <string name="settings_temporary_keep_for">保存期間</string>
+    <string name="settings_footer">リマインダーは、保存した誕生日とリマインダーをもとにこの端末で計算されます。私たちには何も送信されません。</string>
+
+    <!-- Notifications -->
+    <string name="channel_birthdays">誕生日</string>
+    <string name="channel_birthdays_description">誕生日の当日と、オンにした場合は前日にもお知らせします。</string>
+    <string name="channel_catch_ups">連絡を取り合う</string>
+    <string name="channel_catch_ups_description">誰かに連絡する頃合いになったとき。</string>
+    <string name="notify_birthday_today">今日は %1$s さんの誕生日です 🎂</string>
+    <string name="notify_birthday_today_age">今日 %1$s さんが %2$d 歳になります 🎂</string>
+    <string name="notify_birthday_today_text">お祝いのメッセージを送りましょう。</string>
+    <string name="notify_birthday_tomorrow">明日は %1$s さんの誕生日です</string>
+    <string name="notify_birthday_tomorrow_age">明日 %1$s さんが %2$d 歳になります</string>
+    <string name="notify_birthday_tomorrow_text">何か用意するのにちょうどいいタイミングです。</string>
+    <string name="notify_catch_up">%1$s さんに連絡してみましょう</string>
+    <string name="notify_catch_up_text_due">連絡を取り合いたい相手です。あいさつしてみませんか？</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="other">連絡リマインダーから %1$d 日過ぎています。</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="other">%1$d 件の誕生日を追加しました</item>
+    </plurals>
+
+    <!-- 6.1: Birthday wishes. %1$s is the person's first name. -->
+    <string name="wish_send">お祝いを送る</string>
+    <string name="wish_short">お祝い</string>
+    <string name="wish_title">%1$s さんの誕生日を祝う</string>
+    <string name="wish_another">別のメッセージ</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">その他のアプリ</string>
+    <string name="wish_share_title">お祝いを送るアプリ</string>
+    <string name="wish_via_card">カードで送る</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">お誕生日おめでとう</string>
+    <string name="card_footer">Contact Us: Birthday Reminder</string>
+    <string name="wish_1">%1$s さん、お誕生日おめでとうございます！🎂 素敵な一年になりますように。</string>
+    <string name="wish_2">%1$s さん、お誕生日おめでとう！健康と幸せと成功をお祈りしています。🎉</string>
+    <string name="wish_3">%1$s、誕生日おめでとう！🥳 最高の一日と最高の一年を。</string>
+    <string name="wish_4">%1$s さん、心からお誕生日おめでとうございます！夢がすべて叶いますように。🎈</string>
+    <string name="wish_5">%1$s、誕生日おめでとう！今日はあなたのことを思っています。近いうちに会おうね。😊</string>
+    <string name="wish_6">%1$s さん、お誕生日おめでとうございます！🙏 喜びと平和に満ちた、長く健やかな人生を。</string>
+
+    <!-- 6.1: Add birthdays quickly -->
+    <string name="add_birthdays_title">誕生日を追加</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="other">誕生日が未登録の人：%1$d 人</item>
+    </plurals>
+    <string name="add_birthdays_hint">人をタップして誕生日を追加してください。当日にお知らせします。</string>
+    <string name="add_birthdays_all_done">ここにいる全員の誕生日が登録されました。🎉</string>
+    <string name="add_birthdays_no_contacts">連絡先がまだありません。まず端末の連絡先を取り込んでください。</string>
+    <string name="add_birthdays_add">追加</string>
+    <string name="birthday_saved">%1$s さんの誕生日を保存しました。</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="other">%1$d 人の誕生日がまだ登録されていません。</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">誕生日を追加</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">今後の誕生日</string>
+    <string name="widget_description">今日とこれからの誕生日、そして連絡する頃合いの人。</string>
+    <string name="widget_empty">30 日以内に誕生日や連絡の予定はありません。</string>
+
+    <!-- 6.3 -->
+    <string name="card_pick_title">カードを選ぶ</string>
+    <string name="card_send">カードを送る</string>
+    <string name="card_premium_label">プレミアム</string>
+    <string name="card_unlock_cta">広告を見て %1$d 種類のプレミアムデザインを 24 時間使う</string>
+    <string name="card_unlock_button">解除</string>
+    <string name="card_unlock_title">プレミアムカードを解除</string>
+    <string name="card_unlock_body">短い広告を見ると、イラストや文字デザインがそれぞれ異なる %1$d 種類のプレミアムデザインを、これから 24 時間使えます。</string>
+    <string name="card_unlock_watch">広告を見る</string>
+    <string name="card_unlock_loading">読み込み中…</string>
+    <string name="card_unlocked">プレミアムデザインを 24 時間解除しました 🎉</string>
+    <string name="card_unlocked_no_ad">いまは広告がないため、プレミアムデザインをそのまま 24 時間解除しました。</string>
+    <string name="card_unlock_closed">広告が途中で閉じられたため、プレミアムデザインはロックされたままです。</string>
+    <string name="card_premium_until">プレミアムデザインは %1$s まで使えます</string>
+    <string name="card_locked_cd">%1$s、プレミアム、ロック中</string>
+    <string name="card_preview_cd">カードのプレビュー：%1$s</string>
+    <string name="card_design_orange">オレンジ</string>
+    <string name="card_design_rose">ローズ</string>
+    <string name="card_design_violet">バイオレット</string>
+    <string name="card_design_teal">ティール</string>
+    <string name="card_design_blue">ブルー</string>
+    <string name="card_design_amber">アンバー</string>
+    <string name="card_design_gold">ゴールド</string>
+    <string name="card_design_balloons">風船</string>
+    <string name="card_design_night">星空</string>
+    <string name="card_design_blossom">花</string>
+    <string name="card_design_neon">ネオン</string>
+    <string name="card_design_party">パーティー</string>
+    <string name="wish_sent_title">%1$s さんに喜んでもらえますように！</string>
+    <string name="wish_sent_title_no_name">喜んでもらえますように！</string>
+    <string name="wish_sent_next">次の誕生日</string>
+    <string name="wish_sent_none">ほかに保存された誕生日はまだありません。</string>
+    <string name="done">完了</string>
+    <string name="ad_badge">広告</string>
+    <string name="widget_next_name">次の誕生日</string>
+    <string name="widget_next_description">次の誕生日をカウントダウンで表示します。</string>
+    <string name="widget_next_empty">誕生日がまだ保存されていません。タップして追加しましょう。</string>
+    <string name="widget_next_today">今日 🎉</string>
+    <string name="widget_card_text">次の誕生日をホーム画面で確認できます。</string>
+    <string name="widget_card_add">ウィジェットを追加</string>
+    <string name="menu_add_widget">ホーム画面にウィジェットを追加</string>
+    <string name="cd_dismiss">閉じる</string>
+</resources>

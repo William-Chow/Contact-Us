@@ -42,10 +42,10 @@ AND MORE
 • Groups: Family, Friends, Work, Other
 • Home screen widget
 • Back up and restore to a file you choose
-• English, Hindi, Portuguese, Spanish, Arabic and Chinese
+• English, German, French, Japanese, Korean, Spanish, Portuguese, Hindi, Arabic and Chinese
 
 PRIVATE BY DESIGN
-Your contacts, birthdays and notes stay on your phone. There's no account and no server: reminders are worked out on your device. The app shows banner ads from Google AdMob.
+Your contacts, birthdays and notes stay on your phone. There's no account and no server: reminders are worked out on your device. The app shows ads from Google AdMob.
 
 Contact Us is not affiliated with or endorsed by WhatsApp.
 

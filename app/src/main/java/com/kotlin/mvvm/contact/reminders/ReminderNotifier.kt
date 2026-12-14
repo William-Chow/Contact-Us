@@ -106,7 +106,7 @@ class ReminderNotifier(private val context: Context) {
                 context,
                 id,
                 // On the day, tapping the reminder opens the person with a wish ready to send.
-                PersonActivity.intent(context, contact.id, openWish = isBirthdayToday),
+                ReminderTap.mark(PersonActivity.intent(context, contact.id, openWish = isBirthdayToday), item),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
         )
@@ -118,7 +118,7 @@ class ReminderNotifier(private val context: Context) {
                 PendingIntent.getActivity(
                     context,
                     id,
-                    ReachOutActivity.wishIntent(context, contact.id, id),
+                    ReminderTap.mark(ReachOutActivity.wishIntent(context, contact.id, id), item),
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
             )
@@ -135,7 +135,7 @@ class ReminderNotifier(private val context: Context) {
                     PendingIntent.getActivity(
                         context,
                         id,
-                        ReachOutActivity.intent(context, contact.id, way, id),
+                        ReminderTap.mark(ReachOutActivity.intent(context, contact.id, way, id), item),
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                     )
                 )

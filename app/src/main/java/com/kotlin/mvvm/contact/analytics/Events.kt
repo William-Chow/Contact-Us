@@ -31,16 +31,52 @@ object Events {
     /** The first of a home screen widget placed. Param [P_WIDGET]: upcoming / next_birthdays. */
     const val WIDGET_ADDED = "widget_added"
 
+    /**
+     * The app opened from a reminder notification (6.5). Params [P_KIND]: birthday_today /
+     * birthday_tomorrow / catch_up, and [P_ACTION]: open (the notification itself), wish, call or
+     * whatsapp (its buttons). Says whether the reminders are what keeps people coming back.
+     */
+    const val REMINDER_OPENED = "reminder_opened"
+
+    /**
+     * An import from the phone's contacts finished (6.5). Params [P_ADDED] and [P_BIRTHDAYS]: how
+     * many, as a range from [bucket] only.
+     */
+    const val CONTACTS_IMPORTED = "contacts_imported"
+
+    /** "Chat without saving" opened WhatsApp (6.5). Param [P_SAVED]: 1 when kept as temporary. */
+    const val QUICK_CHAT = "quick_chat"
+
+    /** Google Play's rating window was asked for (6.5); Play itself decides whether it shows. */
+    const val RATING_PROMPT = "rating_prompt"
+
     const val P_GRANTED = "granted"
     const val P_METHOD = "method"
     const val P_DESIGN = "design"
     const val P_VIA = "via"
     const val P_WIDGET = "widget"
+    const val P_KIND = "kind"
+    const val P_ACTION = "action"
+    const val P_ADDED = "added"
+    const val P_BIRTHDAYS = "birthdays"
+    const val P_SAVED = "saved"
+
+    val allParams = listOf(P_GRANTED, P_METHOD, P_DESIGN, P_VIA, P_WIDGET, P_KIND, P_ACTION, P_ADDED, P_BIRTHDAYS, P_SAVED)
+
+    /** A count as a coarse range, so no exact number of anyone's contacts is ever sent. */
+    fun bucket(count: Int): String = when {
+        count <= 0 -> "0"
+        count < 10 -> "1-9"
+        count < 50 -> "10-49"
+        count < 200 -> "50-199"
+        else -> "200+"
+    }
 
     /** All event names, for the test that keeps them within Analytics' naming rules. */
     val all = listOf(
         CONTACTS_PERMISSION, FIRST_BIRTHDAY_ADDED, WISH_SENT,
-        SENT_CARD_CLOSED, PREMIUM_UNLOCKED, WIDGET_ADDED
+        SENT_CARD_CLOSED, PREMIUM_UNLOCKED, WIDGET_ADDED,
+        REMINDER_OPENED, CONTACTS_IMPORTED, QUICK_CHAT, RATING_PROMPT
     )
 
     fun log(context: Context, name: String, vararg params: Pair<String, Any>) {

@@ -17,6 +17,7 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.config.RemoteSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -69,7 +70,9 @@ object FullScreenAds {
             installedAt = prefs.installedAt,
             lastFullScreenAt = prefs.lastFullScreenAt,
             lastAppOpenAt = prefs.lastAppOpenAt,
-            coldLaunchFromLauncher = coldLaunchFromLauncher
+            coldLaunchFromLauncher = coldLaunchFromLauncher,
+            gapMs = RemoteSettings.current.fullScreenGapMs,
+            firstDayMs = RemoteSettings.current.firstDayMs
         )
     }
 
@@ -155,8 +158,8 @@ object FullScreenAds {
 
     /** Gets an interstitial ready while the user writes a wish, so none has to load later. */
     fun preloadInterstitial(context: Context) {
-        if (!canRequestAds() || interstitialLoading) return
-        if (AdRules.isFirstDay(now(), AdPrefs.get(context).installedAt)) return
+        if (!canRequestAds() || interstitialLoading || !RemoteSettings.current.interstitialEnabled) return
+        if (AdRules.isFirstDay(now(), AdPrefs.get(context).installedAt, RemoteSettings.current.firstDayMs)) return
         if (interstitial != null && AdRules.isFresh(now(), interstitialLoadedAt)) return
         interstitialLoading = true
         InterstitialAd.load(
@@ -184,9 +187,10 @@ object FullScreenAds {
     fun showInterstitialIfAllowed(activity: Activity, onDone: () -> Unit = {}): Boolean {
         val ad = interstitial
         val prefs = AdPrefs.get(activity)
-        val allowed = ad != null && canRequestAds() && isInFront(activity) &&
+        val remote = RemoteSettings.current
+        val allowed = ad != null && canRequestAds() && remote.interstitialEnabled && isInFront(activity) &&
             AdRules.isFresh(now(), interstitialLoadedAt) &&
-            AdRules.interstitialAllowed(now(), prefs.installedAt, prefs.lastFullScreenAt)
+            AdRules.interstitialAllowed(now(), prefs.installedAt, prefs.lastFullScreenAt, remote.fullScreenGapMs, remote.firstDayMs)
         if (!allowed) {
             onDone()
             return false
@@ -228,7 +232,7 @@ object FullScreenAds {
 
     /** Starts loading when the premium designs are on screen and still locked. */
     fun preloadRewarded(context: Context) {
-        if (!canRequestAds() || rewardedLoading) return
+        if (!canRequestAds() || rewardedLoading || !RemoteSettings.current.rewardedEnabled) return
         if (rewarded != null && AdRules.isFresh(now(), rewardedLoadedAt)) return
         rewardedLoading = true
         RewardedAd.load(
@@ -269,7 +273,8 @@ object FullScreenAds {
      */
     fun showRewarded(activity: Activity, onOutcome: (RewardOutcome) -> Unit) {
         if (_rewardedBusy.value) return
-        if (!canRequestAds()) {
+        // Switched off remotely: the premium designs unlock without an ad, as when none loads.
+        if (!canRequestAds() || !RemoteSettings.current.rewardedEnabled) {
             onOutcome(RewardOutcome.UNAVAILABLE)
             return
         }

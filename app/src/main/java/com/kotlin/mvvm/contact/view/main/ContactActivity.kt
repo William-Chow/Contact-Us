@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.config.RemoteSettings
 import com.kotlin.mvvm.contact.Utils
 import com.kotlin.mvvm.contact.ads.AdPrefs
 import com.kotlin.mvvm.contact.ads.AdRules
@@ -107,6 +108,7 @@ class ContactActivity : AppCompatActivity() {
                 var wishForId by rememberSaveable { mutableStateOf<String?>(null) }
                 val wishFollowUp = rememberWishFollowUp()
                 val nativeAd by NativeAds.ad.collectAsState()
+                val remote by RemoteSettings.values.collectAsState()
                 val adPrefs = remember { AdPrefs.get(this) }
                 var widgetCardDismissed by remember { mutableStateOf(adPrefs.widgetCardDismissed) }
                 val canPinWidget = remember { WidgetPin.isSupported(this) }
@@ -183,7 +185,7 @@ class ContactActivity : AppCompatActivity() {
                 }
                 // Only asked for when the Upcoming list is long enough to carry one (AdRules), and
                 // refreshed on return once the held ad has gone stale.
-                val wantsNativeAd = tab == HomeTab.UPCOMING && consent.canRequestAds &&
+                val wantsNativeAd = tab == HomeTab.UPCOMING && consent.canRequestAds && remote.nativeEnabled &&
                     AdRules.nativeAdSlot(upcomingRows) != null
                 LaunchedEffect(wantsNativeAd) { if (wantsNativeAd) NativeAds.ensureLoaded(this@ContactActivity) }
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -202,7 +204,7 @@ class ContactActivity : AppCompatActivity() {
                     showPrivacyOptions = consent.privacyOptionsRequired,
                     defaultCountryIso = remember { PhoneNumbers.defaultCountryIso(this) },
                     temporaryDays = prefs.temporaryDays,
-                    nativeAd = if (consent.canRequestAds) nativeAd else null,
+                    nativeAd = if (consent.canRequestAds && remote.nativeEnabled) nativeAd else null,
                     showWidgetCard = canPinWidget && hasBirthdays && !widgetPlaced && !widgetCardDismissed,
                     canAddWidget = canPinWidget,
                     snackbarHostState = snackbarHostState,
@@ -255,6 +257,9 @@ class ContactActivity : AppCompatActivity() {
                             displayNumber: String
                         ) {
                             val opened = startOrExplain { startActivity(ReachOut.whatsApp(digits, message)) }
+                            if (opened) {
+                                Events.log(this@ContactActivity, Events.QUICK_CHAT, Events.P_SAVED to if (saveAsName != null) 1L else 0L)
+                            }
                             if (opened && saveAsName != null) {
                                 viewModel.saveTemporary(saveAsName, displayNumber, prefs.temporaryDays)
                             }

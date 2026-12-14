@@ -8,6 +8,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.config.RemoteSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,7 +27,7 @@ object NativeAds {
 
     /** Loads an ad if there is none yet or the one held has gone stale. Main thread. */
     fun ensureLoaded(context: Context) {
-        if (!ConsentManager.state.value.canRequestAds || loading) return
+        if (!ConsentManager.state.value.canRequestAds || loading || !RemoteSettings.current.nativeEnabled) return
         val now = System.currentTimeMillis()
         if (_ad.value != null && AdRules.isFresh(now, loadedAt)) return
         loading = true

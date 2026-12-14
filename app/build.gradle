@@ -17,8 +17,8 @@ android {
         applicationId = "com.kotlin.mvvm.contact"
         minSdk = 28
         targetSdk = 36
-        versionCode = 15
-        versionName = "6.4"
+        versionCode = 16
+        versionName = "6.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -154,4 +154,8 @@ dependencies {
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.analytics
     implementation libs.firebase.crashlytics
+    // Remote Config: ad pacing and feature switches that can be tightened without a release
+    implementation libs.firebase.config
+    // Google Play's own rating window
+    implementation libs.play.review
 }

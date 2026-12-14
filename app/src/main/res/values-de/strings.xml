@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deutsch (du). App-Name und AdMob-IDs werden nicht übersetzt; sie kommen aus values/strings.xml. -->
+<resources>
+    <!-- Contact list -->
+    <string name="contacts_title">Kontakte</string>
+    <string name="search_contacts">Kontakte suchen</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%1$d Kontakt</item>
+        <item quantity="other">%1$d Kontakte</item>
+    </plurals>
+    <string name="cd_privacy_options">Datenschutzoptionen</string>
+    <string name="new_contact_fab">Neuer Kontakt</string>
+    <string name="empty_contacts">Keine Kontakte</string>
+    <string name="empty_contacts_hint">Kontakte, die du hinzufügst, erscheinen hier.</string>
+    <string name="empty_contacts_cta">Kontakt hinzufügen</string>
+    <string name="no_results">Keine Ergebnisse</string>
+    <string name="cd_more_options">Weitere Optionen</string>
+    <string name="menu_import_phone">Telefonkontakte importieren</string>
+    <string name="menu_export_backup">Sicherung exportieren</string>
+    <string name="menu_restore_backup">Aus Sicherung wiederherstellen</string>
+    <string name="menu_privacy_policy">Datenschutzerklärung</string>
+    <string name="empty_contacts_import">Aus Telefonkontakten importieren</string>
+    <string name="import_disclosure_title">Telefonkontakte importieren?</string>
+    <string name="import_disclosure_body">Contact Us liest die auf diesem Telefon gespeicherten Kontakte und kopiert Namen, Telefonnummern, E-Mail-Adressen und Geburtstage in diese App. Wir erhalten sie nie, und sie werden nicht für Werbung genutzt. Wenn die Android-Sicherung aktiv ist, kann Android sie in die Sicherung deines eigenen Google-Kontos aufnehmen.</string>
+    <string name="import_disclosure_continue">Weiter</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="import_permission_denied">Der Zugriff auf Kontakte wurde nicht erlaubt, daher wurde nichts importiert. Du kannst ihn in den Einstellungen erlauben.</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d Kontakt importiert</item>
+        <item quantity="other">%1$d Kontakte importiert</item>
+    </plurals>
+    <string name="import_up_to_date">Bereits auf dem neuesten Stand</string>
+    <plurals name="backup_exported">
+        <item quantity="one">Sicherung gespeichert (%1$d Kontakt)</item>
+        <item quantity="other">Sicherung gespeichert (%1$d Kontakte)</item>
+    </plurals>
+    <string name="backup_exported_empty">Sicherung gespeichert (keine Kontakte)</string>
+    <string name="export_failed">Die Sicherung konnte nicht gespeichert werden. Versuch es noch einmal.</string>
+    <plurals name="restore_added">
+        <item quantity="one">%1$d Kontakt wiederhergestellt</item>
+        <item quantity="other">%1$d Kontakte wiederhergestellt</item>
+    </plurals>
+    <string name="restore_invalid">Diese Datei ist keine Contact-Us-Sicherung.</string>
+    <string name="restore_read_failed">Die Datei konnte nicht gelesen werden.</string>
+    <string name="storage_error">Die Kontakte auf diesem Gerät konnten nicht aktualisiert werden. Versuch es noch einmal.</string>
+
+    <!-- Edit contact -->
+    <string name="new_contact">Neuer Kontakt</string>
+    <string name="edit_contact">Kontakt bearbeiten</string>
+
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="main_information">Hauptangaben</string>
+    <string name="sub_information">Weitere Angaben</string>
+    <string name="first_name">Vorname</string>
+    <string name="email">E-Mail</string>
+    <string name="phone">Telefon</string>
+    <string name="last_name">Nachname</string>
+    <string name="fill_from_contacts">Aus Telefonkontakten übernehmen</string>
+    <string name="pick_contact_failed">Dieser Kontakt konnte nicht gelesen werden.</string>
+    <string name="action_call">Anrufen</string>
+    <string name="action_message">Nachricht</string>
+    <string name="action_email">E-Mail</string>
+    <string name="no_app_for_action">Keine App auf diesem Telefon kann das.</string>
+
+    <string name="contact_name_empty">Gib einen Vor- oder Nachnamen ein.</string>
+    <string name="contact_email_invalid">Die E-Mail-Adresse ist ungültig.</string>
+    <string name="contact_update_success">Kontakt aktualisiert.</string>
+    <string name="contact_added_success">Kontakt hinzugefügt.</string>
+    <string name="contact_deleted">Kontakt gelöscht.</string>
+    <string name="contact_not_found">Diesen Kontakt gibt es nicht mehr.</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_contact">Kontakt löschen</string>
+    <string name="delete_contact_confirm">Dieser Kontakt wird von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.</string>
+
+    <!-- 6.0: Upcoming, People, Chat without saving -->
+    <string name="tab_upcoming">Demnächst</string>
+    <string name="tab_people">Personen</string>
+    <string name="tab_chat">Chat</string>
+    <string name="chat_title">Chatten ohne Speichern</string>
+    <string name="menu_reminder_settings">Erinnerungseinstellungen</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="yesterday">Gestern</string>
+    <plurals name="in_days">
+        <item quantity="one">In %1$d Tag</item>
+        <item quantity="other">In %1$d Tagen</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">Vor %1$d Tag</item>
+        <item quantity="other">Vor %1$d Tagen</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <string name="date_and_when">%1$s · %2$s</string>
+    <string name="birthday_when_turning">%1$s · wird %2$d</string>
+    <string name="catch_up_label">Melden · %1$s</string>
+    <string name="catch_up_due_today">Heute fällig</string>
+    <plurals name="catch_up_overdue">
+        <item quantity="one">%1$d Tag überfällig</item>
+        <item quantity="other">%1$d Tage überfällig</item>
+    </plurals>
+    <plurals name="catch_up_in_days">
+        <item quantity="one">In %1$d Tag</item>
+        <item quantity="other">In %1$d Tagen</item>
+    </plurals>
+
+    <!-- Person page and editor -->
+    <string name="section_birthday">Geburtstag</string>
+    <string name="section_keep_in_touch">In Kontakt bleiben</string>
+    <string name="section_notes">Notizen</string>
+    <string name="section_reminders">Erinnerungen</string>
+    <string name="section_circle">Gruppe</string>
+    <string name="birthday_add">Geburtstag hinzufügen</string>
+    <string name="birthday_next">Nächster Geburtstag</string>
+    <string name="birthday_year_hint">Jahr (optional)</string>
+    <string name="birthday_invalid">Dieses Datum gibt es nicht.</string>
+    <string name="notes_add">Notizen hinzufügen</string>
+    <string name="notes_hint">Wie ihr euch kennengelernt habt, Familie, worüber ihr gesprochen habt …</string>
+    <string name="circle_all">Alle</string>
+    <string name="circle_family">Familie</string>
+    <string name="circle_friends">Freunde</string>
+    <string name="circle_work">Arbeit</string>
+    <string name="circle_other">Sonstige</string>
+    <string name="keep_in_touch_weekly">Jede Woche</string>
+    <string name="keep_in_touch_fortnightly">Alle 2 Wochen</string>
+    <string name="keep_in_touch_monthly">Jeden Monat</string>
+    <string name="keep_in_touch_quarterly">Alle 3 Monate</string>
+    <string name="keep_in_touch_twice_a_year">Alle 6 Monate</string>
+    <string name="keep_in_touch_yearly">Jedes Jahr</string>
+    <plurals name="keep_in_touch_every_days">
+        <item quantity="one">Jeden Tag</item>
+        <item quantity="other">Alle %1$d Tage</item>
+    </plurals>
+    <string name="keep_in_touch_off">Aus</string>
+    <string name="keep_in_touch_reminder">In Kontakt bleiben</string>
+    <string name="keep_in_touch_set">Erinnerung einrichten</string>
+    <string name="keep_in_touch_next">Nächstes Melden</string>
+    <string name="keep_in_touch_explain">Du wirst erinnert, wenn du diese Person so lange nicht mehr aus dieser App angerufen oder ihr geschrieben hast.</string>
+    <string name="last_contacted">Zuletzt gemeldet</string>
+    <string name="last_contacted_never">Noch nicht</string>
+    <string name="action_mark_contacted">Heute gemeldet</string>
+    <string name="action_mark_contacted_short">Erledigt</string>
+    <string name="marked_contacted">Als heute gemeldet markiert.</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="whatsapp_needs_country_code">Füge dieser Nummer die Ländervorwahl hinzu, um WhatsApp zu öffnen.</string>
+    <string name="back">Zurück</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="ok">OK</string>
+    <string name="remove">Entfernen</string>
+
+    <!-- Upcoming -->
+    <string name="upcoming_today">Heute</string>
+    <string name="upcoming_coming_up">Demnächst</string>
+    <string name="upcoming_empty_title">Nichts in Sicht</string>
+    <string name="upcoming_empty_hint">Keine Geburtstage oder Erinnerungen in den nächsten 30 Tagen. Füge die Geburtstage der Menschen hinzu, die dir wichtig sind, und du wirst am Tag erinnert.</string>
+    <string name="upcoming_empty_open_people">Personen öffnen</string>
+    <string name="welcome_title">Nie wieder einen Geburtstag verpassen</string>
+    <string name="welcome_hint">Übernimm die Geburtstage aus deinen Telefonkontakten und werde am Tag erinnert. Richte Erinnerungen für die Menschen ein, die du nicht aus den Augen verlieren willst.</string>
+    <string name="welcome_import">Telefonkontakte importieren</string>
+    <string name="notifications_card">Schalte Benachrichtigungen ein, um am Tag erinnert zu werden.</string>
+    <string name="notifications_turn_on">Einschalten</string>
+    <string name="notifications_rationale_title">Geburtstagserinnerungen erhalten?</string>
+    <string name="notifications_rationale_body">Contact Us kann dich am Morgen jedes Geburtstags erinnern und wenn es Zeit ist, dich bei jemandem zu melden. Die Erinnerungen werden auf deinem Telefon berechnet; nichts wird irgendwohin gesendet.</string>
+
+    <!-- Chat without saving -->
+    <string name="chat_intro">Schreib einer Nummer auf WhatsApp, ohne sie in deinen Telefonkontakten zu speichern: Lieferung, Verkäufer, eine einmalige Buchung.</string>
+    <string name="chat_number">Telefonnummer</string>
+    <string name="chat_number_hint">Telefonnummer</string>
+    <string name="chat_paste">Einfügen</string>
+    <string name="chat_hint_local">Nummern ohne Ländervorwahl werden als Nummern aus %1$s gelesen.</string>
+    <string name="chat_hint_country_code">Mit Ländervorwahl, zum Beispiel +49 151 2345 6789.</string>
+    <string name="chat_number_invalid">Prüfe die Nummer oder füge die Ländervorwahl hinzu (zum Beispiel +49).</string>
+    <string name="chat_will_open">Öffnet einen Chat mit %1$s</string>
+    <string name="chat_message">Nachricht</string>
+    <string name="chat_message_hint">Erste Nachricht (optional)</string>
+    <string name="chat_save_temporary">Als vorübergehenden Kontakt speichern</string>
+    <plurals name="chat_save_temporary_hint">
+        <item quantity="one">Wird nach %1$d Tag gelöscht, wenn du ihn nicht behältst</item>
+        <item quantity="other">Wird nach %1$d Tagen gelöscht, wenn du ihn nicht behältst</item>
+    </plurals>
+    <string name="chat_name_hint">Name (optional)</string>
+    <string name="chat_open_whatsapp">In WhatsApp öffnen</string>
+    <string name="chat_temporary_contacts">Vorübergehende Kontakte</string>
+    <string name="temporary_contact">Vorübergehender Kontakt</string>
+    <string name="temporary_keep">Behalten</string>
+    <string name="temporary_kept">Behalten. Du findest ihn unter Personen.</string>
+    <string name="temporary_deleted_today">Wird heute gelöscht</string>
+    <plurals name="temporary_deleted_in_days">
+        <item quantity="one">Wird in %1$d Tag gelöscht</item>
+        <item quantity="other">Wird in %1$d Tagen gelöscht</item>
+    </plurals>
+
+    <!-- Reminder settings -->
+    <string name="settings_notifications">Benachrichtigungen</string>
+    <string name="settings_notifications_off">Für diese App aus</string>
+    <string name="settings_reminders">Erinnerungen</string>
+    <string name="settings_time">Uhrzeit der Erinnerung</string>
+    <string name="settings_birthdays">Geburtstage</string>
+    <string name="settings_day_before">Auch am Tag davor</string>
+    <string name="settings_catch_ups">Melde-Erinnerungen</string>
+    <string name="settings_temporary_keep_for">Behalten für</string>
+    <string name="settings_footer">Erinnerungen werden auf diesem Telefon aus den gespeicherten Geburtstagen und Erinnerungen berechnet. Nichts wird an uns gesendet.</string>
+
+    <!-- Notifications -->
+    <string name="channel_birthdays">Geburtstage</string>
+    <string name="channel_birthdays_description">Am Tag eines Geburtstags und, wenn du es einschaltest, am Tag davor.</string>
+    <string name="channel_catch_ups">In Kontakt bleiben</string>
+    <string name="channel_catch_ups_description">Wenn es Zeit ist, dich bei jemandem zu melden.</string>
+    <string name="notify_birthday_today">%1$s hat heute Geburtstag 🎂</string>
+    <string name="notify_birthday_today_age">%1$s wird heute %2$d 🎂</string>
+    <string name="notify_birthday_today_text">Schick deine Glückwünsche.</string>
+    <string name="notify_birthday_tomorrow">%1$s hat morgen Geburtstag</string>
+    <string name="notify_birthday_tomorrow_age">%1$s wird morgen %2$d</string>
+    <string name="notify_birthday_tomorrow_text">Ein guter Moment, etwas zu planen.</string>
+    <string name="notify_catch_up">Zeit, dich bei %1$s zu melden</string>
+    <string name="notify_catch_up_text_due">Du wolltest in Kontakt bleiben. Kurz Hallo sagen?</string>
+    <plurals name="notify_catch_up_text_overdue">
+        <item quantity="one">Deine Erinnerung ist seit %1$d Tag fällig.</item>
+        <item quantity="other">Deine Erinnerung ist seit %1$d Tagen fällig.</item>
+    </plurals>
+    <plurals name="import_birthdays">
+        <item quantity="one">%1$d Geburtstag hinzugefügt</item>
+        <item quantity="other">%1$d Geburtstage hinzugefügt</item>
+    </plurals>
+
+    <!-- 6.1: Birthday wishes. %1$s is the person's first name. -->
+    <string name="wish_send">Glückwünsche senden</string>
+    <string name="wish_short">Gratulieren</string>
+    <string name="wish_title">%1$s zum Geburtstag gratulieren</string>
+    <string name="wish_another">Andere Nachricht</string>
+    <string name="wish_via_whatsapp">WhatsApp</string>
+    <string name="wish_via_sms">SMS</string>
+    <string name="wish_via_more">Weitere Apps</string>
+    <string name="wish_share_title">Glückwünsche senden mit</string>
+    <string name="wish_via_card">Als Karte senden</string>
+    <!-- On the birthday card picture. -->
+    <string name="card_title">Alles Gute zum Geburtstag</string>
+    <string name="card_footer">Contact Us: Birthday Reminder</string>
+    <string name="wish_1">Alles Gute zum Geburtstag, %1$s! 🎂 Ich wünsche dir ein wunderbares neues Lebensjahr.</string>
+    <string name="wish_2">Herzlichen Glückwunsch zum Geburtstag, %1$s! Gesundheit, Glück und viel Erfolg für dich. 🎉</string>
+    <string name="wish_3">Happy Birthday, %1$s! 🥳 Hab einen tollen Tag und ein fantastisches Jahr.</string>
+    <string name="wish_4">Ich wünsche dir einen wunderschönen Geburtstag, %1$s! Mögen all deine Träume wahr werden. 🎈</string>
+    <string name="wish_5">Alles Gute zum Geburtstag, %1$s! Ich denke heute an dich. Lass uns bald mal wieder sprechen. 😊</string>
+    <string name="wish_6">Alles Gute zum Geburtstag, %1$s! 🙏 Gott segne dich mit Freude, Frieden und einem langen Leben.</string>
+
+    <!-- 6.1: Add birthdays quickly -->
+    <string name="add_birthdays_title">Geburtstage hinzufügen</string>
+    <plurals name="add_birthdays_count">
+        <item quantity="one">%1$d Person ohne Geburtstag</item>
+        <item quantity="other">%1$d Personen ohne Geburtstag</item>
+    </plurals>
+    <string name="add_birthdays_hint">Tippe auf eine Person, um ihren Geburtstag hinzuzufügen. Du wirst am Tag erinnert.</string>
+    <string name="add_birthdays_all_done">Jetzt haben alle hier einen Geburtstag. 🎉</string>
+    <string name="add_birthdays_no_contacts">Noch keine Kontakte. Importiere zuerst deine Telefonkontakte.</string>
+    <string name="add_birthdays_add">Hinzufügen</string>
+    <string name="birthday_saved">Geburtstag für %1$s gespeichert.</string>
+    <plurals name="upcoming_missing_birthdays">
+        <item quantity="one">Bei %1$d Person ist noch kein Geburtstag gespeichert.</item>
+        <item quantity="other">Bei %1$d Personen ist noch kein Geburtstag gespeichert.</item>
+    </plurals>
+    <string name="upcoming_missing_birthdays_action">Geburtstage hinzufügen</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">Anstehende Geburtstage</string>
+    <string name="widget_description">Heutige und anstehende Geburtstage, und bei wem du dich melden solltest.</string>
+    <string name="widget_empty">Keine Geburtstage oder Erinnerungen in den nächsten 30 Tagen.</string>
+
+    <!-- 6.3 -->
+    <string name="card_pick_title">Karte auswählen</string>
+    <string name="card_send">Karte senden</string>
+    <string name="card_premium_label">Premium</string>
+    <string name="card_unlock_cta">Werbung ansehen: %1$d Premium-Designs für 24 Std.</string>
+    <string name="card_unlock_button">Freischalten</string>
+    <string name="card_unlock_title">Premium-Karten freischalten</string>
+    <string name="card_unlock_body">Sieh dir eine kurze Werbung an, um alle %1$d Premium-Designs mit eigenen Motiven und Schriftzügen die nächsten 24 Stunden zu nutzen.</string>
+    <string name="card_unlock_watch">Werbung ansehen</string>
+    <string name="card_unlock_loading">Wird geladen …</string>
+    <string name="card_unlocked">Premium-Designs für 24 Stunden freigeschaltet 🎉</string>
+    <string name="card_unlocked_no_ad">Gerade ist keine Werbung verfügbar, deshalb sind die Premium-Designs trotzdem für 24 Stunden freigeschaltet.</string>
+    <string name="card_unlock_closed">Die Werbung wurde vorzeitig geschlossen, daher bleiben die Premium-Designs gesperrt.</string>
+    <string name="card_premium_until">Premium-Designs freigeschaltet bis %1$s</string>
+    <string name="card_locked_cd">%1$s, Premium, gesperrt</string>
+    <string name="card_preview_cd">Kartenvorschau: %1$s</string>
+    <string name="card_design_orange">Orange</string>
+    <string name="card_design_rose">Rosé</string>
+    <string name="card_design_violet">Violett</string>
+    <string name="card_design_teal">Petrol</string>
+    <string name="card_design_blue">Blau</string>
+    <string name="card_design_amber">Bernstein</string>
+    <string name="card_design_gold">Gold</string>
+    <string name="card_design_balloons">Luftballons</string>
+    <string name="card_design_night">Sternennacht</string>
+    <string name="card_design_blossom">Blüten</string>
+    <string name="card_design_neon">Neon</string>
+    <string name="card_design_party">Party</string>
+    <string name="wish_sent_title">Hoffentlich freut sich %1$s!</string>
+    <string name="wish_sent_title_no_name">Hoffentlich freut es sie!</string>
+    <string name="wish_sent_next">Nächste Geburtstage</string>
+    <string name="wish_sent_none">Noch keine anderen Geburtstage gespeichert.</string>
+    <string name="done">Fertig</string>
+    <string name="ad_badge">Anzeige</string>
+    <string name="widget_next_name">Nächste Geburtstage</string>
+    <string name="widget_next_description">Die nächsten Geburtstage mit Countdown.</string>
+    <string name="widget_next_empty">Noch keine Geburtstage gespeichert. Tippe, um welche hinzuzufügen.</string>
+    <string name="widget_next_today">Heute 🎉</string>
+    <string name="widget_card_text">Sieh die nächsten Geburtstage auf deinem Startbildschirm.</string>
+    <string name="widget_card_add">Widget hinzufügen</string>
+    <string name="menu_add_widget">Widget zum Startbildschirm hinzufügen</string>
+    <string name="cd_dismiss">Schließen</string>
+</resources>

@@ -34,25 +34,39 @@ object AdRules {
      * True for the first 24 hours after install. A clock that is behind the install time counts
      * as the first day too, so a wrong clock never brings ads forward.
      */
-    fun isFirstDay(now: Long, installedAt: Long): Boolean = now - installedAt < FIRST_DAY_MS
+    fun isFirstDay(now: Long, installedAt: Long, firstDayMs: Long = FIRST_DAY_MS): Boolean =
+        now - installedAt < firstDayMs.coerceAtLeast(FIRST_DAY_MS)
 
     /** [last] is 0 when it never happened. A clock set back since then doesn't block forever. */
     private fun atLeastSince(now: Long, last: Long, gap: Long): Boolean =
         last <= 0L || last > now || now - last >= gap
 
-    fun interstitialAllowed(now: Long, installedAt: Long, lastFullScreenAt: Long): Boolean =
-        !isFirstDay(now, installedAt) && atLeastSince(now, lastFullScreenAt, MIN_FULL_SCREEN_GAP_MS)
+    /**
+     * [gapMs] and [firstDayMs] come from Remote Config and may only be longer than the rules
+     * here; shorter values are ignored (see RemoteSettings).
+     */
+    fun interstitialAllowed(
+        now: Long,
+        installedAt: Long,
+        lastFullScreenAt: Long,
+        gapMs: Long = MIN_FULL_SCREEN_GAP_MS,
+        firstDayMs: Long = FIRST_DAY_MS
+    ): Boolean =
+        !isFirstDay(now, installedAt, firstDayMs) &&
+            atLeastSince(now, lastFullScreenAt, gapMs.coerceAtLeast(MIN_FULL_SCREEN_GAP_MS))
 
     fun appOpenAllowed(
         now: Long,
         installedAt: Long,
         lastFullScreenAt: Long,
         lastAppOpenAt: Long,
-        coldLaunchFromLauncher: Boolean
+        coldLaunchFromLauncher: Boolean,
+        gapMs: Long = MIN_FULL_SCREEN_GAP_MS,
+        firstDayMs: Long = FIRST_DAY_MS
     ): Boolean =
         coldLaunchFromLauncher &&
-            !isFirstDay(now, installedAt) &&
-            atLeastSince(now, lastFullScreenAt, MIN_FULL_SCREEN_GAP_MS) &&
+            !isFirstDay(now, installedAt, firstDayMs) &&
+            atLeastSince(now, lastFullScreenAt, gapMs.coerceAtLeast(MIN_FULL_SCREEN_GAP_MS)) &&
             atLeastSince(now, lastAppOpenAt, APP_OPEN_GAP_MS)
 
     /**

@@ -12,6 +12,7 @@ import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.data.ContactRepository
 import com.kotlin.mvvm.contact.model.Contact
 import com.kotlin.mvvm.contact.model.Wishes
+import com.kotlin.mvvm.contact.reminders.ReminderTap
 import kotlinx.coroutines.launch
 
 /**
@@ -34,6 +35,9 @@ class ReachOutActivity : ComponentActivity() {
         if (contactId == null || (channel == null && !isWish)) {
             finish()
             return
+        }
+        if (savedInstanceState == null) {
+            ReminderTap.logIfFromReminder(this, intent, if (isWish) "wish" else channel!!.name.lowercase())
         }
         val repository = ContactRepository(this)
         lifecycleScope.launch {

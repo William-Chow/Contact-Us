@@ -93,4 +93,17 @@ class AdRulesTest {
         lastAppOpenAt: Long = 0L,
         cold: Boolean = true
     ) = AdRules.appOpenAllowed(now, installedAt, lastFullScreenAt, lastAppOpenAt, cold)
+
+    @Test
+    fun remoteValuesOnlyEverWidenThePacing() {
+        // Longer gap from Remote Config: 10 minutes after the last ad is still too soon at 30.
+        val last = dayTwo
+        assertFalse(AdRules.interstitialAllowed(last + 10 * minute, installedAt, last, gapMs = 30 * minute))
+        assertTrue(AdRules.interstitialAllowed(last + 31 * minute, installedAt, last, gapMs = 30 * minute))
+        // A shorter gap than the rule is ignored.
+        assertFalse(AdRules.interstitialAllowed(last + 2 * minute, installedAt, last, gapMs = minute))
+        // A longer no-ads start: day two is still blocked at 72 h; a shorter one is ignored.
+        assertFalse(AdRules.interstitialAllowed(dayTwo, installedAt, 0L, firstDayMs = 72 * hour))
+        assertTrue(AdRules.isFirstDay(installedAt + 23 * hour, installedAt, firstDayMs = hour))
+    }
 }

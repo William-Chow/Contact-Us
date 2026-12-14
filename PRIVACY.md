@@ -1,6 +1,6 @@
 # Privacy Policy for Contact Us
 
-Last updated: December 10, 2026
+Last updated: December 15, 2026
 
 Contact Us is an Android app for keeping in touch with people: birthday reminders, keep-in-touch reminders and a contact book, published on Google Play by Chow Wee Lim ("we", "us"). This policy explains what information the app handles, where it is kept and who can see it.
 
@@ -56,9 +56,10 @@ Google handles this data under its own policies. See [how Google uses informatio
 
 ## Usage statistics and crash reports
 
-To learn which features help people and to fix problems, the app uses two Google services. Google processes this data for us as a service provider.
+To learn which features help people, to fix problems and to adjust a few settings without an update, the app uses three Google services. Google processes this data for us as a service provider.
 
-- **Google Analytics for Firebase** records that the app was opened, how long it was used, which screens were shown, the ads shown, and a few steps in the app: whether you allowed the Contacts permission, that you saved your first birthday, that you sent a wish (as text or as a card picture, and which card design), that you closed the "sent" card, that you unlocked the premium card designs, and that you added a home screen widget. With these it sends an app instance ID, your advertising ID where allowed, your device model, Android version, app version, language, and a country or approximate location worked out from your IP address. It never sends a contact's name, phone number, email, birthday or the text of a wish.
+- **Google Analytics for Firebase** records that the app was opened, how long it was used, which screens were shown, the ads shown, and a few steps in the app: whether you allowed the Contacts permission, that you saved your first birthday, that you sent a wish (as text or as a card picture, and which card design), that you closed the "sent" card, that you unlocked the premium card designs, that you added a home screen widget, that you opened the app from a reminder notification (and which kind of reminder), how many contacts and birthdays an import brought in (as a range such as "10-49", never the exact number), that you used Chat without saving, and that the app asked Google Play to show its rating window. With these it sends an app instance ID, your advertising ID where allowed, your device model, Android version, app version, language, and a country or approximate location worked out from your IP address. It never sends a contact's name, phone number, email, birthday or the text of a wish.
+- **Firebase Remote Config** lets us change a few of the app's settings without an update, such as how often ads may appear or switching a feature off. To fetch them, the app sends a Firebase installation ID, the app version, your language and country; it receives only settings, never anything about you.
 - **Firebase Crashlytics** sends a report when the app crashes or hits a serious error: what the app was doing in its own code (a stack trace), your device model, Android version, app version, free memory and storage, the time, and a Crashlytics installation ID. Crash reports are kept for 90 days.
 
 Where the consent form described under Advertising applies, your answer there also controls whether Analytics may store identifiers and use data for ads. Debug copies of the app used for testing send nothing.

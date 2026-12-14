@@ -5,6 +5,7 @@ import android.app.Application
 import android.os.Bundle
 import com.kotlin.mvvm.contact.ads.ConsentManager
 import com.kotlin.mvvm.contact.analytics.Events
+import com.kotlin.mvvm.contact.config.RemoteSettings
 import com.kotlin.mvvm.contact.data.ContactDatabase
 import com.kotlin.mvvm.contact.data.ContactEntity
 import com.kotlin.mvvm.contact.reminders.ReminderNotifier
@@ -30,6 +31,8 @@ class MyApplication : Application() {
         // Returning users whose consent is already on file get the Ads SDK started right away;
         // for everyone else this is a no-op until consent has been gathered.
         ConsentManager.initializeAdsIfAllowed(this)
+        // Last fetched ad pacing and switches at once, new ones in the background.
+        RemoteSettings.start(this)
 
         ReminderNotifier(this).createChannels()
         // Keeps an existing schedule; only the settings screen replaces it when the time changes.

@@ -21,16 +21,20 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.ads.ConsentManager
+import com.kotlin.mvvm.contact.config.RemoteSettings
 
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val adUnitId = stringResource(R.string.admob_banner_ad_unit_id)
     val consent by ConsentManager.state.collectAsState()
+    val remote by RemoteSettings.values.collectAsState()
 
     // Nothing may be requested until UMP says consent allows it. Observed rather than read once,
     // so a banner composed before consent settled (e.g. the splash was skipped) appears once it has.
     if (!consent.canRequestAds) return
+    // Remote Config can take the banner away without a release; the strip goes with it.
+    if (!remote.bannerEnabled) return
 
     val adView = remember {
         AdView(context).apply {

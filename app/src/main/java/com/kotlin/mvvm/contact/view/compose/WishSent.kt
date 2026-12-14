@@ -40,6 +40,7 @@ import com.kotlin.mvvm.contact.data.ContactRepository
 import com.kotlin.mvvm.contact.model.ContactNames
 import com.kotlin.mvvm.contact.model.Reminders
 import com.kotlin.mvvm.contact.model.Wishes
+import com.kotlin.mvvm.contact.rating.RatingPrompt
 import java.time.LocalDate
 
 /**
@@ -63,6 +64,7 @@ class WishFollowUp internal constructor(
         } else {
             Events.log(context, Events.WISH_SENT, Events.P_METHOD to "card", Events.P_DESIGN to design.name.lowercase())
         }
+        RatingPrompt.recordWishSent(context)
         sentAt.value = System.currentTimeMillis()
         sentTo.value = contactId
     }
@@ -118,7 +120,8 @@ fun WishFollowUpHost(state: WishFollowUp) {
         onDone = {
             state.showFor.value = null
             Events.log(context, Events.SENT_CARD_CLOSED, Events.P_VIA to "done")
-            context.findActivity()?.let { FullScreenAds.showInterstitialIfAllowed(it) }
+            // The rating window, when it is due, takes this moment instead of the interstitial.
+            context.findActivity()?.let { if (!RatingPrompt.askIfDue(it)) FullScreenAds.showInterstitialIfAllowed(it) }
         }
     )
 }

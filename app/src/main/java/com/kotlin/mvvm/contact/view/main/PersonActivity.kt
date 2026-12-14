@@ -24,6 +24,7 @@ import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.Utils
 import com.kotlin.mvvm.contact.reach.BirthdayCard
 import com.kotlin.mvvm.contact.reach.ReachOut
+import com.kotlin.mvvm.contact.reminders.ReminderTap
 import com.kotlin.mvvm.contact.view.compose.ContactUsTheme
 import com.kotlin.mvvm.contact.view.compose.PersonScreen
 import com.kotlin.mvvm.contact.view.compose.WishDialog
@@ -48,6 +49,7 @@ class PersonActivity : AppCompatActivity() {
             finish()
             return
         }
+        if (savedInstanceState == null) ReminderTap.logIfFromReminder(this, intent, "open")
         viewModel = ViewModelProvider(this)[PersonViewModel::class.java]
         viewModel.start(contactId)
 

@@ -12,7 +12,7 @@ kotlinxCoroutines = "1.10.2"
 ksp = "2.3.11"
 lifecycle = "2.10.0"
 material = "1.13.0"
-playServicesAds = "24.6.0"
+playServicesAds = "25.5.0"
 robolectric = "4.16.1"
 room = "2.8.4"
 testCore = "1.7.0"
@@ -20,8 +20,10 @@ userMessagingPlatform = "4.0.0"
 work = "2.11.2"
 glance = "1.2.0"
 coreSplashscreen = "1.0.1"
-# Checked on Google Maven 2026-12-10: latest stable
-firebaseBom = "35.2.0"
+# Checked on Google Maven 2026-12-15: latest stable
+firebaseBom = "35.3.0"
+# Play In-App Review (the rating window); latest stable on Google Maven 2026-12-15
+playReview = "2.0.2"
 googleServices = "4.6.0"
 firebaseCrashlyticsPlugin = "3.0.8"
 
@@ -60,6 +62,8 @@ core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = 
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+play-review = { module = "com.google.android.play:review", version.ref = "playReview" }
 user-messaging-platform = { module = "com.google.android.ump:user-messaging-platform", version.ref = "userMessagingPlatform" }
 
 [plugins]

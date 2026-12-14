@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.kotlin.mvvm.contact.R
+import com.kotlin.mvvm.contact.analytics.Events
 import com.kotlin.mvvm.contact.data.ContactRepository
 import com.kotlin.mvvm.contact.model.Birthday
 import com.kotlin.mvvm.contact.model.Circle
@@ -78,6 +79,10 @@ class ContactViewModel @JvmOverloads constructor(
             when (val result = repository.importFromPhone()) {
                 is ResponseState.Success -> {
                     val (added, birthdays) = result.data
+                    Events.log(
+                        getApplication(), Events.CONTACTS_IMPORTED,
+                        Events.P_ADDED to Events.bucket(added), Events.P_BIRTHDAYS to Events.bucket(birthdays)
+                    )
                     val res = getApplication<Application>().resources
                     val parts = buildList {
                         if (added > 0) add(res.getQuantityString(R.plurals.import_added, added, added))
