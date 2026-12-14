@@ -43,6 +43,16 @@ object FullScreenAds {
 
     // --- App open -------------------------------------------------------------------------------
 
+    /**
+     * Off since 2026-12-15. The AdMob account was suspended on 2026-12-13 for invalid traffic and
+     * the app-open format had the worst click-through of any (26.8% over the old unit, against
+     * about 10% for clean traffic). The 6.3 rules below (cold start only, under the splash, not on
+     * day one, every 4 h) made it much safer, but one more strike means a permanent ban, so the
+     * format stays off at least until the account is back (about 2027-01-11) and the banner and
+     * interstitial numbers have been watched for a while. The code is kept: flip this to turn it on.
+     */
+    const val APP_OPEN_ENABLED = false
+
     /** Splash time the ad may use before the app shows without it. */
     private const val APP_OPEN_WAIT_MS = 4_000L
 
@@ -52,6 +62,7 @@ object FullScreenAds {
      * waits for under the splash.
      */
     fun appOpenAllowed(context: Context, coldLaunchFromLauncher: Boolean): Boolean {
+        if (!APP_OPEN_ENABLED || TestLab.isRunning(context)) return false
         val prefs = AdPrefs.get(context)
         return AdRules.appOpenAllowed(
             now = now(),

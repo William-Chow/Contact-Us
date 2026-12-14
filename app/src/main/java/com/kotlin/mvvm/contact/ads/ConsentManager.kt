@@ -55,6 +55,11 @@ object ConsentManager {
         onFormShowing: () -> Unit = {},
         onReady: (canRequestAds: Boolean) -> Unit = {}
     ) {
+        // Robot test devices: no consent form, no ads, ever.
+        if (TestLab.isRunning(activity)) {
+            settle(activity, onReady)
+            return
+        }
         val consentInformation = UserMessagingPlatform.getConsentInformation(activity)
         consentInformation.requestConsentInfoUpdate(
             activity,
@@ -80,6 +85,10 @@ object ConsentManager {
      * error message when the form could not be shown, and null when it closed normally.
      */
     fun showPrivacyOptions(activity: Activity, onDismissed: (errorMessage: String?) -> Unit) {
+        if (TestLab.isRunning(activity)) {
+            onDismissed(null)
+            return
+        }
         UserMessagingPlatform.showPrivacyOptionsForm(activity) { formError ->
             // The new answer can change both whether ads may run and whether this entry is needed.
             initializeAdsIfAllowed(activity)
@@ -92,6 +101,12 @@ object ConsentManager {
      * on every cold start: a no-op for ads until consent is actually on file.
      */
     fun initializeAdsIfAllowed(context: Context): Boolean {
+        if (TestLab.isRunning(context)) {
+            // Firebase Test Lab / Play pre-launch robots tap everything: the SDK is never started
+            // and every format (banner, native, interstitial, rewarded, app open) sees no-ads.
+            _state.value = State()
+            return false
+        }
         val consentInformation = UserMessagingPlatform.getConsentInformation(context)
         val current = State(
             canRequestAds = consentInformation.canRequestAds(),
@@ -136,6 +151,7 @@ object ConsentManager {
     }
 
     private fun initializeAds(context: Context) {
+        if (TestLab.isRunning(context)) return
         if (!adsInitialized.compareAndSet(false, true)) return
         MobileAds.initialize(context.applicationContext) {}
     }

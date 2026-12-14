@@ -1,5 +1,6 @@
 package com.kotlin.mvvm.contact.view.compose
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -48,13 +49,15 @@ fun AdBanner(modifier: Modifier = Modifier) {
     // directly on top of the navigation bar. Flush against those, taps meant for the app landed on
     // the ad (the banner ran a 5% CTR, the old app-open ad 34%; about 1% is normal), and AdMob
     // treats accidental clicks as invalid traffic. The divider marks where the ad starts, and the
-    // padding keeps a strip that belongs to neither on both sides.
-    Column(modifier = modifier) {
+    // padding keeps a strip that belongs to neither on both sides. Since the AdMob suspension of
+    // 2026-12-13 (invalid traffic) the strip is at least 16dp on both sides and tinted, so the
+    // ad never reads as part of the list above or the navigation bar below.
+    Column(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 12.dp, bottom = 16.dp),
+                .padding(top = 16.dp, bottom = 16.dp),
             factory = { adView }
         )
     }
