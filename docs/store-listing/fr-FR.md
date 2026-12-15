@@ -1,19 +1,35 @@
 # Store listing — fr-FR (French)
 
+> Draft 2026-12-15: waiting for the user's OK, not live on Play yet. Text live until then: see git history of this file.
+
 ## Title (max 30)
-Contact Us: Anniversaires
+Contact Us: Contacts & Anniv
 
 ## Short description (max 80)
-Rappels d’anniversaire avec vœux tout prêts, et chat sans enregistrer le numéro
+Gérez et sauvegardez vos contacts, rappels d’anniversaire, chat sans enregistrer
 
 ## Full description (max 4000)
-N’oubliez plus jamais un anniversaire, et envoyez vos vœux en un geste.
+Vos contacts et leurs anniversaires dans une seule app.
 
-Contact Us récupère les anniversaires enregistrés dans les contacts de votre téléphone, vous aide à ajouter ceux qui manquent en quelques secondes et vous le rappelle le jour même avec un message d’anniversaire prêt à envoyer.
+Contact Us est un gestionnaire de contacts simple avec rappels d’anniversaire. Tenez votre liste de contacts avec groupes et notes, appelez ou écrivez en un geste, sauvegardez le tout dans un fichier et recevez un rappel à chaque anniversaire, avec un message prêt à envoyer.
 
-À VENIR
+LISTE DE CONTACTS
+• Ajoutez, modifiez, supprimez et recherchez des contacts
+• Importez les contacts de votre téléphone en un geste, ou choisissez une seule personne
+• Appel, SMS, e-mail ou WhatsApp depuis la fiche de chaque personne
+• Groupes : Famille, Amis, Travail, Autre
+• Des notes pour chaque personne : comment vous vous êtes rencontrés, sa famille, vos sujets de conversation
+• Contact Us garde sa propre copie : vos modifications ne changent pas les contacts du téléphone
+
+SAUVEGARDE ET RESTAURATION
+• Enregistrez contacts, anniversaires et notes dans un fichier de votre choix
+• Restaurez-les dans Contact Us, sur ce téléphone ou sur un nouveau
+
+RAPPELS D’ANNIVERSAIRE
+• Les anniversaires enregistrés dans vos contacts arrivent avec l’import
+• Ajoutez vite les anniversaires manquants depuis une seule liste, avec ou sans l’année
+• Une notification le matin de l’anniversaire, et la veille si vous le souhaitez
 • Les anniversaires du jour et à venir en un coup d’œil, avec l’âge fêté
-• Les personnes dont il est temps de prendre des nouvelles
 
 VŒUX D’ANNIVERSAIRE
 • Du rappel au message d’anniversaire prêt à envoyer, en un geste
@@ -21,27 +37,18 @@ VŒUX D’ANNIVERSAIRE
 • Envoyez-le sur WhatsApp, par SMS ou avec n’importe quelle app
 • Ou envoyez-le sous forme de carte d’anniversaire colorée
 
-RAPPELS D’ANNIVERSAIRE
-• Importez les anniversaires des contacts de votre téléphone en un geste
-• Ajoutez vite les anniversaires manquants depuis une seule liste
-• Anniversaires avec ou sans l’année
-• Une notification le matin de l’anniversaire, et la veille si vous le souhaitez
+DISCUTER SANS ENREGISTRER LE NUMÉRO
+• Écrivez à n’importe quel numéro sur WhatsApp sans l’ajouter à vos contacts
+• Pratique pour les livraisons, les vendeurs et les réservations ponctuelles
+• En option, gardez-le comme contact temporaire supprimé automatiquement après 30 jours
 
 GARDER LE CONTACT
 • Choisissez à quelle fréquence prendre des nouvelles : chaque semaine, chaque mois, tous les 3 mois et plus
 • Recevez un rappel quand cela fait trop longtemps
 • Les appels et messages depuis l’app comptent automatiquement
 
-DISCUTER SANS ENREGISTRER LE NUMÉRO
-• Écrivez à n’importe quel numéro sur WhatsApp sans l’ajouter à vos contacts
-• Pratique pour les livraisons, les vendeurs et les réservations ponctuelles
-• En option, gardez-le comme contact temporaire supprimé automatiquement après 30 jours
-
 ET AUSSI
-• Des notes pour chaque personne : comment vous vous êtes rencontrés, sa famille, vos sujets de conversation
-• Groupes : Famille, Amis, Travail, Autre
-• Widget pour l’écran d’accueil
-• Sauvegarde et restauration dans un fichier de votre choix
+• Des widgets pour l’écran d’accueil avec les prochains anniversaires
 • Français, anglais, allemand, japonais, coréen, espagnol, portugais, hindi, arabe et chinois
 
 LA CONFIDENTIALITÉ D’ABORD
