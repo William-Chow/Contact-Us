@@ -1,6 +1,6 @@
 # Store listing — zh-CN (Simplified Chinese)
 
-> Draft 2026-12-15: waiting for the user's OK, not live on Play yet. New store language, no earlier text.
+> Sent for Play review 2026-12-15 20:49 (user OK'd).
 
 ## Title (max 30)
 Contact Us: 通讯录管理与生日提醒

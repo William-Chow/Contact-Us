@@ -1,6 +1,6 @@
 # Store listing — hi-IN (हिंदी)
 
-> Draft 2026-12-15: waiting for the user's OK, not live on Play yet. Text live until then: see git history of this file.
+> Sent for Play review 2026-12-15 20:49 (user OK'd).
 
 ## Title (max 30)
 Contact Us: कॉन्टैक्ट, जन्मदिन
