@@ -348,6 +348,11 @@ class ContactActivity : AppCompatActivity() {
         if (!ConsentManager.isSettled && !appOpenStarted) ConsentManager.gather(this)
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        FullScreenAds.noteInteraction()
+    }
+
     private fun hasContactsPermission(): Boolean =
         ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) ==
             PackageManager.PERMISSION_GRANTED

@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.ads.AdError
@@ -28,11 +30,14 @@ import kotlinx.coroutines.flow.asStateFlow
  *   app, so it never lands over content someone is about to tap.
  * - Interstitial: after a birthday wish has gone out and the user closes the "sent" card, between
  *   two screens of the app. Never between a tap and the send, never when switching back to the
- *   app (AdMob reserves that for app-open ads).
+ *   app (AdMob reserves that for app-open ads), and a moment after the tap that closed the card,
+ *   not under it.
  * - Rewarded: only when the user asks to unlock the premium card designs.
  * All of it waits for UMP consent and follows [AdRules]. Everything runs on the main thread.
  */
 object FullScreenAds {
+
+    private const val TAG = "FullScreenAds"
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -180,29 +185,55 @@ object FullScreenAds {
         )
     }
 
+    /** When the user last touched the app or pressed a key (elapsedRealtime). */
+    private var lastInteractionAt = 0L
+    private var pendingInterstitial: Runnable? = null
+
+    /** Any touch or key in a screen that can show the interstitial (Activity.onUserInteraction). */
+    fun noteInteraction() {
+        lastInteractionAt = SystemClock.elapsedRealtime()
+    }
+
+    /** The screen went away (another screen, another app, screen off): the waiting ad is off. */
+    fun cancelPendingInterstitial() {
+        pendingInterstitial?.let { main.removeCallbacks(it) }
+        pendingInterstitial = null
+    }
+
     /**
-     * Shows the waiting interstitial when the pacing allows, then calls [onDone] once the app is
-     * back. Without an ad, [onDone] runs straight away. Returns whether an ad was shown.
+     * Shows the waiting interstitial [AdRules.INTERSTITIAL_DELAY_MS] from now, if the pacing
+     * allows one and the user has left the screen alone by then. One that is called off doesn't
+     * count as shown: the ad and the pacing stay as they were for the next wish.
      */
-    fun showInterstitialIfAllowed(activity: Activity, onDone: () -> Unit = {}): Boolean {
-        val ad = interstitial
-        val prefs = AdPrefs.get(activity)
+    fun showInterstitialSoon(activity: Activity) {
+        cancelPendingInterstitial()
+        if (!interstitialDue(activity)) return
+        val askedAt = SystemClock.elapsedRealtime()
+        val show = Runnable {
+            pendingInterstitial = null
+            // The focus check covers what leaves the activity resumed: a dialog of ours, the
+            // notification shade.
+            val inFront = isResumed(activity) && activity.hasWindowFocus()
+            if (!AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt, inFront)) {
+                Log.i(TAG, "interstitial called off: the user has moved on")
+                return@Runnable
+            }
+            val ad = interstitial
+            if (ad == null || !interstitialDue(activity)) return@Runnable
+            interstitial = null
+            recordShown(activity, appOpen = false)
+            ad.show(activity)
+        }
+        pendingInterstitial = show
+        main.postDelayed(show, AdRules.INTERSTITIAL_DELAY_MS)
+    }
+
+    private fun interstitialDue(context: Context): Boolean {
+        val prefs = AdPrefs.get(context)
         val remote = RemoteSettings.current
-        val allowed = ad != null && canRequestAds() && remote.interstitialEnabled && isInFront(activity) &&
+        return interstitial != null && canRequestAds() && remote.interstitialEnabled &&
             AdRules.isFresh(now(), interstitialLoadedAt) &&
             AdRules.interstitialAllowed(now(), prefs.installedAt, prefs.lastFullScreenAt, remote.fullScreenGapMs, remote.firstDayMs)
-        if (!allowed) {
-            onDone()
-            return false
-        }
-        interstitial = null
-        ad!!.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdDismissedFullScreenContent() = onDone()
-            override fun onAdFailedToShowFullScreenContent(error: AdError) = onDone()
-        }
-        recordShown(activity, appOpen = false)
-        ad.show(activity)
-        return true
     }
 
     // --- Rewarded -------------------------------------------------------------------------------
@@ -331,7 +362,11 @@ object FullScreenAds {
         if (appOpen) prefs.lastAppOpenAt = at
     }
 
-    private fun isInFront(activity: Activity): Boolean =
+    private fun isInFront(activity: Activity): Boolean = isAtLeast(activity, Lifecycle.State.STARTED)
+
+    private fun isResumed(activity: Activity): Boolean = isAtLeast(activity, Lifecycle.State.RESUMED)
+
+    private fun isAtLeast(activity: Activity, state: Lifecycle.State): Boolean =
         !activity.isFinishing && !activity.isDestroyed &&
-            (activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) != false
+            (activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(state) != false
 }

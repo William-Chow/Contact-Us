@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kotlin.mvvm.contact.R
 import com.kotlin.mvvm.contact.Utils
+import com.kotlin.mvvm.contact.ads.FullScreenAds
 import com.kotlin.mvvm.contact.reach.BirthdayCard
 import com.kotlin.mvvm.contact.reach.ReachOut
 import com.kotlin.mvvm.contact.reminders.ReminderTap
@@ -147,6 +148,11 @@ class PersonActivity : AppCompatActivity() {
                 WishFollowUpHost(wishFollowUp)
             }
         }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        FullScreenAds.noteInteraction()
     }
 
     companion object {

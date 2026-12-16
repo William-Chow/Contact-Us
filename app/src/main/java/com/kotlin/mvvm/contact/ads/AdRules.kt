@@ -13,6 +13,8 @@ import java.util.concurrent.TimeUnit
  * - The app-open ad only on a cold start from the launcher, at most once per [APP_OPEN_GAP_MS],
  *   and only while the splash screen still covers the app (see FullScreenAds): the 5.x app-open
  *   ad appeared under a Skip button and ran a 34-47% click-through rate, i.e. accidental taps.
+ * - The interstitial never under the finger that closed the "sent" card: it waits
+ *   [INTERSTITIAL_DELAY_MS] and gives up if the user does anything meanwhile.
  * - The native ad never as the first row, and only in a list with enough of the user's own rows.
  */
 object AdRules {
@@ -20,6 +22,9 @@ object AdRules {
     val FIRST_DAY_MS: Long = TimeUnit.HOURS.toMillis(24)
     val MIN_FULL_SCREEN_GAP_MS: Long = TimeUnit.MINUTES.toMillis(4)
     val APP_OPEN_GAP_MS: Long = TimeUnit.HOURS.toMillis(4)
+
+    /** From the tap that closes the "sent" card to the interstitial. */
+    const val INTERSTITIAL_DELAY_MS = 1_200L
 
     /** How long the premium card designs stay unlocked after a rewarded ad. */
     val PREMIUM_UNLOCK_MS: Long = TimeUnit.HOURS.toMillis(24)
@@ -54,6 +59,15 @@ object AdRules {
     ): Boolean =
         !isFirstDay(now, installedAt, firstDayMs) &&
             atLeastSince(now, lastFullScreenAt, gapMs.coerceAtLeast(MIN_FULL_SCREEN_GAP_MS))
+
+    /**
+     * Whether an interstitial that has waited since [askedAt] may still come up. A touch or key
+     * since then ([lastInteractionAt]) means the user has moved on, and the ad would land under
+     * their next tap; so does a screen that is no longer in front ([inFront]). Both times come
+     * from the same clock.
+     */
+    fun delayedInterstitialAllowed(askedAt: Long, lastInteractionAt: Long, inFront: Boolean): Boolean =
+        inFront && lastInteractionAt <= askedAt
 
     fun appOpenAllowed(
         now: Long,

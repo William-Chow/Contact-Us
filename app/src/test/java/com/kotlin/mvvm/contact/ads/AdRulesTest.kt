@@ -41,6 +41,24 @@ class AdRulesTest {
     }
 
     @Test
+    fun theInterstitialWaitsAfterTheTapThatClosedTheCard() {
+        assertTrue(AdRules.INTERSTITIAL_DELAY_MS >= 1_000L)
+    }
+
+    @Test
+    fun theInterstitialIsCalledOffOnceTheUserCarriesOn() {
+        val askedAt = 50_000L
+        // Nothing since: the last touch was before the card, or the very tap that closed it.
+        assertTrue(AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt = 0L, inFront = true))
+        assertTrue(AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt = askedAt, inFront = true))
+        // Any touch after it, however soon.
+        assertFalse(AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt = askedAt + 1, inFront = true))
+        assertFalse(AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt = askedAt + 1_199, inFront = true))
+        // Another screen, a dialog or another app on top, touched or not.
+        assertFalse(AdRules.delayedInterstitialAllowed(askedAt, lastInteractionAt = 0L, inFront = false))
+    }
+
+    @Test
     fun appOpenAtMostEveryFourHours() {
         val last = dayTwo
         assertFalse(appOpen(last + 3 * hour, lastFullScreenAt = last, lastAppOpenAt = last))

@@ -91,11 +91,15 @@ fun rememberWishFollowUp(): WishFollowUp {
     return WishFollowUp(sentAt, sentTo, showFor)
 }
 
-/** Put once on each screen that can send a wish. */
+/**
+ * Put once on each screen that can send a wish. The activity also passes its onUserInteraction to
+ * [FullScreenAds.noteInteraction], which calls off the interstitial when the user carries on.
+ */
 @Composable
 fun WishFollowUpHost(state: WishFollowUp) {
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { state.onResume() }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { FullScreenAds.cancelPendingInterstitial() }
     val contactId = state.showFor.value ?: return
 
     LaunchedEffect(contactId) { FullScreenAds.preloadInterstitial(context) }
@@ -121,7 +125,7 @@ fun WishFollowUpHost(state: WishFollowUp) {
             state.showFor.value = null
             Events.log(context, Events.SENT_CARD_CLOSED, Events.P_VIA to "done")
             // The rating window, when it is due, takes this moment instead of the interstitial.
-            context.findActivity()?.let { if (!RatingPrompt.askIfDue(it)) FullScreenAds.showInterstitialIfAllowed(it) }
+            context.findActivity()?.let { if (!RatingPrompt.askIfDue(it)) FullScreenAds.showInterstitialSoon(it) }
         }
     )
 }
