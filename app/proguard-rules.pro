@@ -30,6 +30,12 @@
 # generated *_Impl reflectively, so keep their no-argument constructors, ours included.
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 
+# Glance tells widgets apart by class name. R8 merged UpcomingWidget and NextBirthdaysWidget into one
+# class, so a contact edit or the daily reminder check repainted the Next birthdays widget as the
+# Upcoming one (seen on the emulator 2026-12-16 with the 6.5 rules). Keeping the classes keeps them
+# apart, and their names stable across updates.
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget
+
 # Keep line numbers for readable Play Console crash reports; the mapping file is uploaded with
 # the bundle.
 -keepattributes SourceFile,LineNumberTable
